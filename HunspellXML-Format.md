@@ -18,8 +18,50 @@ The root `<hunspell>...</hunspell>` element can contain the following elements:
 ```
 
 # `<suppress.../>` **(optional)**
+**Attributes:**
+* blankLines=true|false
+* myBlankLines=true|false
+* comments=true|false
+* myComments=true|false
+* metadata=true|false
+
+The suppress element allows you to hide metadata, comments, and blank lines from the final Hunspell affix file. You can enter comments inside the <affixFile> using <comment>...</comment>, but these can be hidden with myComments="true". You can enter blank lines with <br/>, but these can be hidden with myBlankLines="true".
 
 # `<metadata>...</metadata>` **(optional)**
+The elements inside metadata are used to create the plugins for LibreOffice, Firefox, and Opera. They can also affect the file name for the Hunspell .dic and .aff file. The `<metadata>` element and all its children are optional, but without it, the generated dictionary plugins will have no useful metadata. Example data is filled in below.
+
+```
+<metadata>
+	<languageName>English</languageName>
+	<localeList>en_US en_GB en_CA en</localeList>
+	<filepath>mySubDirectory</filepath>
+	<filename>myDicFilename</filename>
+	<version>3.4</version>
+	<license>Licensed under CC-BY-SA 3.0</license>
+	<creator>Dr. R.G. English</creator>
+	<contributors>
+		<name>J.Q. Public</name>
+		<name>John Smith III</name>
+	</contributors>
+	<dictionaryName>The Awesome English Dictionary, 3rd Edition</dictionaryName>
+	<readme>Your really long ReadMe document can go here.</readme>
+	<webpage>http://my.dictionary-website.com</webpage>
+	<description>A long description of your dictionary goes here.</description>
+	<shortDescription>A short description of your dictionary.</shortDescription>
+	<firefoxVersion min="0.0" max="100.0" />
+	<thunderbirdVersion min="0.0" max="100.0" />
+</metadata>
+```
+
+## localeList
+
+## filepath
+
+## filename
+
+## firefoxVersion
+
+## thunderbirdVersion
 
 # `<affixFile>...</affixFile>` **(required)**
 
