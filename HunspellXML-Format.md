@@ -1,5 +1,11 @@
 The file format specification below is currently just an overview. In depth explanations are given for some HunspellXML elements, but for information about what some of them do, you'll need to consult the [Hunspell documentation](http://sourceforge.net/projects/hunspell/files/Hunspell/Documentation/) or Hunspell test and example files included in the [Hunspell-1.3.2.tar.gz file](http://sourceforge.net/projects/hunspell/files/Hunspell/1.3.2/).
 
+# H1
+## H2
+### H3
+#### H4
+##### H5
+
 # Top Level Elements
 The root `<hunspell>...</hunspell>` element can contain the following elements:
 * `<suppress ... />` **(optional)**
@@ -81,6 +87,38 @@ In the absence of a `<filepath>` value, `<filename>` will also determine the nam
 * max=[version number]
 
 # `<affixFile>...</affixFile>` **(required)**
+The `<affixFile>` element corresponds to the Hunspell .aff file. It contains information about:
+* `<settings>` **(required)** - general settings
+* `<affixes>` **(optional)** - affix rules (e.g. for noun and verb morphology)
+* `<compounds>` **(optional)** - compound word formation rules
+* `<suggestions>` **(optional)** - information to help the spell checker make suggestions for a misspelled word
+* `<convert>` **(optional)** - data input and output conversions
+
+```
+...
+<affixFile>
+	<settings> ... </settings>
+	<convert> ... </convert>
+	<suggestions> ... </suggestions>
+	<compounds> ... </compounds>
+	<affixes> ... </affixes>
+</affixFile>
+...
+```
+
+## `<settings>...</settings>`
+
+## `<convert>...</convert>`
+
+## `<suggestions>...</suggestions>`
+
+## `<compounds>...</compounds>`
+
+## `<affixes>...</affixes>`
+
+# `<dictionaryFile>...</dictionaryFile>`
+
+# `<thesaurusFile>...</thesaurusFile>`
 
 # `<dictionaryFile>...</dictionaryFile>` **(optional)**
 
