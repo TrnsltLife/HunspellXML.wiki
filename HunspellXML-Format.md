@@ -56,15 +56,26 @@ The elements inside metadata are used to create the plugins for LibreOffice, Fir
 ## `<localeList>...</localeList>`
 
 ## `<filepath>...</filepath>`
+If neither `<filename>` nor `<filepath>` is specified, the resulting Hunspell dictionary and plugins will be created in a directory with the same name as the `<languageCode>` value under `<settings>`, e.g. `en_US`. This directory will be in the same directory as the HunspellXML dictionary description file.
+
+Otherwise, if `<filename>` is specified and not `<filepath>`, the Hunspell dictionary and plugins will be created in a directory with the same name as that specified in `<filename>`, which will be placed in the same director as the HunspellXML dictionary description file.
+
+If `<filepath>` is specified, it may be either an absolute path, or a path relative to the location of the HunspellXML dictionary description file.
 
 ## `<filename>...</filename>`
+If `<filename>` is not specified, the Hunspell dictionary files will be named based on the `<languageCode>` value under `<settings>`, e.g. `en_US`.
+
+Otherwise, if `<filename>` is specified, the Hunspell dictionary will be named based on the value in `<filename>`. e.g. `<filename>my_awesome_dictionary</filename>` would result in my_awesome_dictionary.aff and my_awesome_dictionary.dic.
+
+In the absence of a `<filepath>` value, `<filename>` will also determine the name of the directory the Hunspell files are placed in.
+
 
 ## `<firefoxVersion ... />`
 **Attributes:**
 * min=[version number]
 * max=[version number]
 
-## `<thunderbirdVersion ... />
+## `<thunderbirdVersion ... />`
 **Attributes:**
 * min=[version number]
 * max=[version number]
