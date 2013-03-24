@@ -11,5 +11,5 @@ Defining your dictionary first in HunspellXML provides the following advantages 
 
 # Requirements
 * [Java](http://java.oracle.com)
-* The groovy-all-[version].jar library from the [Groovy](http://www.codehaus.org) distribution.
+* The groovy-all-[version].jar library from the [Groovy](http://groovy.codehaus.org) distribution.
 * The RelaxNG library (jing.jar) from [Thai Open Source](http://www.thaiopensource.com/relaxng/jing.html)
