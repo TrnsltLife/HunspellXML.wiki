@@ -53,15 +53,21 @@ The elements inside metadata are used to create the plugins for LibreOffice, Fir
 </metadata>
 ```
 
-## localeList
+## `<localeList>...</localeList>`
 
-## filepath
+## `<filepath>...</filepath>`
 
-## filename
+## `<filename>...</filename>`
 
-## firefoxVersion
+## `<firefoxVersion ... />`
+**Attributes:**
+* min=[version number]
+* max=[version number]
 
-## thunderbirdVersion
+## `<thunderbirdVersion ... />
+**Attributes:**
+* min=[version number]
+* max=[version number]
 
 # `<affixFile>...</affixFile>` **(required)**
 
