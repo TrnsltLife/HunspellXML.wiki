@@ -5,8 +5,8 @@ The file format specification below is currently just an overview. In depth expl
 The root `<hunspell>...</hunspell>` element can contain the following elements:
 * `<suppress ... />` **(optional)**
 * `<metadata>...</metadata>` **(optional)**
-* `<affixFile>... </affixFile>` **(optional)**
-* `<dictionaryFile>...</dictionaryFile>` **(optional)**
+* `<affixFile>... </affixFile>` **(required)**
+* `<dictionaryFile>...</dictionaryFile>` **(required)**
 * `<thesaurusFile>...</thesaurusFile>` **(optional)**
 ```
 <hunspell>
