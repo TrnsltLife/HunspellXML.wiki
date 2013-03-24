@@ -1,10 +1,5 @@
 The file format specification below is currently just an overview. In depth explanations are given for some HunspellXML elements, but for information about what some of them do, you'll need to consult the [Hunspell documentation](http://sourceforge.net/projects/hunspell/files/Hunspell/Documentation/) or Hunspell test and example files included in the [Hunspell-1.3.2.tar.gz file](http://sourceforge.net/projects/hunspell/files/Hunspell/1.3.2/).
 
-# H1
-## H2
-### H3
-#### H4
-##### H5
 
 # Top Level Elements
 The root `<hunspell>...</hunspell>` element can contain the following elements:
@@ -108,6 +103,8 @@ The `<affixFile>` element corresponds to the Hunspell .aff file. It contains inf
 
 ## `<settings>...</settings>`
 
+### `<languageCode>...</languageCode>`
+
 ## `<convert>...</convert>`
 
 ## `<suggestions>...</suggestions>`
@@ -115,6 +112,27 @@ The `<affixFile>` element corresponds to the Hunspell .aff file. It contains inf
 ## `<compounds>...</compounds>`
 
 ## `<affixes>...</affixes>`
+
+### `<prefix>...</prefix> and <suffix>...</suffix>`
+**Attributes:**
+* flag
+* combine=true|false
+
+#### `<multiply><group>...</group></multiply>`
+
+#### `<rule .../>`
+**Attributes:**
+* add=
+* remove=
+* where=
+* combineFlags=
+* morph=
+
+#### `<tests>...</tests>`
+
+##### `<good>Word List</good>`
+
+##### `<bad>Word List</bad>`
 
 # `<dictionaryFile>...</dictionaryFile>`
 
