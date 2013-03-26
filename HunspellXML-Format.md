@@ -1,5 +1,18 @@
 The file format specification below is currently just an overview. In depth explanations are given for some HunspellXML elements, but for information about what some of them do, you'll need to consult the [Hunspell documentation](http://sourceforge.net/projects/hunspell/files/Hunspell/Documentation/) or Hunspell test and example files included in the [Hunspell-1.3.2.tar.gz file](http://sourceforge.net/projects/hunspell/files/Hunspell/1.3.2/).
 
+# Conventions
+The following conventions are used in describing the data format of the XML elements:
+* [text] - any sequence of text
+* [integer] - an integer value
+* [integer:0-99] - an integer value with a minimum possible value of 0 and a maximum possible value of 99
+* [boolean] - a boolean variable with possible values of either "true" or "false"
+* [char] - a single character
+* [list of chars] - a list of characters separated by spaces
+* [flag] - the format of the flag datatype varies depending on what is set in the `<flagType>` element in the `<settings>` block
+* [list of flags] - a list of flags, separated by spaces
+* [locale] - a locale is an [ISO639-1](http://en.wikipedia.org/wiki/ISO_639-1), [ISO639-2](http://en.wikipedia.org/wiki/ISO_639-2), or [ISO639-3](http://en.wikipedia.org/wiki/ISO_639-3) language code, optionally followed by an underscore and an [ISO3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+* [list of locales] - a list of locales, separated by spaces
+* [regex] - a simplied regular expression
 
 # Top Level Elements
 The root `<hunspell>...</hunspell>` element can contain the following elements:
@@ -20,11 +33,11 @@ The root `<hunspell>...</hunspell>` element can contain the following elements:
 
 # `<suppress.../>` **(optional)**
 **Attributes:**
-* blankLines=true|false
-* myBlankLines=true|false
-* comments=true|false
-* myComments=true|false
-* metadata=true|false
+* blankLines [boolean]
+* myBlankLines [boolean]
+* comments [boolean]
+* myComments [boolean]
+* metadata [boolean]
 
 The suppress element allows you to hide metadata, comments, and blank lines from the final Hunspell affix file. You can enter comments inside the <affixFile> using <comment>...</comment>, but these can be hidden with myComments="true". You can enter blank lines with <br/>, but these can be hidden with myBlankLines="true".
 
@@ -54,16 +67,19 @@ The elements inside metadata are used to create the plugins for LibreOffice, Fir
 </metadata>
 ```
 
-## `<localeList>...</localeList>`
+## `<localeList>[list of locales]</localeList>`
+The `<localeList>` element contains a list of language codes (with their country codes). Each language code should be separated from the next by a space. The last item in the list can be a language code without a country code.
 
-## `<filepath>...</filepath>`
+If the <languageCode> element under `<settings>` contains a bare language code with no country code, then you need to specify a  language code + country code combination in `<localeList>` under `<metadata>`, otherwise the plugin for LibreOffice and will not function properly.
+
+## `<filepath>[path to output file]</filepath>`
 If neither `<filename>` nor `<filepath>` is specified, the resulting Hunspell dictionary and plugins will be created in a directory with the same name as the `<languageCode>` value under `<settings>`, e.g. `en_US`. This directory will be in the same directory as the HunspellXML dictionary description file.
 
 Otherwise, if `<filename>` is specified and not `<filepath>`, the Hunspell dictionary and plugins will be created in a directory with the same name as that specified in `<filename>`, which will be placed in the same director as the HunspellXML dictionary description file.
 
 If `<filepath>` is specified, it may be either an absolute path, or a path relative to the location of the HunspellXML dictionary description file.
 
-## `<filename>...</filename>`
+## `<filename>[output filename base]</filename>`
 If `<filename>` is not specified, the Hunspell dictionary files will be named based on the `<languageCode>` value under `<settings>`, e.g. `en_US`.
 
 Otherwise, if `<filename>` is specified, the Hunspell dictionary will be named based on the value in `<filename>`. e.g. `<filename>my_awesome_dictionary</filename>` would result in my_awesome_dictionary.aff and my_awesome_dictionary.dic.
@@ -73,13 +89,17 @@ In the absence of a `<filepath>` value, `<filename>` will also determine the nam
 
 ## `<firefoxVersion ... />`
 **Attributes:**
-* min=[version number]
-* max=[version number]
+* min [text] - the maximum version number this plugin is compatible with
+* max [text] - the maximum version number this plugin is compatible with
+
+All Firefox plugins require the creator to specify the minimum and maximum versions of Firefox/Thunderbird that the plugin will work with. You can specify these values using the `<firefoxVersion>` element. Otherwise, the plugin will be given default values of 0.0 minimum and 100.0 maximum.
 
 ## `<thunderbirdVersion ... />`
 **Attributes:**
-* min=[version number]
-* max=[version number]
+* min [text] - the maximum version number this plugin is compatible with
+* max [text] - the maximum version number this plugin is compatible with
+
+All Thunderbird plugins require the creator to specify the minimum and maximum versions of Firefox/Thunderbird that the plugin will work with. You can specify these values using the `<thunderbirdVersion>` element. Otherwise, the plugin will be given default values of 0.0 minimum and 100.0 maximum.
 
 # `<affixFile>...</affixFile>` **(required)**
 The `<affixFile>` element corresponds to the Hunspell .aff file. It contains information about:
@@ -102,8 +122,57 @@ The `<affixFile>` element corresponds to the Hunspell .aff file. It contains inf
 ```
 
 ## `<settings>...</settings>`
+The settings element contains general settings that affect the Hunspell dictionary. `<languageCode>`, `<characterSet>` and `<flagType>` are required in HunspellXML.
 
-### `<languageCode>...</languageCode>`
+```
+<settings>
+	<languageCode>xxx_XX</languageCode>
+	<characterSet>UTF-8</characterSet>
+	<flagType>long</flagType>
+	<wordChars>- ' _</wordChars>
+	<ignore>- ' _</ignore>
+	<circumfix flag="CF"/>
+	<forbiddenWord flag="FW"/>
+	<keepCase flag="KC"/>
+	<needAffix flag="NA"/>
+	<substandard flag="ss"/>
+	<checkSharpS flag="SS"/>
+	<complexPrefixes/>
+	<fullStrip/>
+</settings>
+```
+
+### `<languageCode>[locale]</languageCode>`
+The `<languageCode>` element must contain the 2- or 3-letter language code for your language, followed optionally by an underscore and the 2-letter country code. 
+
+**Note:** If you do not specify a country code here, you will need to specify a country code in the `<localeList>` element in `<metadata>`, otherwise the LibreOffice plugin will not function properly.
+
+### `<characterSet>[option]</characterSet>`
+You are encouraged to use the `<characterSet>` value of "UTF-8", and to encode all of your input files in UTF-8.
+
+However, the following character sets are also available for use:
+UTF-8, ISO8859-1, ISO8859-2, ISO8859-3, ISO8859-4, ISO8859-5, ISO8859-6, ISO8859-7, ISO8859-8, ISO8859-9, ISO8859−10, ISO8859−13, ISO8859−14, ISO8859−15, KOI8-R, KOI8-U, microsoft-cp1251, ISCII-DEVANAGARI
+
+One of these codes must be specified, and all your input data (including the HunspellXML file!) must be in this encoding for your dictionary to be properly created.
+
+### `<flagType>[option]</flagType>`
+Hunspell uses "flags" to specify what kinds of affixes can attach to dictionary words to add morphemes to them. Each morphology rule has a flag associated with it, and words in the dictionary may also have flags, indicating which morphology rules can attach to them.
+
+For example, an English verb like "jump" might have affix flags "ED", "-S", and "IG", corresponding to the morphology rules for adding the morphemes "-ed" (past tense), "-s" (3rd person present tense) and "-ing (present participle).
+
+All flags in the Hunspell affix rules and in the dictionary must have the same form, but there are 4 different options. I recommend using either the "short" or "long" flag types, but here are all 4 options:
+* short - 1-character ASCII codes, e.g. A B s x ! (recommended)
+* long - 2-character ASCII codes, e.g. AF PF ED -S dv (recommended)
+* num - integer number codes between 1 and 65000, e.g. 1 2 4 129 65000
+* UTF-8 - 1-character Unicode code (not currently recommended)
+
+### `<wordChars>[list of chars]</wordChars>`
+This element can contain a list of single characters that are considered as part of a word. For example, - (dash) and ' (apostrophe). Each character should be just a single letter separated from the others by a space.
+
+`<wordChars>- '</wordChars>`
+
+**Hunspell documentation:**
+> WORDCHARS extends tokenizer of Hunspell command line interface with additional word character. For example, dot, dash, n-dash, numbers, percent sign are word character in Hungarian."
 
 ## `<convert>...</convert>`
 
@@ -115,18 +184,18 @@ The `<affixFile>` element corresponds to the Hunspell .aff file. It contains inf
 
 ### `<prefix>...</prefix> and <suffix>...</suffix>`
 **Attributes:**
-* flag
-* combine=true|false
+* flag [flag]
+* cross [boolean] - can this affix combine with the opposite kind of affix (i.e. prefix with suffix or vice versa)
 
 #### `<multiply><group>...</group></multiply>`
 
 #### `<rule .../>`
 **Attributes:**
-* add=
-* remove=
-* where=
-* combineFlags=
-* morph=
+* add [text]
+* remove [text]
+* where [regex]
+* combineFlags [list of flags]
+* morph [text]
 
 #### `<tests>...</tests>`
 
