@@ -142,12 +142,12 @@ The settings element contains general settings that affect the Hunspell dictiona
 </settings>
 ```
 
-### `<languageCode>[locale]</languageCode>`
+### `<languageCode>[locale]</languageCode>` **(required)**
 The `<languageCode>` element must contain the 2- or 3-letter language code for your language, followed optionally by an underscore and the 2-letter country code. 
 
 **Note:** If you do not specify a country code here, you will need to specify a country code in the `<localeList>` element in `<metadata>`, otherwise the LibreOffice plugin will not function properly.
 
-### `<characterSet>[option]</characterSet>`
+### `<characterSet>[option]</characterSet>` **(required)**
 You are encouraged to use the `<characterSet>` value of "UTF-8", and to encode all of your input files in UTF-8.
 
 However, the following character sets are also available for use:
@@ -155,7 +155,7 @@ UTF-8, ISO8859-1, ISO8859-2, ISO8859-3, ISO8859-4, ISO8859-5, ISO8859-6, ISO8859
 
 One of these codes must be specified, and all your input data (including the HunspellXML file!) must be in this encoding for your dictionary to be properly created.
 
-### `<flagType>[option]</flagType>`
+### `<flagType>[option]</flagType>` **(required)**
 Hunspell uses "flags" to specify what kinds of affixes can attach to dictionary words to add morphemes to them. Each morphology rule has a flag associated with it, and words in the dictionary may also have flags, indicating which morphology rules can attach to them.
 
 For example, an English verb like "jump" might have affix flags "ED", "-S", and "IG", corresponding to the morphology rules for adding the morphemes "-ed" (past tense), "-s" (3rd person present tense) and "-ing (present participle).
@@ -172,7 +172,25 @@ This element can contain a list of single characters that are considered as part
 `<wordChars>- '</wordChars>`
 
 **Hunspell documentation:**
-> WORDCHARS extends tokenizer of Hunspell command line interface with additional word character. For example, dot, dash, n-dash, numbers, percent sign are word character in Hungarian."
+> WORDCHARS extends tokenizer of Hunspell command line interface with additional word character. For example, dot, dash, n-dash, numbers, percent sign are word character in Hungarian.
+
+### `<ignore>[list of chars]</ignore>`
+This element can contain a list of characters that should be ignored in dictionary words. Each character should be just a single letter, and separated from the others by a space.
+
+`<ignore>a e i o u</ignore>`
+
+**Hunspell documentation:**
+> Ignore characters from dictionary words, affixes and input words. Useful for optional characters, as Arabic diacritical marks (Harakat) or Hebrew niqqud.
+
+### Settings that require a flag attribute
+The following setting elements require a "flag" attribute. Consult the Hunspell documentation for more about how and when to use them.
+
+* `<checkSharpS flag="[flag]"/>`
+* `<circumfix flag="[flag]"/>`
+* `<forbiddenWord flag="[flag]"/>`
+* `<keepCase flag="[flag]"/>`
+* `<needAffix flag="[flag]"/>`
+* `<substandard flag="[flag]"/>`
 
 ## `<convert>...</convert>`
 
