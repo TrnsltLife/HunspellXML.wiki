@@ -241,10 +241,13 @@ Hunspell allows you to specify input and output conversion tables. (See the Huns
 ```
 
 ## `<suggestions>...</suggestions>`
+TODO
 
 ## `<compounds>...</compounds>`
+TODO
 
 ## `<affixes>...</affixes>`
+TODO
 
 ### `<prefix>...</prefix> and <suffix>...</suffix>`
 **Attributes:**
@@ -252,6 +255,7 @@ Hunspell allows you to specify input and output conversion tables. (See the Huns
 * cross [boolean] - can this affix combine with the opposite kind of affix (i.e. prefix with suffix or vice versa)
 
 #### `<multiply><group>...</group></multiply>`
+TODO
 
 #### `<rule .../>`
 **Attributes:**
@@ -261,16 +265,19 @@ Hunspell allows you to specify input and output conversion tables. (See the Huns
 * combineFlags [list of flags]
 * morph [text]
 
+TODO
+
 #### `<tests>...</tests>`
+TODO
 
 ##### `<good>Word List</good>`
+TODO
 
 ##### `<bad>Word List</bad>`
-
-# `<dictionaryFile>...</dictionaryFile>`
-
-# `<thesaurusFile>...</thesaurusFile>`
+TODO
 
 # `<dictionaryFile>...</dictionaryFile>` **(optional)**
+TODO
 
 # `<thesaurusFile>...</thesaurusFile>` **(required)**
+TODO
