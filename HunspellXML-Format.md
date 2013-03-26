@@ -192,7 +192,53 @@ The following setting elements require a "flag" attribute. Consult the Hunspell 
 * `<needAffix flag="[flag]"/>`
 * `<substandard flag="[flag]"/>`
 
+### `<checkSharpS flag="[flag]"/>`
+TODO
+
+### `<circumfix flag="[flag]"/>`
+TODO
+
+### `<forbiddenWord flag="[flag]"/>`
+TODO
+
+### `<keepCase flag="[flag]"/>`
+TODO
+
+### `<needAffix flag="[flag]"/>`
+TODO
+
+### `<substandard flag="[flag]"/>`
+TODO
+
+### Settings that require only an empty element
+The following elements do not require any attributes or text. They are empty elements that, by their presence, turn on a feature. Consult the Hunspell documentation for more about how and when to use them.
+* <complexPrefixes/> (Enables 2 prefixes and 1 suffix, instead of the normal 1 prefix and 2 suffixes)
+* <fullStrip/>
+
+### `<complexPrefixes/>`
+By default, Hunspell allows a chain of 3 affix rules: 2 suffixes and 1 prefix. However, if the `<complexPrefixes/>` setting is used, Hunspell will allow 2 prefixes and 1 suffix instead. You may want to change this setting if your language has more prefix slots than suffix slots.
+
+### `<fullStrip/>`
+**Hunspell documentation:**
+> With FULLSTRIP ,affixrules can strip full words, not only one less characters.
+> Note: conditions may be word length without FULLSTRIP ,too.
+
 ## `<convert>...</convert>`
+Hunspell allows you to specify input and output conversion tables. (See the Hunspell documentation and test files for ICONV and OCONV). These conversion tables are placed inside the `<convert>` element in HunspellXML.
+
+```
+<convert>
+	<input from="ş" to="ș"/>
+	<input from="ţ" to="ț"/>
+	<input from="Ş" to="Ș"/>
+	<input from="Ţ" to="Ț"/>
+
+	<output to="ş" from="ș"/>
+	<output to="ţ" from="ț"/>
+	<output to="Ş" from="Ș"/>
+	<output to="Ţ" from="Ț"/>
+</convert>
+```
 
 ## `<suggestions>...</suggestions>`
 
