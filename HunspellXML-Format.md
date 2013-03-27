@@ -10,7 +10,7 @@ The following conventions are used in describing the data format of the XML elem
 * [list of chars] - a list of characters separated by spaces
 * [flag] - the format of the flag datatype varies depending on what is set in the `<flagType>` element in the `<settings>` block
 * [list of flags] - a list of flags, separated by spaces
-* [locale] - a locale is an [ISO639-1](http://en.wikipedia.org/wiki/ISO_639-1), [ISO639-2](http://en.wikipedia.org/wiki/ISO_639-2), or [ISO639-3](http://en.wikipedia.org/wiki/ISO_639-3) language code, optionally followed by an underscore and an [ISO3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+* [locale] - a locale is an [ISO639-1](http://en.wikipedia.org/wiki/ISO_639-1), [ISO639-2](http://en.wikipedia.org/wiki/ISO_639-2), or [ISO639-3](http://en.wikipedia.org/wiki/ISO_639-3) language code, optionally followed by an underscore and an [ISO3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). (examples: en_US, ebo_CG, en, ebo)
 * [list of locales] - a list of locales, separated by spaces
 * [regex] - a simplied regular expression
 
