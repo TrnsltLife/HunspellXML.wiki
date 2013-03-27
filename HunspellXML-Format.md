@@ -251,7 +251,7 @@ Hunspell allows you to specify input and output conversion tables. (See the Huns
 	<mappings>...</mappings>
 	<noSuggestions flag="[flag]"/>
 	<warn flag="[flag]"/>
-	<forbidWarn flag="[flag]"/>
+	<forbidWarn/>
 	<maxCompoundSuggestions>[integer]</maxCompoundSuggestions>
 	<maxNGramSuggestions>[integer]</maxNGramSuggestions>
 	<maxDifference>[integer:0-10]</maxDifference>
@@ -359,6 +359,32 @@ In HunspellXML, the `<mappings>...</mappings>` element should contain a set of `
 ```
 
 The `<mappings>` element can be especially useful for languages that use a lot of diacritics on vowels (like tone marks, nasal marks, accent marks, etc.) 
+
+### `<noSuggestions flag="[flag]"/>`
+Words signed with the flag defined in `<noSuggestions.../>` will never be suggested to the user as a proper spelling for a misspelled word. You can apply this flag to vulgar and obscene words to prevent them from being suggested to the user. See also the `<subStandard.../>` option under `<settings>`.
+
+### `<warn flag="[flag]"/>`
+**Hunspell documentation:**
+> This flag is for rare words which are also often spelling mistakes.
+
+### `<forbidWarn/>`
+**Hunspell documentation:**
+> Words with flag WARN aren't accepted by the spell checker using this parameter.
+
+### `<maxCompoundSuggestions>[integer]</maxCompoundSuggestions>`
+
+### `<maxNGramSuggestions>[integer]</maxNGramSuggestions>`
+
+### `<maxDifference>[integer:0-10]</maxDifference>`
+
+### `<onlyMaxDifference/>`
+
+### `<noSplitSuggestions/>`
+
+### `<suggestionsWithDots/>`
+
+
+
 
 ## `<compounds>...</compounds>`
 The <suggestions> element contains settings and information designed to allow Hunspell to make better guesses when suggesting what word the user may have misspelled. It can contain the following elements, all of which are optional.
