@@ -241,10 +241,6 @@ Hunspell allows you to specify input and output conversion tables. (See the Huns
 ```
 
 ## `<suggestions>...</suggestions>`
-TODO
-
-## `<compounds>...</compounds>`
-The <suggestions> element contains settings and information designed to allow Hunspell to make better guesses when suggesting what word the user may have misspelled. It can contain the following elements, all of which are optional.
 
 ```
 <suggestions>
@@ -290,7 +286,64 @@ You can also use one of the prebuilt keyboard layouts by specifying the layout a
 * QWERTY
 * AZERTY
 * Dvorak
-`<keyboard layout="QWERTY|AZERTY|Dvorak"/>`
+
+`<keyboard layout="QWERTY"/>`
+
+### `<phone>...</phone>
+
+**Hunspell documentation:**
+> PHONE uses a table-driven phonetic transcription algorithm borrowed from Aspell. It is useful for languages with not pronunciation based orthography. You can add a full alphabet conversion and other rules for conversion of special letter sequences. For detailed documentation see http://aspell.net/man-html/Phonetic-Code.html. **Note:** Multibyte UTF-8 characters have not worked with bracket expression yet. Dash expression has signed bytes and not UTF-8 characters yet.
+
+In HunspellXML, the `<phone>...</phone>` element should contain a set of `<rule>[text]</rule>` elements. Each rule should contain a phone rule formatted according to the [ASpell rules](http://aspell.net/man-html/Phonetic-Code.html).
+
+Here are a couple of rules for English from the Hunspell tests/phone.aff file:
+```
+<phone>
+	<rule>ER(AEIOUY)-^ *R </rule>
+	<rule>GH(AEIOUY)-  K </rule>
+</phone>
+```
+
+### `<replacements>...</replacements>`
+
+In HunspellXML, the `<replacements>...</replacements>` element should contain a set of `<replace .../>` elements.
+
+#### `<replace .../>`
+**Attributes:**
+from [text] - the character(s) to replace
+to [text] - what to replace them with
+reverse [boolean] (optional) - whether the reverse rule should be generated automatically
+
+**Hunspell documentation:**
+> With this table, Hunspell can suggest the right forms for the typical faults of spelling when the incorrect form differs by more, than 1 letter from the right form. The search string supports the regex boundary signs (ˆ and $). For example a possible English replacement table definition to handle misspelled consonants:
+
+```
+<replacements>
+	<replace from="f" to="ph" reverse="true"/> (multiple)
+	<replace from="tion$" to="shun"/> (multiple)
+	<replace from="^cooccurr" to="co-occur"/> (multiple)
+	<replace from="^alot$" to="a_lot"/> (multiple)
+</replacements >
+```
+
+The reverse="true" attribute allows a shorthand., i.e. the following two examples are equivalent:
+
+```
+<replacements>
+	<replace from="f" to="ph"/> (multiple)
+	<replace from="ph" to="f"/> (multiple)
+</replacements>
+```
+
+```
+<replacements>
+	<replace from="f" to="ph" reverse="true"/>
+</replacements>
+```
+
+
+## `<compounds>...</compounds>`
+The <suggestions> element contains settings and information designed to allow Hunspell to make better guesses when suggesting what word the user may have misspelled. It can contain the following elements, all of which are optional.
 
 ## `<affixes>...</affixes>`
 TODO
