@@ -310,9 +310,9 @@ In HunspellXML, the `<replacements>...</replacements>` element should contain a 
 
 #### `<replace .../>`
 **Attributes:**
-from [text] - the character(s) to replace
-to [text] - what to replace them with
-reverse [boolean] (optional) - whether the reverse rule should be generated automatically
+* from [text] - the character(s) to replace
+* to [text] - what to replace them with
+* reverse [boolean] (optional) - whether the reverse rule should be generated automatically
 
 **Hunspell documentation:**
 > With this table, Hunspell can suggest the right forms for the typical faults of spelling when the incorrect form differs by more, than 1 letter from the right form. The search string supports the regex boundary signs (ˆ and $). For example a possible English replacement table definition to handle misspelled consonants:
