@@ -47,7 +47,7 @@ You can also use one of the prebuilt keyboard layouts by specifying the layout a
 
 `<keyboard layout="QWERTY"/>`
 
-# `<phone>...</phone>
+# `<phone>...</phone>`
 
 **Hunspell documentation:**
 > PHONE uses a table-driven phonetic transcription algorithm borrowed from Aspell. It is useful for languages with not pronunciation based orthography. You can add a full alphabet conversion and other rules for conversion of special letter sequences. For detailed documentation see http://aspell.net/man-html/Phonetic-Code.html. **Note:** Multibyte UTF-8 characters have not worked with bracket expression yet. Dash expression has signed bytes and not UTF-8 characters yet.
