@@ -21,13 +21,13 @@
 
 # `<tryChars>[list of chars]</tryChars>`
 **Attributes:**
-* capitalize [boolean] (optional)
+* **capitalize** [boolean] _optional_
 
 These are the characters that Hunspell should use to try to find correctly spelled words that are only one letter different from the misspelled word. Put them in the order of frequency, if possible. Use the capitalize="true" attribute to specify letters in just lowercase and have the uppercase letters added as well. Each item in the list should be only one character in length, separated by spaces.
 
 # `<keyboard>[text]</keyboard>`
 **Attributes:**
-* layout [QWERTY|AZERTY|Dvorak] (optional)
+* **layout** [QWERTY|AZERTY|Dvorak] _optional_
 
 Specify a list of neighboring keys on the keyboard. Non-neighbors are separated from each other by a vertical line.
 **Hunspell documentation:**
@@ -68,9 +68,9 @@ In HunspellXML, the `<replacements>...</replacements>` element should contain a 
 
 ## `<replace .../>`
 **Attributes:**
-* from [text] - the character(s) to replace
-* to [text] - what to replace them with
-* reverse [boolean] (optional) - whether the reverse rule should be generated automatically
+* **from** [text] - the character(s) to replace
+* **to** [text] - what to replace them with
+* **reverse** [boolean] _optional_ - whether the reverse rule should be generated automatically
 
 **Hunspell documentation:**
 > With this table, Hunspell can suggest the right forms for the typical faults of spelling when the incorrect form differs by more, than 1 letter from the right form. The search string supports the regex boundary signs (ˆ and $). For example a possible English replacement table definition to handle misspelled consonants:
