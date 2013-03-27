@@ -319,14 +319,16 @@ In HunspellXML, the `<replacements>...</replacements>` element should contain a 
 
 ```
 <replacements>
-	<replace from="f" to="ph" reverse="true"/> (multiple)
-	<replace from="tion$" to="shun"/> (multiple)
-	<replace from="^cooccurr" to="co-occur"/> (multiple)
-	<replace from="^alot$" to="a_lot"/> (multiple)
+	<replace from="f" to="ph" reverse="true"/>
+	<replace from="tion$" to="shun"/>
+	<replace from="^cooccurr" to="co-occur"/>
+	<replace from="^alot$" to="a_lot"/>
 </replacements >
 ```
 
-The reverse="true" attribute allows a shorthand., i.e. the following two examples are equivalent:
+**Notes:**
+1. You can use underscore _ in to suggest words separated by a space.
+2. The reverse="true" attribute allows a shorthand., i.e. the following two examples are equivalent:
 
 ```
 <replacements>
@@ -341,6 +343,22 @@ The reverse="true" attribute allows a shorthand., i.e. the following two example
 </replacements>
 ```
 
+### `<mappings>...</ mappings>`
+**Hunspell documentation:**
+> We can define language-dependent information on characters and character sequences that should be considered related (i.e. nearer than other chars not in the set) in the affix file (.aff) by a map table. With this table, Hunspell can suggest the right forms for words, which incorrectly choose the wrong letter or letter groups from a related set more than once in a word.
+
+See `<replacements>`.
+
+In HunspellXML, the `<mappings>...</mappings>` element should contain a set of `<map>[text]</map>` elements. Each `<map>[text]</map>` should contain a list of characters or characters sequences. Each character or character sequence should be separated from the next character by a space. Here is an example for English "f" and "ee" sounds.
+
+```
+<mappings>
+	<map>f ph gh</map> (multiple)
+	<map>e ea ee ey y i</map> (multiple)
+</mappings>
+```
+
+The `<mappings>` element can be especially useful for languages that use a lot of diacritics on vowels (like tone marks, nasal marks, accent marks, etc.) 
 
 ## `<compounds>...</compounds>`
 The <suggestions> element contains settings and information designed to allow Hunspell to make better guesses when suggesting what word the user may have misspelled. It can contain the following elements, all of which are optional.
