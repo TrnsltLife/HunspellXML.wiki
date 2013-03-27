@@ -328,7 +328,7 @@ In HunspellXML, the `<replacements>...</replacements>` element should contain a 
 
 **Notes:**
 1. You can use underscore _ in to suggest words separated by a space.
-2. The reverse="true" attribute allows a shorthand., i.e. the following two examples are equivalent:
+1. The reverse="true" attribute allows a shorthand., i.e. the following two examples are equivalent:
 
 ```
 <replacements>
