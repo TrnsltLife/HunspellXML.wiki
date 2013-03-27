@@ -244,7 +244,52 @@ Hunspell allows you to specify input and output conversion tables. (See the Huns
 TODO
 
 ## `<compounds>...</compounds>`
-TODO
+The <suggestions> element contains settings and information designed to allow Hunspell to make better guesses when suggesting what word the user may have misspelled. It can contain the following elements, all of which are optional.
+
+<suggestions>
+	<tryChars capitalize="[boolean]">[list of chars]</tryChars>
+	<keyboard>...</keyboard>
+	<phone>...</phone>
+	<replacements>...</replacements>
+	<mappings>...</mappings>
+	<noSuggestions flag="[flag]"/>
+	<warn flag="[flag]"/>
+	<forbidWarn flag="[flag]"/>
+	<maxCompoundSuggestions>[integer]</maxCompoundSuggestions>
+	<maxNGramSuggestions>[integer]</maxNGramSuggestions>
+	<maxDifference>[integer:0-10]</maxDifference>
+	<onlyMaxDifference/>
+	<noSplitSuggestions/>
+	<suggestionsWithDots/>
+</suggestions>
+```
+
+### `<tryChars>[list of chars]</tryChars>`
+**Attributes:**
+* capitalize [boolean] (optional)
+
+These are the characters that Hunspell should use to try to find correctly spelled words that are only one letter different from the misspelled word. Put them in the order of frequency, if possible. Use the capitalize="true" attribute to specify letters in just lowercase and have the uppercase letters added as well. Each item in the list should be only one character in length, separated by spaces.
+
+### `<keyboard>[text]</keyboard>`
+**Attributes:**
+* layout [QWERTY|AZERTY|Dvorak] (optional)
+
+Specify a list of neighboring keys on the keyboard. Non-neighbors are separated from each other by a vertical line.
+**Hunspell documentation:**
+> Hunspell searches and suggests words with one different character replaced by a neighbor KEY character. Not neighbor characters in KEY string separated by vertical line characters. Suggested KEY parameters for QWERTY and Dvorak keyboard layouts:
+> KEY qwertyuiop|asdfghjkl|zxcvbnm
+> KEY pyfgcrl|aeouidhtns|qjkxbmwvz
+> Using the first QWERTY layout, Hunspell suggests "nude" and "node" for "*nide". A character may have more neighbors, too:
+> KEY qwertzuop|yxcvbnm|qaw|say|wse|dsx|sy|edr|fdc|dx|rft|gfv|fc|tgz|hgb|gv|zhu|jhn|hb|uji|kjm|jn|iko|lkm
+
+Example:
+`<keyboard>qwertyuiop|asdfghjkl|zxcvbnm</keyboard>`
+
+You can also use one of the prebuilt keyboard layouts by specifying the layout attribute:
+* QWERTY
+* AZERTY
+* Dvorak
+`<keyboard layout="QWERTY|AZERTY|Dvorak"/>`
 
 ## `<affixes>...</affixes>`
 TODO
