@@ -193,22 +193,31 @@ The following setting elements require a "flag" attribute. Consult the Hunspell 
 * `<substandard flag="[flag]"/>`
 
 ### `<checkSharpS flag="[flag]"/>`
-TODO
+**Hunspell documentation:**
+> SS letter pair in uppercased (German) words may be upper case sharp s (ß). Hunspell can handle this special casing with the CHECKSHARPS declaration (see also KEEPCASE flag and tests/germancompounding example) in both spelling and suggestion.
 
 ### `<circumfix flag="[flag]"/>`
-TODO
+**Hunspell documentation:**
+> Affixes signed with CIRCUMFIX flag may be on a word when this word also has a prefix with CIRCUMFIX flag and vice versa.
 
 ### `<forbiddenWord flag="[flag]"/>`
-TODO
+**Hunspell documentation:**
+> This flag signs forbidden word form. Because affixed forms are also forbidden, we can subtract a subset from set of the accepted affixed and compound words.
 
 ### `<keepCase flag="[flag]"/>`
-TODO
+**Hunspell documentation:**
+> Forbid uppercased and capitalized forms of words signed with KEEPCASE flags. Useful for special orthographies (measurements and currency often keep their case in uppercased texts) and writing systems (e.g. keeping lower case of IPA characters).
+> Note: With CHECKSHARPS declaration, words with sharp s and KEEPCASE flag may be capitalized and uppercased, but uppercased forms of these words may not contain sharp s, only SS. See germancompounding example in the tests directory of the Hunspell distribution.
+> Note: Using lot of zero affixes may have a big cost, because every zero affix is checked under affix
+analysis before the other affixes.
 
 ### `<needAffix flag="[flag]"/>`
-TODO
+**Hunspell documentation:**
+> This flag signs virtual stems in the dictionary. Only affixed forms of these words will be accepted by Hunspell. Except, if the dictionary word has a homonym or a zero affix. NEEDAFFIX works also with prefixes and prefix + suffix combinations (see tests/pseudoroot5.*).
 
 ### `<substandard flag="[flag]"/>`
-TODO
+**Hunspell documentation:**
+> SUBSTANDARD flag signs affix rules and dictionary words (allomorphs) not used in morphological generation (and in suggestion in the future versions). See also NOSUGGEST.
 
 ### Settings that require only an empty element
 The following elements do not require any attributes or text. They are empty elements that, by their presence, turn on a feature. Consult the Hunspell documentation for more about how and when to use them.
