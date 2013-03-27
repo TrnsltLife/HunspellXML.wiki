@@ -17,24 +17,3 @@ The `<affixFile>` element corresponds to the Hunspell .aff file. It contains inf
 </affixFile>
 ...
 ```
-
-## `<settings>...</settings>`
-The settings element contains general settings that affect the Hunspell dictionary. `<languageCode>`, `<characterSet>` and `<flagType>` are required in HunspellXML.
-
-```
-<settings>
-	<languageCode>xxx_XX</languageCode>
-	<characterSet>UTF-8</characterSet>
-	<flagType>long</flagType>
-	<wordChars>- ' _</wordChars>
-	<ignore>- ' _</ignore>
-	<circumfix flag="CF"/>
-	<forbiddenWord flag="FW"/>
-	<keepCase flag="KC"/>
-	<needAffix flag="NA"/>
-	<substandard flag="ss"/>
-	<checkSharpS flag="SS"/>
-	<complexPrefixes/>
-	<fullStrip/>
-</settings>
-```
