@@ -1,5 +1,7 @@
 # `<suggestions>...</suggestions>`
 
+The `<suggestions>` element contains settings and information designed to allow Hunspell to make better guesses when suggesting what word the user may have misspelled. It can contain the following elements, all of which are optional.
+
 ```
 <suggestions>
 	<tryChars capitalize="[boolean]">[list of chars]</tryChars>
