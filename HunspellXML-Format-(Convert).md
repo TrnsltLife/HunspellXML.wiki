@@ -2,6 +2,8 @@
 [AffixFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28AffixFile%29) &gt;
 Convert
 
+***
+
 # `<convert>...</convert>`
 Hunspell allows you to specify input and output conversion tables. (See the Hunspell documentation and test files for ICONV and OCONV). These conversion tables are placed inside the `<convert>` element in HunspellXML.
 
