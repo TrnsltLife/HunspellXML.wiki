@@ -2,17 +2,17 @@ The file format specification below is currently just an overview. In depth expl
 
 # Conventions
 The following conventions are used in describing the data format of the XML elements:
-* [text] - any sequence of text
-* [integer] - an integer value
-* [integer:0-99] - an integer value with a minimum possible value of 0 and a maximum possible value of 99
 * [boolean] - a boolean variable with possible values of either "true" or "false"
 * [char] - a single character
 * [list of chars] - a list of characters separated by spaces
 * [flag] - the format of the flag datatype varies depending on what is set in the `<flagType>` element in the `<settings>` block
 * [list of flags] - a list of flags, separated by spaces
+* [integer] - an integer value
+* [integer:0-99] - an integer value with a minimum possible value of 0 and a maximum possible value of 99
 * [locale] - a locale is an [ISO639-1](http://en.wikipedia.org/wiki/ISO_639-1), [ISO639-2](http://en.wikipedia.org/wiki/ISO_639-2), or [ISO639-3](http://en.wikipedia.org/wiki/ISO_639-3) language code, optionally followed by an underscore and an [ISO3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). (examples: en_US, ebo_CG, en, ebo)
 * [list of locales] - a list of locales, separated by spaces
 * [regex] - a simplied regular expression
+* [text] - any sequence of characters
 
 # Top Level Elements
 The root `<hunspell>...</hunspell>` element can contain the following elements:
