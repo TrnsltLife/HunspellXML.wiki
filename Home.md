@@ -13,3 +13,20 @@ Defining your dictionary first in HunspellXML provides the following advantages 
 * [Java](http://java.oracle.com)
 * The groovy-all-[version].jar library from the [Groovy](http://groovy.codehaus.org) distribution.
 * The RelaxNG library (jing.jar) from [Thai Open Source](http://www.thaiopensource.com/relaxng/jing.html)
+* The hunspell.jar library and its jna.jar dependency from [HunspellJNA](https://github.com/dren-dk/HunspellJNA)
+
+# HunspellXML File Format Reference
+* [HunspellXML Format Overview](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format)
+* [Metadata](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Metadata%29)
+* [AffixFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28AffixFile%29)
+    * [Affixes](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29)
+    * [Compounds](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Compounds%29)
+    * [Convert](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Convert%29)
+    * [Settings](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29)
+    * [Suggestions](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Suggestions%29)
+* [DictionaryFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28DictionaryFile%29)
+* [ThesaurusFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28ThesaurusFile%29)
+* [Tests](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Tests%29)
+
+# Tips for Designing Your Dictionary Definition
+TODO
