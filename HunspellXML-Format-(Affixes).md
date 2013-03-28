@@ -43,7 +43,7 @@ The `<affixes>...</affixes>` element contains all the morphological rules for th
 * flag [flag] - The flag that identifies this set of prefix or suffix rules
 * cross [boolean] _optional_ - Indicates whether this affix can combine with the opposite kind of affix (i.e. prefix with suffix or vice versa)
 
-Each `<prefix>` or `<suffix>` has a required **flag** attribute that identifies the group of prefix or suffix rules that are grouped inside it. The words in the dictionary may contain a reference to this flag, which indicates that that word may combine with the prefixes or suffixes defined by the rules inside the `<prefix>` or `<suffix>` element.
+Each `<prefix>` or `<suffix>` has a required **flag** attribute that identifies the group of prefix or suffix rules that are grouped inside it. The words in the dictionary may contain a reference to this flag, which indicates that the word may combine with the prefixes or suffixes defined by the rules inside the `<prefix>` or `<suffix>` element.
 
 For example, given a word in the dictionary:
 ```
@@ -77,6 +77,8 @@ fish	fishes
 octopus	octopuses
 fox	foxes
 ```
+
+Note that since the word 'dog' does not end in 'h', 's', or 'x', it will never combine with the second NS rule to produce <u>doges</u>.
 
 # `<rule .../>`
 **Attributes:**
