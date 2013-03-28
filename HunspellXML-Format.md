@@ -22,7 +22,6 @@ The root `<hunspell>...</hunspell>` element can contain the following elements:
 * [`<dictionaryFile>...</dictionaryFile>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28DictionaryFile%29) _required_
 * [`<thesaurusFile>...</thesaurusFile>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28ThesaurusFile%29) _optional_
 * [`<tests>...</tests>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Tests%29) _optional_
-* `<comment>...</comment>` _optional_
 
 ```
 <hunspell>
@@ -38,6 +37,11 @@ The root `<hunspell>...</hunspell>` element can contain the following elements:
 # See the following sections:
 * [Metadata](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Metadata%29)
 * [AffixFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28AffixFile%29)
+> * [Affixes](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29)
+> * [Compounds](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Compounds%29)
+> * [Convert](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Convert%29)
+> * [Settings](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29)
+> * [Suggestions](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Suggestions%29)
 * [DictionaryFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28DictionaryFile%29)
 * [ThesaurusFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28ThesaurusFile%29)
 * [Tests](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Tests%29)
