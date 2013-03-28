@@ -35,6 +35,13 @@ The root `<hunspell>...</hunspell>` element can contain the following elements:
 </hunspell>
 ```
 
+# See the following sections:
+* [Metadata](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Metadata%29)
+* [AffixFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28AffixFile%29)
+* [DictionaryFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28DictionaryFile%29)
+* [ThesaurusFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28ThesaurusFile%29)
+* [Tests](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Tests%29)
+
 # `<suppress.../>`
 **Attributes:**
 * blankLines [boolean]
@@ -43,11 +50,28 @@ The root `<hunspell>...</hunspell>` element can contain the following elements:
 * myComments [boolean]
 * metadata [boolean]
 
-The suppress element allows you to hide metadata, comments, and blank lines from the final Hunspell affix file. You can enter comments inside the <affixFile> using <comment>...</comment>, but these can be hidden with myComments="true". You can enter blank lines with <br/>, but these can be hidden with myBlankLines="true".
+The suppress element allows you to hide metadata, comments, and blank lines from the final Hunspell affix file. By default, HunspellXML writes some section heading comments into the Hunspell .aff file, as well as including all the metadata elements as comments. These comments can be suppressed using the comments="false" and metadata="false" attributes.
 
-# See the following sections:
-* [Metadata](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Metadata%29)
-* [AffixFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28AffixFile%29)
-* [DictionaryFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28DictionaryFile%29)
-* [ThesaurusFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28ThesaurusFile%29)
-* [Tests](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Tests%29)
+You can also enter your own comments inside the `<affixFile>...</affixFile>` element using the `<comment>...</comment>` element (see below), but these can be hidden with myComments="true". You can enter blank lines with `<br/>`, but these can be hidden with myBlankLines="true".
+
+# `<comment>[text]</comment>`
+The `<comment>[text]</comment>` element is there to let you add comments to the Hunspell .aff file. Any text you place in the comment element will be written into the Hunspell .aff file with the comment character # at the start of the line. Multi-line text is fine.
+
+The `<comment>[text]</comment>` element can be placed anywhere _directly_ inside any of the following elements (it may not be placed inside sub-elements unless they are specified in this list):
+* `<metadata>...</metadata>`
+* `<customAttributes>...</customAttributes>`
+* `<affixFile>...</affixFile>`
+* `<affixes>...</affixes>`
+* `<compounds>...</compounds>`
+* `<convert>...</convert>` (only right before the first `<input .../>` element and before the first `<output .../>` element)
+* `<settings>...</settings>`
+* `<suggestions>..</suggestions>`
+
+The text inside the comment tags will be output into the dictionary .aff file at the place it occurs in the HunspellXML file, preceded by the # comment character.
+
+# `<br/>`
+The `<br/>` element can be placed anywhere the `<comment>[text]</comment>` element can go. It is used to write blank lines into the Hunspell .aff file, to allow you to format the .aff file to look the way you want.
+
+
+# `<!-- Standard XML Comments -->`
+Standard XML comments can go anywhere that XML allows. These can be useful for documenting your HunspellXML file or commenting out certain affix rules as you are testing your dictionary.
