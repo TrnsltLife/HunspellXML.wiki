@@ -98,8 +98,6 @@ analysis before the other affixes.
 
 # Settings that require only an empty element
 The following elements do not require any attributes or text. They are empty elements that, by their presence, turn on a feature. Consult the Hunspell documentation for more about how and when to use them.
-* <complexPrefixes/> (Enables 2 prefixes and 1 suffix, instead of the normal 1 prefix and 2 suffixes)
-* <fullStrip/>
 
 ## `<complexPrefixes/>`
 By default, Hunspell allows a chain of 3 affix rules: 2 suffixes and 1 prefix. However, if the `<complexPrefixes/>` setting is used, Hunspell will allow 2 prefixes and 1 suffix instead. You may want to change this setting if your language has more prefix slots than suffix slots.
