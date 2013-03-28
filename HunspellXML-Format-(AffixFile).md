@@ -1,6 +1,8 @@
 [HunspellXML Format](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format) &gt;
 AffixFile
 
+***
+
 # `<affixFile>...</affixFile>` **(required)**
 The `<affixFile>` element corresponds to the Hunspell .aff file. It contains information about:
 * [`<settings>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29) _required_ - general settings
