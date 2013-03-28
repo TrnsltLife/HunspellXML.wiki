@@ -7,7 +7,6 @@ The `<affixFile>` element corresponds to the Hunspell .aff file. It contains inf
 * [`<convert>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Convert%29) _optional_ - data input and output conversions
 
 ```
-...
 <affixFile>
 	<settings> ... </settings>
 	<convert> ... </convert>
@@ -15,5 +14,11 @@ The `<affixFile>` element corresponds to the Hunspell .aff file. It contains inf
 	<compounds> ... </compounds>
 	<affixes> ... </affixes>
 </affixFile>
-...
 ```
+
+# See the following sections:
+* [Affixes](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29)
+* [Compounds](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Compounds%29)
+* [Convert](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Convert%29)
+* [Settings](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29)
+* [Suggestions](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Suggestions%29)
