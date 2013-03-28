@@ -1,3 +1,8 @@
+[HunspellXML Format](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format) &gt;
+Metadata
+
+***
+
 # `<metadata>...</metadata>` **(optional)**
 The elements inside metadata are used to create the plugins for LibreOffice, Firefox, and Opera. They can also affect the file name for the Hunspell .dic and .aff file. The `<metadata>` element and all its children are optional, but without it, the generated dictionary plugins will have no useful metadata. Example data is filled in below.
 
