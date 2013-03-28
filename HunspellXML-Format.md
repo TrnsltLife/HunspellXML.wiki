@@ -35,7 +35,7 @@ The root `<hunspell>...</hunspell>` element can contain the following elements:
 </hunspell>
 ```
 
-# `<suppress.../>` **(optional)**
+# `<suppress.../>`
 **Attributes:**
 * blankLines [boolean]
 * myBlankLines [boolean]
@@ -44,3 +44,10 @@ The root `<hunspell>...</hunspell>` element can contain the following elements:
 * metadata [boolean]
 
 The suppress element allows you to hide metadata, comments, and blank lines from the final Hunspell affix file. You can enter comments inside the <affixFile> using <comment>...</comment>, but these can be hidden with myComments="true". You can enter blank lines with <br/>, but these can be hidden with myBlankLines="true".
+
+# See the following sections:
+* [Metadata](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Metadata%29)
+* [AffixFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28AffixFile%29)
+* [DictionaryFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28DictionaryFile%29)
+* [ThesaurusFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28ThesaurusFile%29)
+* [Tests](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Tests%29)
