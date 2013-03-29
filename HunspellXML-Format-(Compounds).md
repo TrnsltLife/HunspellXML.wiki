@@ -10,8 +10,8 @@ language. See the Hunspell documentation for more information. All of these elem
 
 ```
 <compounds>
-	<breakChars>[list of chars]</breakChars>
-	<compoundRules>...</compoudRules>
+	<breakChars>[list of text]</breakChars>
+	<compoundRules>...</compoundRules>
 	<compoundPatterns>...</compoundPatterns>
 	<compoundMin>[integer]</compoundMin>
 	<compoundWordMax>[integer]</compoundWordMax>
@@ -31,5 +31,36 @@ language. See the Hunspell documentation for more information. All of these elem
 	<checkCompoundTriple/>
 	<simplifiedTriple/>
 	<forceUpperCase/>
-</ compounds >
+</compounds >
+```
+
+# `<breakChars>[list of text]</breakChars>`
+**Attributes:**
+* **off** [boolean] _optional_
+
+**Hunspell documentation:**
+> Define new break points for breaking words and checking word parts separately. Use ˆ and $ to delete characters at end and start of the word. Rationale: useful for compounding with joining character or strings (for example, hyphen in English and German or hyphen and n-dash in Hungarian). Dashes are often bad break points for tokenization, because compounds with dashes may contain not valid parts, too.) With BREAK, Hunspell can check both side of these compounds, breaking the words at dashes and n-dashes.
+
+Each character or character sequence should be separated from the next by a space.
+
+`<breakChars>- --</breakChars>`
+
+or
+
+`<breakChars>- ˆ- -$</breakChars>`
+
+If you specify `<breakChars off="true"/>` instead of a list of characters, break detection will be turned off (like Hunspell's BREAK 0 command).
+
+`<breakChars off="true"/>`
+
+# `<compoundRules>...</ compoundRules>`
+**Hunspell documentation:**
+> Define custom compound patterns with a regex-like syntax. The first COMPOUNDRULE is a header with the number of the following COMPOUNDRULE definitions. Compound patterns consist compound flags, parentheses, star and question mark meta characters. A flag followed by a ‘*’ matches a word sequence of 0 or more matches of words signed with this compound flag. A flag followed by a ‘?’ matches a word sequence of 0 or 1 matches of a word signed with this compound flag. See tests/compound*.* examples. 
+> Note: en_US dictionary of OpenOffice.org uses COMPOUNDRULE for ordinal number recognition (1st, 2nd, 11th, 12th, 22nd, 112th, 1000122nd etc.)."
+
+```
+<compoundRules>
+	<rule>(VB)?(NS)*</rule>
+	<rule>(AX)*</rule>
+</compoundRules>
 ```
