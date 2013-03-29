@@ -2,6 +2,7 @@
 
 ***
 
+# Introduction
 HunspellXML defines an XML format for creating [Hunspell](http://hunspell.sourceforge.net/) dictionaries, and a [Groovy](http://groovy.codehaus.org) library (which can be used in Java) for transforming dictionaries described in HunspellXML into the standard [Hunspell format](http://sourceforge.net/projects/hunspell/files/Hunspell/Documentation/).
 
 # Purpose of HunspellXML
@@ -25,6 +26,9 @@ Defining your dictionary first in HunspellXML provides the following advantages 
 * The groovy-all-[version].jar library from the [Groovy](http://groovy.codehaus.org) distribution.
 * The RelaxNG library (jing.jar) from [Thai Open Source](http://www.thaiopensource.com/relaxng/jing.html)
 * The hunspell.jar library and its jna.jar dependency from [HunspellJNA](https://github.com/dren-dk/HunspellJNA)
+
+# User Interface
+If you don't want to write your own program to interface with the HunspellXML library, you can use the [HunspellXML Converter](https://github.com/TrnsltLife/HunspellXMLConverter). Just drop your HunspellXML file onto the running HunspellXML Converter window and it will automatically create your Hunspell dictionary, all the Hunspell plugins, as well as giving you a text area to try out the spell-check functionality of your new Hunspell dictionary.
 
 # HunspellXML File Format Reference
 * [HunspellXML Format Overview](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format)
