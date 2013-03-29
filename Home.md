@@ -1,4 +1,4 @@
-<img src="https://hunspellxml.googlecode.com/files/HX.png" title="HunspellXML" alt="HunspellXML">
+<img src="https://hunspellxml.googlecode.com/files/HX.png" width="64" height="64" title="HunspellXML" alt="HunspellXML">
 
 HunspellXML defines an XML format for creating [Hunspell](http://hunspell.sourceforge.net/) dictionaries, and a [Groovy](http://groovy.codehaus.org) library (which can be used in Java) for transforming dictionaries described in HunspellXML into the standard [Hunspell format](http://sourceforge.net/projects/hunspell/files/Hunspell/Documentation/).
 
