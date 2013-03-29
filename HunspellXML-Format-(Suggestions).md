@@ -1,3 +1,8 @@
+<img src="https://hunspellxml.googlecode.com/files/HX.png" width="64" height="64" title="HunspellXML" alt="HunspellXML">&nbsp;&nbsp;
+[HunspellXML Format](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format) &gt;
+[AffixFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28AffixFile%29) &gt;
+Suggestions
+
 # `<suggestions>...</suggestions>`
 
 The `<suggestions>` element contains settings and information designed to allow Hunspell to make better guesses when suggesting what word the user may have misspelled. It can contain the following elements, all of which are optional.
