@@ -6,6 +6,7 @@
     1. WORD -> PREFIX -> SUFFIX -> PREFIX
     2. WORD -> SUFFIX -> PREFIX -> SUFFIX
 3. As long as [`<needAffix...>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#needaffix-flagflag) and/or [`<circumfix.../>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#circumfix-flagflag) flags are not involved, two prefixes and one suffix, or two suffixes and one prefix, can be combined in any order, except for that in 2 above.
+4. When starting with a prefix rule and crossing over to two suffix rules, or starting with a prefix rule and crossing over to two suffix rules, all of the rules must bear the `cross="true"` attribute.
 
 ### Summary of Valid Affixation Paths for Complex Suffixes
 1. WORD -> PREFIX
