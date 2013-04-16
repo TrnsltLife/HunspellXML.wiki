@@ -145,8 +145,10 @@
 
 ## Combining Prefixes and Suffixes while using the [`<needAffix...>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#needaffix-flagflag) flag
 1. If you want to apply three levels of [`<needAffix...>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#needaffix-flagflag) flags, there are only two valid paths:
-    1. WORD -> INNER-SUFFIX -> OUTER-SUFFIX -> PREFIX
-    2. WORD -> INNER-PREFIX -> OUTER-PREFIX -> SUFFIX (when using the [`<complexPrefixes/>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#complexprefixes) setting.)
+    1. If two-suffix mode (complex suffixes) is enabled as it is by default:
+`WORD -> INNER-SUFFIX -> OUTER-SUFFIX -> PREFIX`
+    2. When using the [`<complexPrefixes/>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#complexprefixes) setting to enable two-prefix mode:
+`WORD -> INNER-PREFIX -> OUTER-PREFIX -> SUFFIX`
 
 
 ## Use of the Circumfix Flag
