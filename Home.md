@@ -44,6 +44,7 @@ If you don't want to write your own program to interface with the HunspellXML li
 * [Tests](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Tests%29)
 
 # Tips for Designing Your Dictionary Definition
-* [Affix Rules - Creating a Position Class Chart](wiki/Affix-Rules-Creating-a-Position-Class-Chart)
-* [Affix Rules - Constraints on NeedAffix and Circumfix](wiki/Affix-Rules-Constraints-on-NeedAffix-and-Circumfix)
-* [Affix Rules - Lingala Verb Example](wiki/Affix-Rules-Lingala-Verb-Example)
+* Affix Rules
+    * [Creating a Position Class Chart](wiki/Affix-Rules:-Creating-a-Position-Class-Chart)
+    * [Undocumented Hunspell Constraints](wiki/Affix-Rules:-Undocumented Hunspell Constraints)
+    * [Lingala Verb Example](wiki/Affix-Rules:-Lingala-Verb-Example)
