@@ -2,10 +2,10 @@
 
 ## Combining Prefixes and Suffixes
 1. If a single suffix and a single prefix are combined, they can be combined in any order.
-2. The affixation path may not bounce back and forth across the root word. That is to say, the following to affixation paths are invalid:
+2. No double-crossing! The affixation path may not bounce back and forth across the root word. That is to say, the following to affixation paths are invalid:
     1. WORD -> PREFIX -> SUFFIX -> PREFIX
     2. WORD -> SUFFIX -> PREFIX -> SUFFIX
-3. As long as [`<needAffix...>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#needaffix-flagflag) and/or [`<circumfix.../>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#circumfix-flagflag) flags are not involved, two prefixes and one suffix, or two suffixes and one prefix, can be combined in any order, except for that in 2 above.
+3. As long as [`<needAffix...>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#needaffix-flagflag) and/or [`<circumfix.../>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#circumfix-flagflag) flags are not involved, two prefixes and one suffix, or two suffixes and one prefix, can be combined in any order, except for double-crossing as described in 2 above.
 4. When starting with a prefix rule and crossing over to two suffix rules, or starting with a prefix rule and crossing over to two suffix rules, all of the rules must bear the `cross="true"` attribute.
 
 ### Summary of Valid Affixation Paths for Complex Suffixes
@@ -117,10 +117,13 @@
 		<bad>respectful respectfully</bad>
 		
 		<!-- Invalid Rule Set! 7. WORD -> INNER-SUFFIX -> PREFIX -> OUTER-SUFFIX -->
-		<!-- These tests are what you might expect to succeed. 
-		     In actuality, intractably will fail. 
+		<!-- Based on rule set 7, you might expect these words to be identified as correctly spelled:
+		     tract, tractable, intractable, intractably
+		     In actuality, intractably will be flagged as misspelled. 
+			 Rule set 7 incorrectly attempts to cross from suffix to prefix and back to suffix, which is invalid.
 			 It could be fixed by rearranging the rules to INNER-SUFFIX -> OUTER-SUFFIX -> PREFIX.
 		-->
+
 		<good>tract tractable intractable intractably</good>
 		<bad>intract</bad>
 	</tests>	
