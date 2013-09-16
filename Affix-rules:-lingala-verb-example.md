@@ -22,5 +22,5 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 <tr><td>bo- (2pl)</td><td></td><td></td><td></td><td></td><td>-a (imperative)</td></tr>
 <tr><td>ba- (3pl)</td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td></td><td>ko- (future)</td><td></td><td></td><td></td><td>-a</td></tr>
-<tr><td></td><td>ko- (infinitive)</td><td></td><td></td><td></td><td>-a</td></tr>
+<tr><td>[No Subject Prefix]</td><td>ko- (infinitive)</td><td></td><td></td><td></td><td>-a</td></tr>
 </table>
