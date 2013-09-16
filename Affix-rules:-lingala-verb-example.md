@@ -14,10 +14,10 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 
 <table>
 <tr><td>Subject Marker (-3)</td><td>Tense/Aspect (-2)</td><td>Reflexive (-1)</td><td>Verb Root (0)</td><td>Extension (+1)</td><td>Tense/Aspect (+2)</td></tr>
-<tr><td>na- (1sg)</td><td></td><td>mi- (reflexive)</td><td>zal (to be)</td><td>-ol (reversive)</td><td>-i (present perfect)</td></tr>
-<tr><td>o- (2sg)</td><td></td><td></td><td>ling (to love)</td><td>-is (causative)</td><td>-a (simple present)</td></tr>
-<tr><td>a- (3sg animate)</td><td></td><td></td><td>lamb (to cook)</td><td>-el (applicative)</td><td>-aka (recurrent present)</td></tr>
-<tr><td>e- (3sg inanimate)</td><td></td><td></td><td>luk (to look for)</td><td>-am (passive)</td><td>-aki (undefined past)</td></tr>
+<tr><td>na- (1sg)</td><td></td><td>mi- (reflexive)</td><td>zal (be)</td><td>-ol (reversive)</td><td>-i (present perfect)</td></tr>
+<tr><td>o- (2sg)</td><td></td><td></td><td>ling (love)</td><td>-is (causative)</td><td>-a (simple present)</td></tr>
+<tr><td>a- (3sg animate)</td><td></td><td></td><td>lamb (cook)</td><td>-el (applicative)</td><td>-aka (recurrent present)</td></tr>
+<tr><td>e- (3sg inanimate)</td><td></td><td></td><td>luk (look for)</td><td>-am (passive)</td><td>-aki (undefined past)</td></tr>
 <tr><td>to- (1pl)</td><td></td><td></td><td>kom (write)</td><td>-an (reciprocal)</td><td>-aka (undefined distant past)</td></tr>
 <tr><td>bo- (2pl)</td><td></td><td></td><td></td><td></td><td>-a (imperative)</td></tr>
 <tr><td>ba- (3pl)</td><td></td><td></td><td></td><td></td><td></td></tr>
