@@ -24,3 +24,10 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 <tr><td></td><td>ko- (future)</td><td></td><td></td><td></td><td>-a</td></tr>
 <tr><td>[No Subject Prefix]</td><td>ko- (infinitive)</td><td></td><td></td><td></td><td>-a</td></tr>
 </table>
+
+A few notes to information that isn't specifically indicated in this chart:
+* The verb root (0) must always be present, along with:
+    * the tense/aspect "-a" (imperative) (+2)
+    * or at least a subject marker (-3) and a tense/aspect marker (+2)
+* Any of the subject markers (-3) can occur with the future (-2), reflexive (-3), any verb root (0), any extension (+1), and any tense/aspect (+2), but not with the infinitive (-2).
+* The future (-2) always combines with tense/aspect "-a" (+2).
