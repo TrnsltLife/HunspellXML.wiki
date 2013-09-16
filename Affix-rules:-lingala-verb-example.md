@@ -27,7 +27,9 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 
 A few notes to information that isn't specifically indicated in this chart:
 * The verb root (0) must always be present, along with:
-    * the tense/aspect "-a" (imperative) (+2)
+    * the tense/aspect "-a" (imperative) (+2),
+    * the infinitive marker (-2) and the "-a" suffix (+2),
     * or at least a subject marker (-3) and a tense/aspect marker (+2)
+* The extension (+1) and reflexive (-1) affixes are always optional.
 * Any of the subject markers (-3) can occur with the future (-2), reflexive (-3), any verb root (0), any extension (+1), and any tense/aspect (+2), but not with the infinitive (-2).
-* The future (-2) always combines with tense/aspect "-a" (+2).
+* The future (-2) always combines only with tense/aspect "-a" (+2).
