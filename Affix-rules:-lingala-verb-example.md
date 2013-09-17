@@ -89,7 +89,7 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 <!-- td -->
 <td rowspan="3">
 	<table>
-	<tr><td valign="center" rowpspan="3">-a</td><td>(future)</td></tr>
+	<tr><td valign="center" rowspan="3">-a</td><td>(future)</td></tr>
 	<tr><!-- td --><td>(imperative)</td></tr>
 	<tr><!-- td --><td>(infinitive)</td></tr>
 	</table>
