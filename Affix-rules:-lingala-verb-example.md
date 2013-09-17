@@ -12,6 +12,7 @@ The process of creating a position class chart is described in Paul Kroeger's bo
 
 Let's assume that a linguist has analyzed Lingala and presented us with the following position class chart. With this in hand, we're now ready to begin creating the HunspellXML that will allow the spell checker to create valid spelling rules based on this information.
 
+### Standard Position Chart
 <table>
 <thead>
 <tr>
@@ -121,6 +122,8 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 </tbody>
 </table>
 
+
+### Schematic Chart
 A more schematic version of this table might look like this:
 
 <table>
@@ -188,6 +191,7 @@ A more schematic version of this table might look like this:
 * Nodes in (parentheses) are optional.
 * [Nothing] indicates a blank node (i.e. nothing goes there).
 
+### Schematic Chart with Flow Arrows
 In working through this presentation of the data, you're meant to start in a cell at the left and work through on the same level all the way across the chart. The cell you end in should be in the same row as the cell you started in. Of course, the [Subject], (Reflexive), [Verb Root], and [Final -a Vowel] nodes occupy more than one row, but you should still be able to follow the flow of arrows at the level of a single row. That represents the valid spelling for all Lingala verbs in this model.
 
 <table>
