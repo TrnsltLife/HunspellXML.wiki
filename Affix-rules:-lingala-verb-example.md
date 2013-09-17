@@ -120,3 +120,69 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 </tr>
 </tbody>
 </table>
+
+A more schematic version of this table might look like this:
+* Obligatory nodes are in [square brackets].
+* Nodes in (parentheses) are optional.
+* [Nothing] indicates a blank node (i.e. nothing goes there).
+
+<table>
+<tbody>
+<tr>
+<td valign="center" rowspan="2">
+[Subject]
+</td>
+
+<td valign="center">
+[Nothing]
+</td>
+
+<td valign="center" rowspan="4">
+(Reflexive)
+</td>
+
+<td valign="center" rowspan="4">
+[Verb Root]
+</td>
+
+<td valign="center" rowspan="4">
+(Extension)
+</td>
+
+<td valign="center">
+[Tense/Aspect]
+</td>
+</tr>
+
+<tr>
+<!-- td -->
+<td>[Future]</td>
+<!-- td -->
+<!-- td -->
+<!-- td -->
+<td rowspan="3">
+[-a Vowel]
+</td>
+</tr>
+
+<tr>
+<td>
+[Imperative Subject]
+</td>
+<td>[Nothing]</td>
+<!-- td -->
+<!-- td -->
+<!-- td -->
+<!-- td -->
+</tr>
+
+<tr>
+<td>[Nothing]</td>
+<td>[Infinitive]</td>
+<!-- td -->
+<!-- td -->
+<!-- td -->
+<!-- td -->
+</tr>
+</tbody>
+</table>
