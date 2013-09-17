@@ -12,7 +12,15 @@ The process of creating a position class chart is described in Paul Kroeger's bo
 
 Let's assume that a linguist has analyzed Lingala and presented us with the following position class chart. With this in hand, we're now ready to begin creating the HunspellXML that will allow the spell checker to create valid spelling rules based on this information.
 
-<table border="1" cellpadding="0" cellspacing="0">
+<table>
+<tr>
+	<td>Subject Marker (-3)</td>
+	<td>Tense/Aspect (-2)</td>
+	<td>Reflexive (-1)</td>
+	<td>Verb Root (0)</td>
+	<td>Extension (+1)</td>
+	<td>Tense/Aspect (+2)</td>
+</tr>
 <tr>
 <td valign="center">
 	<table>
@@ -74,19 +82,10 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 </tr>
 
 <tr>
-<td>Ø-</td>
-<td>ko- (infinitive)</td>
-<!-- td -->
-<!-- td -->
-<!-- td -->
-<td>-a</td>
-</tr>
-
-<tr>
 <td>
 	<table>
-	<tr><td>Ø-</td></tr>
-	<tr><td>bo- (2sg)</td></tr>
+	<tr><td>Ø- (2sg)</td></tr>
+	<tr><td>bo- (2pl)</td></tr>
 	</table>
 </td>
 <td>Ø-</td>
@@ -95,6 +94,16 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 <!-- td -->
 <td>-a (imperative)</td>
 </tr>
+
+<tr>
+<td>Ø-</td>
+<td>ko- (infinitive)</td>
+<!-- td -->
+<!-- td -->
+<!-- td -->
+<td>-a</td>
+</tr>
+
 </table>
 
 A few notes to information that isn't specifically indicated in this chart:
