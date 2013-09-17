@@ -30,7 +30,7 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 	<tr><td>na- (1sg)</td></tr>
 	<tr><td>o- (2sg)</td></tr>
 	<tr><td>a- (3sg anim.)</td></tr>
-	<tr><td>e- (3sg inanim.)</td></tr>
+	<tr><td>e- (3sg inan.)</td></tr>
 	<tr><td>to- (1pl)</td></tr>
 	<tr><td>bo- (2pl)</td></tr>
 	<tr><td>ba- (3pl)</td></tr>
