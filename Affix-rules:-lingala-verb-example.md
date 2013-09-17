@@ -25,7 +25,7 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 </thead>
 <tbody>
 <tr>
-<td valign="center">
+<td valign="center" rowspan="2">
 	<table>
 	<tr><td>na- (1sg)</td></tr>
 	<tr><td>o- (2sg)</td></tr>
@@ -37,21 +37,18 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 	</table>
 </td>
 
-<td valign="center">
-	<table>
-	<tr><td>Ø-</td></tr>
-	<tr><td>ko- (future)</td></tr>
-	</table>
+<td valign="center" style="height:15em; min-height:15em !important;">
+Ø-
 </td>
 
-<td valign="center" rowspan="3">
+<td valign="center" rowspan="4">
 	<table>
 	<tr><td>Ø-</td></tr>
 	<tr><td>mi- (reflexive)</td></tr>
 	</table>
 </td>
 
-<td valign="center" rowspan="3">
+<td valign="center" rowspan="4">
 	<table>
 	<tr><td>zal (be)</td></tr>
 	<tr><td>ling (love)</td></tr>
@@ -62,7 +59,7 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 	</table>
 </td>
 
-<td valign="center" rowspan="3">
+<td valign="center" rowspan="4">
 	<table>
 	<tr><td>-Ø</td></tr>
 	<tr><td>-ol (reversive)</td></tr>
@@ -85,6 +82,15 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 </tr>
 
 <tr>
+<!-- td -->
+<td>ko- (future)</td>
+<!-- td -->
+<!-- td -->
+<!-- td -->
+<td rowspan="3">-a</td>
+</tr>
+
+<tr>
 <td>
 	<table>
 	<tr><td>Ø- (2sg)</td></tr>
@@ -95,7 +101,7 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 <!-- td -->
 <!-- td -->
 <!-- td -->
-<td>-a (imperative)</td>
+<!-- td -->
 </tr>
 
 <tr>
@@ -104,16 +110,18 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 <!-- td -->
 <!-- td -->
 <!-- td -->
-<td>-a</td>
+<!-- td -->
 </tr>
 </tbody>
 </table>
 
-A few notes to information that isn't specifically indicated in this chart:
-* The verb root (0) must always be present, along with:
-    * either the tense/aspect "-a" (imperative) (+2),
-    * or the infinitive marker (-2) and the "-a" suffix (+2),
-    * or at least one subject marker (-3) and one tense/aspect marker (+2)
+A few notes about the chart:
+* The verb root (0) must always be present
+* Positions (-1) and (+1) are always optional
+* There are three different rows in the table that define requirements for how positions (-3), (-2), and (+2) must combine:
+    * a subject marker from the top row (na/o/a/etc.) and a tense/aspect marker from the top row (+2)
+    * a subject marker from the middle row (Ø or bo-), Ø- for the tense/aspect marker, and -a (imperative) in position (+2)
+    * a null subject marker, the ko- (infinitive) marker, and -a in position (+2)
 * The extension (+1) and reflexive (-1) affixes are always optional.
 * None of the subject markers (-3) may occur with the infinitive (-2).
 * The future (-2) always combines only with tense/aspect "-a" (+2).
