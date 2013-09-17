@@ -20,11 +20,11 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 <tr><td>e- (3sg inanimate)</td><td>"</td><td>"</td><td>luk (to look for)</td><td>-el (applicative)</td><td>-aki (undefined past)</td></tr>
 <tr><td>to- (1pl)</td><td>"</td><td>"</td><td>kom (write)</td><td>-am (passive)</td><td>-aka (undefined distant past)</td></tr>
 <tr><td>bo- (2pl)</td><td>"</td><td>"</td><td>"</td><td>-an (reciprocal)</td><td></td></tr>
-<tr><td>ba- (3pl)</td><td>"</td><td>"</td><td>"</td><td>"</td><td>-a (future)</td></tr>
-<tr><td></td><td>ko- (future)</td><td>"</td><td>"</td><td>"</td><td></td></tr>
+<tr><td>ba- (3pl)</td><td>ko- (future)</td><td>"</td><td>"</td><td>"</td><td>-a (future)</td></tr>
+<tr><td></td><td></td><td>"</td><td>"</td><td>"</td><td></td></tr>
 <tr><td>Ø</td><td>ko- (infinitive)</td><td>"</td><td>"</td><td>"</td><td>-a</td></tr>
-<tr><td>Ø</td><td></td><td>"</td><td>"</td><td>"</td><td>-a (imperative)</td></tr>
-<tr><td>bo- (2pl)</td><td></td><td>"</td><td>"</td><td>"</td><td>-a (imperative)</td></tr>
+<tr><td>Ø</td><td>Ø</td><td>"</td><td>"</td><td>"</td><td>-a (imperative)</td></tr>
+<tr><td>bo- (2pl)</td><td>Ø</td><td>"</td><td>"</td><td>"</td><td>-a (imperative)</td></tr>
 </table>
 
 A few notes to information that isn't specifically indicated in this chart:
