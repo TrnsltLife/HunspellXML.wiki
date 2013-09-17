@@ -37,8 +37,8 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 	</table>
 </td>
 
-<td valign="center" style="height:15em; min-height:15em !important;">
-Ø-
+<td valign="center">
+<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>Ø-<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;
 </td>
 
 <td valign="center" rowspan="4">
