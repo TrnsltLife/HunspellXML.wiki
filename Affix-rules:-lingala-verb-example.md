@@ -188,7 +188,7 @@ A more schematic version of this table might look like this:
 * Nodes in (parentheses) are optional.
 * [Nothing] indicates a blank node (i.e. nothing goes there).
 
-In working through this presentation of the data, you're meant to start in a cell at the left and work through on the same level all the way across the chart. The cell you end in should be in the same row as the cell you started in.
+In working through this presentation of the data, you're meant to start in a cell at the left and work through on the same level all the way across the chart. The cell you end in should be in the same row as the cell you started in. Of course, the [Subject], (Reflexive), [Verb Root], and [Final -a Vowel] nodes occupy more than one row, but you should still be able to follow the flow of arrows at the level of a single row. That represents the valid spelling for all Lingala verbs in this model.
 
 <table>
 <tbody>
@@ -230,7 +230,7 @@ In working through this presentation of the data, you're meant to start in a cel
 <!-- td -->
 <td>→</td>
 <td rowspan="3">
-[-a Vowel]
+[Final -a Vowel]
 </td>
 </tr>
 
