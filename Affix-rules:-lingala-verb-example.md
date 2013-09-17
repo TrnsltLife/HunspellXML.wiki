@@ -187,3 +187,81 @@ A more schematic version of this table might look like this:
 * Obligatory nodes are in [square brackets].
 * Nodes in (parentheses) are optional.
 * [Nothing] indicates a blank node (i.e. nothing goes there).
+
+In working through this presentation of the data, you're meant to start in a cell at the left and work through on the same level all the way across the chart. The cell you end in should be in the same row as the cell you started in.
+
+<table>
+<tbody>
+<tr>
+<td valign="center" rowspan="2">
+[Subject]
+</td>
+<td>→</td>
+<td valign="center">
+[Nothing]
+</td>
+<td>→</td>
+<td valign="center" rowspan="4">
+(Reflexive)
+</td>
+<td>→</td>
+<td valign="center" rowspan="4">
+[Verb Root]
+</td>
+<td>→</td>
+<td valign="center" rowspan="4">
+(Extension)
+</td>
+<td>→</td>
+<td valign="center">
+[Tense/Aspect]
+</td>
+</tr>
+
+<tr>
+<!-- td -->
+<td>→</td>
+<td>[Future]</td>
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<td rowspan="3">
+[-a Vowel]
+</td>
+</tr>
+
+<tr>
+<td>
+[Imperative Subject]
+</td>
+<td>→</td>
+<td>[Nothing]</td>
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<!-- td -->
+</tr>
+
+<tr>
+<td>[Nothing]</td>
+<td>→</td>
+<td>[Infinitive]</td>
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<!-- td -->
+</tr>
+</tbody>
+</table>
