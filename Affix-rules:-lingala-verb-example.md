@@ -15,7 +15,7 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 <table>
 <thead>
 <tr>
-	<td>Subject Marker (-3)</td>
+	<td>Subject (-3)</td>
 	<td>Tense/Aspect (-2)</td>
 	<td>Reflexive (-1)</td>
 	<td>Verb Root (0)</td>
