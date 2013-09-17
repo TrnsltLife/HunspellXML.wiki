@@ -122,9 +122,6 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 </table>
 
 A more schematic version of this table might look like this:
-* Obligatory nodes are in [square brackets].
-* Nodes in (parentheses) are optional.
-* [Nothing] indicates a blank node (i.e. nothing goes there).
 
 <table>
 <tbody>
@@ -186,3 +183,7 @@ A more schematic version of this table might look like this:
 </tr>
 </tbody>
 </table>
+
+* Obligatory nodes are in [square brackets].
+* Nodes in (parentheses) are optional.
+* [Nothing] indicates a blank node (i.e. nothing goes there).
