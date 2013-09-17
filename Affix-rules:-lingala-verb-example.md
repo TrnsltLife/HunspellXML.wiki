@@ -122,77 +122,8 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 </tbody>
 </table>
 
-
-### Schematic Chart
-A more schematic version of this table might look like this:
-
-<table>
-<tbody>
-<tr>
-<td valign="center" rowspan="2">
-[Subject]
-</td>
-
-<td valign="center">
-[Nothing]
-</td>
-
-<td valign="center" rowspan="4">
-(Reflexive)
-</td>
-
-<td valign="center" rowspan="4">
-[Verb Root]
-</td>
-
-<td valign="center" rowspan="4">
-(Extension)
-</td>
-
-<td valign="center">
-[Tense/Aspect]
-</td>
-</tr>
-
-<tr>
-<!-- td -->
-<td>[Future]</td>
-<!-- td -->
-<!-- td -->
-<!-- td -->
-<td rowspan="3">
-[-a Vowel]
-</td>
-</tr>
-
-<tr>
-<td>
-[Imperative Subject]
-</td>
-<td>[Nothing]</td>
-<!-- td -->
-<!-- td -->
-<!-- td -->
-<!-- td -->
-</tr>
-
-<tr>
-<td>[Nothing]</td>
-<td>[Infinitive]</td>
-<!-- td -->
-<!-- td -->
-<!-- td -->
-<!-- td -->
-</tr>
-</tbody>
-</table>
-
-* Obligatory nodes are in [square brackets].
-* Nodes in (parentheses) are optional.
-* [Nothing] indicates a blank node (i.e. nothing goes there).
-
 ### Schematic Chart with Flow Arrows
-In working through this presentation of the data, you're meant to start in a cell at the left and work through on the same level all the way across the chart. The cell you end in should be in the same row as the cell you started in. Of course, the [Subject], (Reflexive), [Verb Root], and [Final -a Vowel] nodes occupy more than one row, but you should still be able to follow the flow of arrows at the level of a single row. That represents the valid spelling for all Lingala verbs in this model.
+A more schematic version of this table might look like this:
 
 <table>
 <tbody>
@@ -269,3 +200,9 @@ In working through this presentation of the data, you're meant to start in a cel
 </tr>
 </tbody>
 </table>
+
+* Obligatory nodes are in [square brackets].
+* Nodes in (parentheses) are optional.
+* [Nothing] indicates a blank node (i.e. nothing goes there).
+
+In working through this presentation of the data, you're meant to start in a cell at the left and work through on the same level all the way across the chart. The cell you end in should be in the same row as the cell you started in. Of course, the [Subject], (Reflexive), [Verb Root], and [Final -a Vowel] nodes occupy more than one row, but you should still be able to follow the flow of arrows at the level of a single row. That represents the valid spelling for all Lingala verbs in this model.
