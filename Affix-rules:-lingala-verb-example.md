@@ -13,6 +13,7 @@ The process of creating a position class chart is described in Paul Kroeger's bo
 Let's assume that a linguist has analyzed Lingala and presented us with the following position class chart. With this in hand, we're now ready to begin creating the HunspellXML that will allow the spell checker to create valid spelling rules based on this information.
 
 <table>
+<thead>
 <tr>
 	<td>Subject Marker (-3)</td>
 	<td>Tense/Aspect (-2)</td>
@@ -21,6 +22,8 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 	<td>Extension (+1)</td>
 	<td>Tense/Aspect (+2)</td>
 </tr>
+</thead>
+<tbody>
 <tr>
 <td valign="center">
 	<table>
@@ -103,7 +106,7 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 <!-- td -->
 <td>-a</td>
 </tr>
-
+</tbody>
 </table>
 
 A few notes to information that isn't specifically indicated in this chart:
