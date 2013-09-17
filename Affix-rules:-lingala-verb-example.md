@@ -44,7 +44,7 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 <td valign="center" rowspan="4">
 	<table>
 	<tr><td>Ø-</td></tr>
-	<tr><td>mi- (reflexive)</td></tr>
+	<tr><td>mi- (reflex.)</td></tr>
 	</table>
 </td>
 
@@ -62,21 +62,21 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 <td valign="center" rowspan="4">
 	<table>
 	<tr><td>-Ø</td></tr>
-	<tr><td>-ol (reversive)</td></tr>
-	<tr><td>-is (causative)</td></tr>
-	<tr><td>-el (appropriate)</td></tr>
-	<tr><td>-am (passive)</td></tr>
-	<tr><td>-an (reciprocal)</td></tr>
+	<tr><td>-ol (revers.)</td></tr>
+	<tr><td>-is (caus.)</td></tr>
+	<tr><td>-el (approp.)</td></tr>
+	<tr><td>-am (pass.)</td></tr>
+	<tr><td>-an (recipr.)</td></tr>
 	</table>
 </td>
 
 <td valign="center">
 	<table>
-	<tr><td>-i (present perfect)</td></tr>
-	<tr><td>-a (simple present)</td></tr>
-	<tr><td>-aka (habitual)</td></tr>
-	<tr><td>-aki (undefined past)</td></tr>
-	<tr><td>-aka (undefined distant past)</td></tr>
+	<tr><td>-i (pres. perf.)</td></tr>
+	<tr><td>-a (simp. pres.)</td></tr>
+	<tr><td>-aka (habit.)</td></tr>
+	<tr><td>-aki (undef. past)</td></tr>
+	<tr><td>-aka (undef. distant past)</td></tr>
 	</table>
 </td>
 </tr>
@@ -106,7 +106,7 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 
 <tr>
 <td>Ø-</td>
-<td>ko- (infinitive)</td>
+<td>ko- (infinit.)</td>
 <!-- td -->
 <!-- td -->
 <!-- td -->
