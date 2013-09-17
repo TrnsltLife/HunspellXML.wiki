@@ -120,14 +120,3 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 </tr>
 </tbody>
 </table>
-
-A few notes about the chart:
-* The verb root (0) must always be present
-* Positions (-1) and (+1) are always optional
-* There are three different rows in the table that define requirements for how positions (-3), (-2), and (+2) must combine:
-    * a subject marker from the top row (na/o/a/etc.) and a tense/aspect marker from the top row (+2)
-    * a subject marker from the middle row (Ø or bo-), Ø- for the tense/aspect marker, and -a (imperative) in position (+2)
-    * a null subject marker, the ko- (infinitive) marker, and -a in position (+2)
-* The extension (+1) and reflexive (-1) affixes are always optional.
-* None of the subject markers (-3) may occur with the infinitive (-2).
-* The future (-2) always combines only with tense/aspect "-a" (+2).
