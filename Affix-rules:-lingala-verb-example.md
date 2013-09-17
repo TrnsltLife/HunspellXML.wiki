@@ -14,15 +14,15 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 
 <table>
 <tr><td>Subject Marker (-3)</td><td>Tense/Aspect (-2)</td><td>Reflexive (-1)</td><td>Verb Root (0)</td><td>Extension (+1)</td><td>Tense/Aspect (+2)</td></tr>
-<tr><td>na- (1sg)</td><td>\</td><td>\/Ø</td><td>\/zal (to be)</td><td>\/Ø</td><td>\-i (present perfect)</td></tr>
-<tr><td>o- (2sg)</td><td>|</td><td>|mi- (reflexive)</td><td>|ling (to love)</td><td>|-ol (reversive)</td><td>|-a (simple present)</td></tr>
-<tr><td>a- (3sg animate)</td><td>|</td><td>|</td><td>|lamb (to cook)</td><td>|-is (causative)</td><td>|-aka (recurrent present)</td></tr>
-<tr><td>e- (3sg inanimate)</td><td>|</td><td>|</td><td>|luk (to look for)</td><td>|-el (applicative)</td><td>|-aki (undefined past)</td></tr>
-<tr><td>to- (1pl)</td><td>|</td><td>|</td><td>|kom (write)</td><td>|-am (passive)</td><td>|-aka (undefined distant past)</td></tr>
-<tr><td>bo- (2pl)</td><td>|</td><td>|</td><td>|</td><td>|-an (reciprocal)</td><td>|-a (imperative)</td></tr>
-<tr><td>ba- (3pl)</td><td>|Ø</td><td>|</td><td>|</td><td>|</td><td>|</td></tr>
-<tr><td></td><td>/ko- (future)</td><td>|</td><td>|</td><td>|</td><td>|}-a</td></tr>
-<tr><td>Ø</td><td>}ko- (infinitive)</td><td>/\</td><td>/\</td><td>/\</td><td>/}-a</td></tr>
+<tr><td>na- (1sg)</td><td></td><td>mi- (reflexive)</td><td>zal (be)</td><td>-ol (reversive)</td><td>-i (present perfect)</td></tr>
+<tr><td>o- (2sg)</td><td></td><td></td><td>ling (love)</td><td>-is (causative)</td><td>-a (simple present)</td></tr>
+<tr><td>a- (3sg animate)</td><td></td><td></td><td>lamb (cook)</td><td>-el (applicative)</td><td>-aka (recurrent present)</td></tr>
+<tr><td>e- (3sg inanimate)</td><td></td><td></td><td>luk (look for)</td><td>-am (passive)</td><td>-aki (undefined past)</td></tr>
+<tr><td>to- (1pl)</td><td></td><td></td><td>kom (write)</td><td>-an (reciprocal)</td><td>-aka (undefined distant past)</td></tr>
+<tr><td>bo- (2pl)</td><td></td><td></td><td></td><td></td><td>-a (imperative)</td></tr>
+<tr><td>ba- (3pl)</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>ko- (future)</td><td></td><td></td><td></td><td>-a</td></tr>
+<tr><td></td><td>ko- (infinitive)</td><td></td><td></td><td></td><td>-a</td></tr>
 </table>
 
 A few notes to information that isn't specifically indicated in this chart:
