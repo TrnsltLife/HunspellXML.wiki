@@ -127,7 +127,7 @@ A more schematic version of this table might look like this:
 
 <table>
 <thead>
-<tr><td>Prefix 3</td><td></td><td>Prefix 2</td><td></td><td>Prefix 1</td><td></td><td>Root</td><td></td><td>Suffix 1</td><td>Suffix 2</td></tr>
+<tr><td>Prefix 3</td><td></td><td>Prefix 2</td><td></td><td>Prefix 1</td><td></td><td>Root</td><td></td><td>Suffix 1</td><td></td><td>Suffix 2</td></tr>
 </thead>
 <tbody>
 <tr>
