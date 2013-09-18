@@ -126,6 +126,9 @@ Let's assume that a linguist has analyzed Lingala and presented us with the foll
 A more schematic version of this table might look like this:
 
 <table>
+<thead>
+<tr><td>Prefix 3</td><td></td><td>Prefix 2</td><td></td><td>Prefix 1</td><td></td><td>Root</td><td></td><td>Suffix 1</td><td>Suffix 2</td></tr>
+</thead>
 <tbody>
 <tr>
 <td valign="center" rowspan="2">
