@@ -206,3 +206,8 @@ A more schematic version of this table might look like this:
 * [Nothing] indicates a blank node (i.e. nothing goes there).
 
 In working through this presentation of the data, you're meant to start in a cell at the left and work through on the same level all the way across the chart. The cell you end in should be in the same row as the cell you started in. Of course, the [Subject], (Reflexive), [Verb Root], and [Final -a Vowel] nodes occupy more than one row, but you should still be able to follow the flow of arrows at the level of a single row. That represents the valid spelling for all Lingala verbs in this model.
+
+## Affix Slot Limitations in Hunspell
+There is a problem with these charts though. We can't transfer these ideas directly into Hunspell, because Hunspell has a maximum limit of three affix slots that can be defined in addition to the root word in the dictionary. That's a problem because our chart above has 3 prefix slots and 2 suffix slots: a total of 5. (Hunspell also limits these 3 affixes to being a combination of either 2 prefixes and 1 suffix, or 1 prefix and 2 suffixes.)
+
+Fortunately, we can cross-multiply the affixes from one slot with a neighboring slot, and reduce the number of affix slots. This comes at a cost of having to specify more affix rules. For example, cross-multiplying the 7 "Subject" prefixes with the 2 affixes in the "Reflexive" prefix (null prefix and "mi-") would result in 14 rules. Forunately, HunspellXML makes it easier to specify these rules using the `<multiply><group>...</group></multiply>` syntax.
