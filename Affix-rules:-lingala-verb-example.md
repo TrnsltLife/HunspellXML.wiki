@@ -211,3 +211,51 @@ In working through this presentation of the data, you're meant to start in a cel
 There is a problem with these charts though. We can't transfer these ideas directly into Hunspell, because Hunspell has a maximum limit of three affix slots that can be defined in addition to the root word in the dictionary. That's a problem because our chart above has 3 prefix slots and 2 suffix slots: a total of 5. (Hunspell also limits these 3 affixes to being a combination of either 2 prefixes and 1 suffix, or 1 prefix and 2 suffixes.)
 
 Fortunately, we can cross-multiply the affixes from one slot with a neighboring slot, and reduce the number of affix slots. This comes at a cost of having to specify more affix rules. For example, cross-multiplying the 7 "Subject" prefixes with the 2 affixes in the "Reflexive" prefix (null prefix and "mi-") would result in 14 rules. Forunately, HunspellXML makes it easier to specify these rules using the `<multiply><group>...</group></multiply>` syntax.
+
+In this chart, we combine neighboring affixes to further simplify the schematic chart above, leaving us with just a single prefix slot and a single suffix slot.
+
+<table>
+<tbody>
+<tr>
+<td valign="center">
+[Subject+Reflexive]
+</td>
+<td>→</td>
+<td valign="center" rowspan="4">
+[Verb Root]
+</td>
+<td>→</td>
+<td valign="center">
+[Extension+Tense/Aspect]
+</td>
+</tr>
+
+<tr>
+<td>[Subject+Future+Reflexive]</td>
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<td rowspan="3">
+[Extension+Final -a Vowel]
+</td>
+</tr>
+
+<tr>
+<td>
+[Imperative Subject+Reflexive]
+</td>
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<!-- td -->
+</tr>
+
+<tr>
+<td>[Infinitive+Reflexive]</td>
+<td>→</td>
+<!-- td -->
+<td>→</td>
+<!-- td -->
+</tr>
+</tbody>
+</table>
