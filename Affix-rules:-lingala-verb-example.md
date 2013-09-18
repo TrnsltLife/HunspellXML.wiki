@@ -215,6 +215,9 @@ Fortunately, we can cross-multiply the affixes from one slot with a neighboring 
 In this chart, we combine neighboring affixes to further simplify the schematic chart above, leaving us with just a single prefix slot and a single suffix slot.
 
 <table>
+<thead>
+<tr><td>Prefix 1</td><td></td><td>Root</td><td></td><td>Suffix 1</td></tr>
+</thead>
 <tbody>
 <tr>
 <td valign="center">
