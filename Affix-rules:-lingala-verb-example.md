@@ -265,3 +265,17 @@ In this chart, we combine neighboring affixes to further simplify the schematic 
 </tr>
 </tbody>
 </table>
+
+As you can see, there are a total of 6 affixation rules that need to be defined.
+
+### Rule 1: [Subject+Reflexive]
+
+### Rule 2: [Subject+Future+Reflexive]
+
+### Rule 3: [Imperative Subject+Reflexive]
+
+### Rule 4: [Infinitive+Reflexive]
+
+### Rule 4: [Extension+Tense/Aspect]
+
+### Rule 5: [Infinitive+Reflexive]
