@@ -224,7 +224,7 @@ In this chart, we combine neighboring affixes to further simplify the schematic 
 <tbody>
 <tr>
 <td valign="center">
-[Subject+Reflexive]
+1. [Subject+Reflexive]
 </td>
 <td>→</td>
 <td valign="center" rowspan="4">
@@ -232,23 +232,23 @@ In this chart, we combine neighboring affixes to further simplify the schematic 
 </td>
 <td>→</td>
 <td valign="center">
-[Extension+Tense/Aspect]
+5. [Extension+Tense/Aspect]
 </td>
 </tr>
 
 <tr>
-<td>[Subject+Future+Reflexive]</td>
+<td>2. [Subject+Future+Reflexive]</td>
 <td>→</td>
 <!-- td -->
 <td>→</td>
 <td rowspan="3">
-[Extension+Final -a Vowel]
+6. [Extension+Final -a Vowel]
 </td>
 </tr>
 
 <tr>
 <td>
-[Imperative Subject+Reflexive]
+3. [Imperative Subject+Reflexive]
 </td>
 <td>→</td>
 <!-- td -->
@@ -257,7 +257,7 @@ In this chart, we combine neighboring affixes to further simplify the schematic 
 </tr>
 
 <tr>
-<td>[Infinitive+Reflexive]</td>
+<td>4. [Infinitive+Reflexive]</td>
 <td>→</td>
 <!-- td -->
 <td>→</td>
