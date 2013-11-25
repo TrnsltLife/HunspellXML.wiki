@@ -273,6 +273,7 @@ As you can see, there are a total of 6 affixation rules that need to be defined.
 Since a suffix is always required, and prefixes are optional in some cases, we will create the suffix rules first, and then create the prefix rules.
 
 ### Rule 1: [Subject+Reflexive]
+Looking back at the [Standard Position Chart](https://github.com/TrnsltLife/HunspellXML/wiki/Affix-rules:-lingala-verb-example#standard-position-chart), we can see that we need to create a rule that combines the subject prefix na/o/a/e/to/bo/ba with either a null or mi- prefix for the reflexive slot.
 
 ### Rule 2: [Subject+Future+Reflexive]
 
