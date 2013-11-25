@@ -278,11 +278,11 @@ Looking back at the [Standard Position Chart](https://github.com/TrnsltLife/Huns
 Since there are two prefix slots that we are combining together into one Hunspell affix slot, we need to use the HunspellXML [`<multiply><group>...</group></multiply>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29#multiplygroupgroupmultiply) elements to describe these rules.
 
 ```
-<prefix flag="SU"① cross="true"②>
-	<multiply>③
-		<group>④
+<prefix flag="SU" cross="true"②>
+	<multiply>
+		<group>
 			<!-- simple subject prefixes -->
-			<rule add="na"⑤ remove="0"⑥ where="."⑦ combineFlags="NA ET"⑧/>
+			<rule add="na" remove="0" where="." combineFlags="NA ET"/>
 			<rule add="o" remove="0" where="." combineFlags="NA ET"/>
 			<rule add="a" remove="0" where="." combineFlags="NA ET"/>
 			<rule add="e" remove="0" where="." combineFlags="NA ET"/>
@@ -290,7 +290,7 @@ Since there are two prefix slots that we are combining together into one Hunspel
 			<rule add="bo" remove="0" where="." combineFlags="NA ET"/>
 			<rule add="ba" remove="0" where="." combineFlags="NA ET"/>
 		</group>
-		<group>④
+		<group>
 			<!-- null morpheme or "mi-" reflexive morpheme -->
 			<rule add="" remove="0" where="." combineFlags="NA ET"/>
 			<rule add="mi" remove="0" where="." combineFlags="NA ET"/>
@@ -299,7 +299,7 @@ Since there are two prefix slots that we are combining together into one Hunspel
 </prefix>
 ```
 
-The basic usage of the [prefix and suffix elements](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29#prefixprefix-and-suffixsuffix)
+The basic usage of the [`<prefix>` and `<suffix>` elements](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29#prefixprefix-and-suffixsuffix)
 and the [`<rule .../>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29#rule-) are described [here](HunspellXML-Format-%28Affixes%29).
 
 In the code above:
@@ -307,6 +307,13 @@ In the code above:
 * `cross="true"` means that this prefix rule is allowed to combine with suffix rules, thus "crossing" over the root word in position slot 0.
 * the `<multiply>` element signals that instead of a set of simple rules, this prefix will contain several groups of rules. Each group will be cross-multiplied with each other group to create a much longer list of affix rules.
 * the `<group>` elements (there should be at least two) contain a list of `<rule.../>` elements.
+* in the `<rule.../>` element:
+    * `add="na"` means that "na" should be added as a prefix to the word.
+	* `remove="0"` means that nothing should be removed from the front of the word before adding the "na" prefix.
+	* where="." is a simplified regular expression, indicating that the "na" can be added to any word no matter what character the word starts with.
+	* combineFlags="NA ET" - this rule indicates what other prefix or suffix rules this rule may combine with.
+	    * In this case, the rule may combine with the "ET" rule. We'll define that rule below in Rule 5: [Extension+Tense/Aspect]. 
+		* The "NA" presupposes that in the `<settings>` section of the affix file, we have specified a settings rule like this: `<needAffix flag="NA"/>`. The "needAffix" element creates a flag we can use to mean that the current word or affix rule cannot stand alone. It must be combined with another affix before it results in a valid word. You can see what this means when you look at the chart. It's not sufficient to have a position -2 slot (subect) and the root word. A tense suffix is also required. So the "combineFlags" rule is saying that these rules *must* be combined with another affix rule to be valid, and that the (only) affix rule that it can combine with in this case is "ET".
 
 In this case, the prefix rule above is equivalent to writing out each individual rule like this:
 ```
