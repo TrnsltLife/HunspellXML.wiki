@@ -275,6 +275,30 @@ Since a suffix is always required, and prefixes are optional in some cases, we w
 ### Rule 1: [Subject+Reflexive]
 Looking back at the [Standard Position Chart](https://github.com/TrnsltLife/HunspellXML/wiki/Affix-rules:-lingala-verb-example#standard-position-chart), we can see that we need to create a rule that combines the subject prefix na/o/a/e/to/bo/ba with either a null or mi- prefix for the reflexive slot.
 
+Since there are two prefix slots that we are combining together into one Hunspell affix slot, we need to use the HunspellXML '<multiply><group>...</group></multiply>' elements to describe these rules.
+
+'''
+<prefix flag="SU"① cross="true"②>
+	<multiply>③
+		<group>④
+			<!-- simple subject prefixes -->
+			<rule add="na"⑤ remove="0"⑥ where="."⑦ combineFlags="NA ET"⑧/>
+			<rule add="o" remove="0" where="." combineFlags="NA ET"/>
+			<rule add="a" remove="0" where="." combineFlags="NA ET"/>
+			<rule add="e" remove="0" where="." combineFlags="NA ET"/>
+			<rule add="to" remove="0" where="." combineFlags="NA ET"/>
+			<rule add="bo" remove="0" where="." combineFlags="NA ET"/>
+			<rule add="ba" remove="0" where="." combineFlags="NA ET"/>
+		</group>
+		<group>④
+			<!-- null morpheme or "mi-" reflexive morpheme -->
+			<rule add="" remove="0" where="." combineFlags="NA ET"/>
+			<rule add="mi" remove="0" where="." combineFlags="NA ET"/>
+		</group>
+	</multiply>
+</prefix>
+'''
+
 ### Rule 2: [Subject+Future+Reflexive]
 
 ### Rule 3: [Imperative Subject+Reflexive]
