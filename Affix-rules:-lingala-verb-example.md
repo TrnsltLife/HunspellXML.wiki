@@ -302,6 +302,34 @@ Since there are two prefix slots that we are combining together into one Hunspel
 The basic usage of the [prefix and suffix elements](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29#prefixprefix-and-suffixsuffix)
 and the [`<rule .../>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29#rule-) are described [here](HunspellXML-Format-%28Affixes%29).
 
+In the code above:
+* `flag="SU"` is the shorthand name for this rule which can be referred to by a root word in the dictionary wordlist file, and by other affix rules.
+* `cross="true"` means that this prefix rule is allowed to combine with suffix rules, thus "crossing" over the root word in position slot 0.
+* the `<multiply>` element signals that instead of a set of simple rules, this prefix will contain several groups of rules. Each group will be cross-multiplied with each other group to create a much longer list of affix rules.
+* the `<group>` elements (there should be at least two) contain a list of `<rule.../>` elements.
+
+In this case, the prefix rule above is equivalent to writing out each individual rule like this:
+```
+<prefix flag="SU" cross="true"②>
+	<!-- simple subject prefixes -->
+	<rule add="na" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="o" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="a" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="e" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="to" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="bo" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="ba" remove="0" where="." combineFlags="NA ET"/>
+	<!-- subject prefixes plus the "mi-" reflexive morpheme -->
+	<rule add="nami" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="omi" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="ami" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="emi" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="tomi" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="bomi" remove="0" where="." combineFlags="NA ET"/>
+	<rule add="bami" remove="0" where="." combineFlags="NA ET"/>
+</prefix>
+```
+
 ### Rule 2: [Subject+Future+Reflexive]
 
 ### Rule 3: [Imperative Subject+Reflexive]
