@@ -299,6 +299,9 @@ Since there are two prefix slots that we are combining together into one Hunspel
 </prefix>
 ```
 
+The basic usage of the [prefix and suffix elements](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29#prefixprefix-and-suffixsuffix)
+and the [`<rule .../>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29#rule-) are described [here](HunspellXML-Format-%28Affixes%29).
+
 ### Rule 2: [Subject+Future+Reflexive]
 
 ### Rule 3: [Imperative Subject+Reflexive]
