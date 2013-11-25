@@ -1,6 +1,6 @@
 # Lingala Verb Example
 
-This example will guide you through the process involved in creating HunspellXML affixation rules for a simplified analysis of Lingala verbs.
+This example will guide you through the process involved in creating HunspellXML affixation rules for a simplified analysis of regular Lingala verbs.
 
 ## Create a Position Class Chart
 
@@ -272,10 +272,6 @@ As you can see, there are a total of 6 affixation rules that need to be defined.
 
 Since a suffix is always required, and prefixes are optional in some cases, we will create the suffix rules first, and then create the prefix rules.
 
-### Rule 4: [Extension+Tense/Aspect]
-
-### Rule 5: [Infinitive+Reflexive]
-
 ### Rule 1: [Subject+Reflexive]
 
 ### Rule 2: [Subject+Future+Reflexive]
@@ -283,3 +279,7 @@ Since a suffix is always required, and prefixes are optional in some cases, we w
 ### Rule 3: [Imperative Subject+Reflexive]
 
 ### Rule 4: [Infinitive+Reflexive]
+
+### Rule 5: [Extension+Tense/Aspect]
+
+### Rule 6: [Infinitive+Reflexive]
