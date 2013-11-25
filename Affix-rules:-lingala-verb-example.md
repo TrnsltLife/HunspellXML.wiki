@@ -278,7 +278,7 @@ Looking back at the [Standard Position Chart](https://github.com/TrnsltLife/Huns
 Since there are two prefix slots that we are combining together into one Hunspell affix slot, we need to use the HunspellXML [`<multiply><group>...</group></multiply>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29#multiplygroupgroupmultiply) elements to describe these rules.
 
 ```
-<prefix flag="SU" cross="true"②>
+<prefix flag="SU" cross="true">
 	<multiply>
 		<group>
 			<!-- simple subject prefixes -->
@@ -317,7 +317,7 @@ In the code above:
 
 In this case, the prefix rule above is equivalent to writing out each individual rule like this:
 ```
-<prefix flag="SU" cross="true"②>
+<prefix flag="SU" cross="true">
 	<!-- simple subject prefixes -->
 	<rule add="na" remove="0" where="." combineFlags="NA ET"/>
 	<rule add="o" remove="0" where="." combineFlags="NA ET"/>
