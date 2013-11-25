@@ -224,7 +224,7 @@ In this chart, we combine neighboring affixes to further simplify the schematic 
 <tbody>
 <tr>
 <td valign="center">
-1. [Subject+Reflexive]
+1. [Subject+Reflexive](SU)
 </td>
 <td>→</td>
 <td valign="center" rowspan="4">
@@ -232,23 +232,23 @@ In this chart, we combine neighboring affixes to further simplify the schematic 
 </td>
 <td>→</td>
 <td valign="center">
-5. [Extension+Tense/Aspect]
+5. [Extension+Tense/Aspect](ET)
 </td>
 </tr>
 
 <tr>
-<td>2. [Subject+Future+Reflexive]</td>
+<td>2. [Subject+Future+Reflexive](SF)</td>
 <td>→</td>
 <!-- td -->
 <td>→</td>
 <td rowspan="3">
-6. [Extension+Final -a Vowel]
+6. [Extension+Final -a Vowel](EA)
 </td>
 </tr>
 
 <tr>
 <td>
-3. [Imperative Subject+Reflexive]
+3. [Imperative Subject+Reflexive](IS)
 </td>
 <td>→</td>
 <!-- td -->
@@ -257,7 +257,7 @@ In this chart, we combine neighboring affixes to further simplify the schematic 
 </tr>
 
 <tr>
-<td>4. [Infinitive+Reflexive]</td>
+<td>4. [Infinitive+Reflexive](IF)</td>
 <td>→</td>
 <!-- td -->
 <td>→</td>
@@ -270,6 +270,12 @@ In this chart, we combine neighboring affixes to further simplify the schematic 
 
 As you can see, there are a total of 6 affixation rules that need to be defined.
 
+Since a suffix is always required, and prefixes are optional in some cases, we will create the suffix rules first, and then create the prefix rules.
+
+### Rule 4: [Extension+Tense/Aspect]
+
+### Rule 5: [Infinitive+Reflexive]
+
 ### Rule 1: [Subject+Reflexive]
 
 ### Rule 2: [Subject+Future+Reflexive]
@@ -277,7 +283,3 @@ As you can see, there are a total of 6 affixation rules that need to be defined.
 ### Rule 3: [Imperative Subject+Reflexive]
 
 ### Rule 4: [Infinitive+Reflexive]
-
-### Rule 4: [Extension+Tense/Aspect]
-
-### Rule 5: [Infinitive+Reflexive]
