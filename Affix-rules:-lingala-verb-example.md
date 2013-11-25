@@ -356,6 +356,34 @@ Also note that while the "SU" prefix rules required ("NA") combination with the 
 			<rule add="ba" remove="0" where="." combineFlags="NA EA"/>
 		</group>
 		<group>
+			<!-- Future morpheme -->
+			<rule add="ko" remove="0" where="." combineFlags="NA EA"/>
+		</group>
+		<group>
+			<!-- null morpheme or "mi-" reflexive morpheme -->
+			<rule add="" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="mi" remove="0" where="." combineFlags="NA EA"/>
+		</group>
+	</multiply>
+</prefix>
+```
+
+The above prefix multiply group maintains a clear distinction between the three slots - subject, future, and reflexive. It would be fine though to combine the future "ko" slot with the reflexive "mi" slot to result in the following prefix multiply group.
+
+```
+<prefix flag="SF" cross="true">
+	<multiply>
+		<group>
+			<!-- Subject prefixes -->
+			<rule add="na" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="o" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="a" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="e" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="to" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="bo" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="ba" remove="0" where="." combineFlags="NA EA"/>
+		</group>
+		<group>
 			<!-- Future ko- morpheme + null morpheme or "mi-" reflexive morpheme -->
 			<rule add="ko" remove="0" where="." combineFlags="NA EA"/>
 			<rule add="komi" remove="0" where="." combineFlags="NA EA"/>
@@ -363,6 +391,7 @@ Also note that while the "SU" prefix rules required ("NA") combination with the 
 	</multiply>
 </prefix>
 ```
+
 
 ### Rule 3: [Imperative Subject+Reflexive]
 
