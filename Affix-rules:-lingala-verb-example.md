@@ -392,8 +392,33 @@ The above prefix multiply group maintains a clear distinction between the three 
 </prefix>
 ```
 
-
 ### Rule 3: [Imperative Subject+Reflexive]
+Here is one way to write the rules for the imperative+reflexive prefixes:
+```
+<prefix flag="IS" cross="true">
+	<multiply>
+		<group>
+			<rule add="" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="bo" remove="0" where="." combineFlags="NA EA"/>
+		</group>
+		<group>
+			<rule add="" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="mi" remove="0" where="." combineFlags="NA EA"/>
+		</group>
+	</multiply>
+</prefix>
+```
+
+But since there are only two rules in each group, it might actually be easier to just specify the four necessary rules. This depends on individual preference however. Less typing, or greater similarity with the position class chart?
+
+```
+<prefix flag="IS" cross="true">
+	<rule add="" remove="0" where="." combineFlags="NA EA"/>
+	<rule add="bo" remove="0" where="." combineFlags="NA EA"/>
+	<rule add="mi" remove="0" where="." combineFlags="NA EA"/>
+	<rule add="bomi" remove="0" where="." combineFlags="NA EA"/>
+</prefix>
+```
 
 ### Rule 4: [Infinitive+Reflexive]
 
