@@ -338,6 +338,31 @@ In this case, the prefix rule above is equivalent to writing out each individual
 ```
 
 ### Rule 2: [Subject+Future+Reflexive]
+Now we create similar prefix multiply group rules for the subject + future morphemes. Note that the <`prefix flag="SF" cross="true">` is different from above. We're specifying a different rule so it gets a different flag name - "SF" for "Subject + Future". (What you choose for the flag can be arbitrary as long as it is unique among your prefix and affix definitions. But it's helpful to use a code that is a mnemonic for something as in this case.)
+
+Also note that while the "SU" prefix rules required ("NA") combination with the "ET" rule (Extension + Tense), the future rule requires ("NA") combination with the "EA" rule (Extension + A-vowel) which we'll define below.
+
+```
+<prefix flag="SF" cross="true">
+	<multiply>
+		<group>
+			<!-- Subject prefixes -->
+			<rule add="na" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="o" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="a" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="e" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="to" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="bo" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="ba" remove="0" where="." combineFlags="NA EA"/>
+		</group>
+		<group>
+			<!-- Future ko- morpheme + null morpheme or "mi-" reflexive morpheme -->
+			<rule add="ko" remove="0" where="." combineFlags="NA EA"/>
+			<rule add="komi" remove="0" where="." combineFlags="NA EA"/>
+		</group>
+	</multiply>
+</prefix>
+```
 
 ### Rule 3: [Imperative Subject+Reflexive]
 
