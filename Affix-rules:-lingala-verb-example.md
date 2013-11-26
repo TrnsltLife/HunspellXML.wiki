@@ -553,3 +553,45 @@ We want our verb roots to combine with one of the four prefix rules, and we want
 <td valign="center">ET<br>EA</td>
 </tr>
 </table>
+
+In the rules we already created we used the combineFlags attribute to connect the SU rule to the ET rule, and the SF, IS, and IF rules to the EA rule. We used the setting `<needAffix flag='NA'/>` and added it to the SU, SF, IS, and IF combineFlags attribute, meaning that the word is never valid after completing these rules - additional rules must be processed. (i.e. just like the bare verb root "zal" is not valid by itself, neither is "nazal" or "kozal". A suffix needs to be added, e.g. "nazala".)
+
+Now we need to write the rules that connect the bare verb roots "zal", "ling", etc. to the affix rules that will lead to complete words. We can do that by specifying the affix rules for each word individually like this:
+
+```
+<dictionaryFile>
+	<words>
+		zal/NASUSFISIF
+		ling/NASUSFISIF
+		lamb/NASUSFISIF
+		luk/NASUSFISIF
+		kom/NASUSFISIF
+		li/NASUSFISIF
+	</words>
+</dictionaryFile>
+```
+
+Or we can indicate that the same affix rules apply for every word inside the `<words>...</words>` block lke this:
+
+```
+<dictionaryFile>
+	<!-- Verb roots -->
+	<words flags="NA SU SF IS IF">
+		zal
+		ling
+		lamb
+		luk
+		kom
+		li
+	</words>
+	<!-- Noun roots -->
+	<words flags="...">
+		...
+	</words>
+</dictionaryFile>
+```
+
+This way you can specify the possible affixation rules just once per `<words>...</words>` block. And separate each class or words into its own `<words>...</words>` block.
+
+In Lingala, you might create one block for regular verbs, one block for nouns of class 1/2, one block for nouns of class 3/4, and so on. In Spanish, you might create one block for each of the -ar, -er, and -ir verbs, several blocks for different kinds of noun plurals, and so on.
+
