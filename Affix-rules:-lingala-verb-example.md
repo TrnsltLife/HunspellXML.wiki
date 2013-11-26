@@ -431,5 +431,64 @@ The infinitive+reflexive rule can be described with just two rules: ko+null and 
 ```
 
 ### Rule 5: [Extension+Tense/Aspect]
+Now we need to write the suffix rules. For the extension+tense rule, which combines the extension slot and the tense/aspect slot, the power of affix multiply groups can really be seen. Our suffix multiply group should look like this:
+
+```
+<suffix flag="ET" cross="true">
+	<multiply>
+		<group>
+			<!-- null morpheme and verb extension morphemes -->
+			<rule add="" remove="0" where="."/>
+			<rule add="ol" remove="0" where="."/>
+			<rule add="is" remove="0" where="."/>
+			<rule add="el" remove="0" where="."/>
+			<rule add="am" remove="0" where="."/>
+			<rule add="an" remove="0" where="."/>
+		</group>
+		<group>
+			<rule add="a" remove="0" where="."/>
+			<rule add="i" remove="0" where="."/>
+			<rule add="aka" remove="0" where="."/>
+			<rule add="aki" remove="0" where="."/>
+		</group>
+	</multiply>
+</suffix>
+```
+
+If we weren't using the affix multiply group, we would have to write the rules like this:
+
+```
+<suffix flag="ET" cross="true">
+	<rule add="a" remove="0" where="."/>
+	<rule add="ola" remove="0" where="."/>
+	<rule add="isa" remove="0" where="."/>
+	<rule add="ela" remove="0" where="."/>
+	<rule add="ama" remove="0" where="."/>
+	<rule add="ana" remove="0" where="."/>
+	
+	<rule add="i" remove="0" where="."/>
+	<rule add="oli" remove="0" where="."/>
+	<rule add="isi" remove="0" where="."/>
+	<rule add="eli" remove="0" where="."/>
+	<rule add="ami" remove="0" where="."/>
+	<rule add="ani" remove="0" where="."/>
+
+	<rule add="aka" remove="0" where="."/>
+	<rule add="olaka" remove="0" where="."/>
+	<rule add="isaka" remove="0" where="."/>
+	<rule add="elaka" remove="0" where="."/>
+	<rule add="amaka" remove="0" where="."/>
+	<rule add="anaka" remove="0" where="."/>
+
+	<rule add="aki" remove="0" where="."/>
+	<rule add="olaki" remove="0" where="."/>
+	<rule add="isaki" remove="0" where="."/>
+	<rule add="elaki" remove="0" where="."/>
+	<rule add="amaki" remove="0" where="."/>
+	<rule add="anaki" remove="0" where="."/>
+</suffix>
+```
+
+That's a lot more typing! It's a lot easier to make mistakes, and a lot harder to update and maintain. And you can imagine that in some languages with even more morpheme combinations, the rules could become completely unmanageable without the use of affix multiply groups.
 
 ### Rule 6: [Infinitive+Reflexive]
