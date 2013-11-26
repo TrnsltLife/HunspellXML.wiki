@@ -491,4 +491,16 @@ If we weren't using the affix multiply group, we would have to write the rules l
 
 That's a lot more typing! It's a lot easier to make mistakes, and a lot harder to update and maintain. And you can imagine that in some languages with even more morpheme combinations, the rules could become completely unmanageable without the use of affix multiply groups.
 
-### Rule 6: [Infinitive+Reflexive]
+### Rule 6: [Extension+A-vowel]
+The extension+a-vowel rule is simpler. It only has two position slots, and one of those slots only has one option (the -a vowel). So it's reasonable to use a simple suffix rule and skip the multiply group.
+
+```
+<suffix flag="EA" cross="true">
+	<rule add="a" remove="0" where="."/>
+	<rule add="ola" remove="0" where="."/>
+	<rule add="isa" remove="0" where="."/>
+	<rule add="ela" remove="0" where="."/>
+	<rule add="ama" remove="0" where="."/>
+	<rule add="ana" remove="0" where="."/>
+</suffix>
+```
