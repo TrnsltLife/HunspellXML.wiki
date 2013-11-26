@@ -421,6 +421,14 @@ But since there are only two rules in each group, it might actually be easier to
 ```
 
 ### Rule 4: [Infinitive+Reflexive]
+The infinitive+reflexive rule can be described with just two rules: ko+null and ko+mi. So it doesn't make sense to encapsulate them in a prefix multiply group. Let's just use a set of simple prefix rules:
+
+```
+<prefix flag="IF" cross="true">
+	<rule add="ko" remove="0" where="." combineFlags="NA EA"/>
+	<rule add="komi" remove="0" where="." combineFlags="NA EA"/>
+</prefix>
+```
 
 ### Rule 5: [Extension+Tense/Aspect]
 
