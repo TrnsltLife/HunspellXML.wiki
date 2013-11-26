@@ -504,3 +504,24 @@ The extension+a-vowel rule is simpler. It only has two position slots, and one o
 	<rule add="ana" remove="0" where="."/>
 </suffix>
 ```
+
+## Chaining the Rules Together
+
+### Start with the Dictionary Words
+We always start our rule chain with a word in a dictionary. Each word in the dictionary specifies what (if any) affixation rules can apply to it. Without specifying any affixation rules, only the word as written in the dictionary list will be accepted as validly spelled.
+
+In this toy Lingala dictionary, we are only concerning ourselves with verbs. In the separate dictionary file, or in the [`<dictionaryFile>`](HunspellXML-Format-%28DictionaryFile%29) section of the HunspellXML file, we need to give a list of Lingala verbs. For example:
+
+```
+<dictionaryFile>
+	<words>
+		zal
+		ling
+		lamb
+		luk
+		kom
+		li
+	</words>
+</dictionaryFile>
+```
+
