@@ -525,3 +525,31 @@ In this toy Lingala dictionary, we are only concerning ourselves with verbs. In 
 </dictionaryFile>
 ```
 
+These dictionary words don't specify what affixation rules they are allowed to combine with, so the spell checker would only recognize these words: "zal", "ling", etc. But that isn't right, because "zal", "ling", etc. are just the bare verb roots, and those aren't valid words in Lingala.
+
+We need to specify the affixation rules for these words. One way to do it is to use the Hunspell method of specifying affixation rules: `word/FlAg`. That is,
+* The dictionary word
+* A slash /
+* A list of affixation rule flags.
+    * Two letter flags are placed right next to each other, e.g. NA, SU, SF, IS, IF becomes NASUSFISIF
+    * One letter flags are placed right next to each other, e.g. N, U, F, S, I becomes NUFSI
+    * Numeric flags are separated by commas, e.g. 93,12,9
+* (Optionally: a tab followed by a list of morpheme rules. We're not going to deal with that here.)
+
+We want our verb roots to combine with one of the four prefix rules, and we want the resulting word fragment to combine with one of the two suffix rules.
+
+<table>
+<tr>
+<td valign="center" rowspan="2">Dictionary Word</td>
+<td valign="center">→<br>(NA)</td>
+<td valign="center">SU</td>
+<td valign="center">→<br>(NA)</td>
+<td valign="center">ET</td>
+</tr>
+<tr>
+<td valign="center">→<br>(NA)</td>
+<td valign="center">SF<br>IS<br>IF</td>
+<td valign="center">→<br>(NA)</td>
+<td valign="center">ET<br>EA</td>
+</tr>
+</table>
