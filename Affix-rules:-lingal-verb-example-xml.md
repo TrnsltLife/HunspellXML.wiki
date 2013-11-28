@@ -1,5 +1,5 @@
 # Lingala Verb Sample HunspellXML File
-This toy dictionary describes a naive implementation of spell-checking for regular verbs in Lingala. You can read more about how the affixation rules for this file were produced by reading [Lingala Verb Example HunspellXML File](wiki/Affix-Rules:-Lingal-Verb-Example-XML).
+This toy dictionary describes a naive implementation of spell-checking for regular verbs in Lingala. You can read more about how the affixation rules for this file were produced by reading [Creating Affixation Rules: an Example with Lingala Verbs](wiki/Affix-Rules:-Lingala-Verb-Example).
 
 
 ```
