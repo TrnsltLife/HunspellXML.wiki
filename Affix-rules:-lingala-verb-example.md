@@ -2,6 +2,8 @@
 
 This example will guide you through the process involved in creating HunspellXML affixation rules for a simplified analysis of regular Lingala verbs.
 
+A sample HunspellXML file that uses these affix rule can be found [here](https://github.com/TrnsltLife/HunspellXML/wiki/Affix-rules:-lingala-verb-example-xml).
+
 ## Create a Position Class Chart
 
 When designing your affixation rules, it can be very helpful to first create position class charts to help describe the morphology of the different classes of words in your language (e.g. nouns, verbs, etc.)
@@ -609,6 +611,7 @@ Once the dictionary word connects to the first affixation rule, that affixation 
 
 In the rules we already created above, we used the `combineFlags` attribute to connect the "SU" rule to the "ET" rule, and the "SF", "IS", and "IF" rules to the "EA" rule. We used the setting `<needAffix flag='NA'/>` and added it to the "SU", "SF", "IS", and "IF" `combineFlags` attribute. That means that the word can never stop at just the "SU", "SF", "IS", or "IF" rule. Additional rules must be processed. (i.e. just like the bare verb root "zal" is not valid by itself, neither is "nazal" or "kozal". A suffix needs to be added, e.g. "nazala".)
 
-
+## Putting it All Together
+A sample HunspellXML file that uses these affix rule can be found [here](https://github.com/TrnsltLife/HunspellXML/wiki/Affix-rules:-lingala-verb-example-xml).
 
 
