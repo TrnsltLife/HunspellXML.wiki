@@ -46,6 +46,6 @@ If you don't want to write your own program to interface with the HunspellXML li
 # Tips for Designing Your Dictionary Definition
 * Affix Rules
     * [Creating Affixation Rules: an Example with Lingala Verbs](wiki/Affix-Rules:-Lingala-Verb-Example)
-    * [Lingala Verb Example HunspellXML File](wiki/Affix-Rules:-Lingal-Verb-Example-XML)
+    * [Lingala Verb Example HunspellXML File](wiki/Affix-Rules:-Lingala-Verb-Example-XML)
     * [Creating a Position Class Chart](wiki/Affix-Rules:-Creating-a-Position-Class-Chart)
     * [Undocumented Hunspell Constraints](wiki/Affix-Rules:-Undocumented Hunspell Constraints)
