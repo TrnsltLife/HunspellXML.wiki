@@ -164,5 +164,16 @@ Share Freely!
 			li
 		</words>
 	</dictionaryFile>
+	
+	<tests>
+		<bad>zal ling lamb luk kom li</bad>
+		<bad>nazal oling alamb eluk tokom boli bazal koling</bad>
+		<bad>namizal omiling amilamb emiluk tomikom bomili bamizal komiling</bad>
+		<bad>nakozal okoling akolamb ekoluk tokokom bokoli bakozal</bad>
+		<bad>nakozalol okolingis akolambel ekolukam tokokoman</bad>
+		<bad>nakozalaka nakomizalolaki</bad>
+		<good>nazala olingi alambaki elukaki kokoma lia</good>
+		<good>nakomizala okolinga akolambola</good>
+	</tests>
 </hunspell>
 ```
