@@ -527,15 +527,9 @@ In this toy Lingala dictionary, we are only concerning ourselves with verbs. In 
 
 These dictionary words don't specify what affixation rules they are allowed to combine with, so the spell checker would only recognize these words: "zal", "ling", etc. But that isn't right, because "zal", "ling", etc. are just the bare verb roots, and those aren't valid words in Lingala.
 
-We need to specify the affixation rules for these words. One way to do it is to use the Hunspell method of specifying affixation rules: `word/FlAg`. That is,
-* The dictionary word
-* A slash /
-* A list of affixation rule flags.
-    * Two letter flags are placed right next to each other, e.g. NA, SU, SF, IS, IF becomes NASUSFISIF
-    * One letter flags are placed right next to each other, e.g. N, U, F, S, I becomes NUFSI
-    * Numeric flags are separated by commas, e.g. 93,12,9
-* (Optionally: a tab followed by a list of morpheme rules. We're not going to deal with that here.)
+We need to specify the affixation rules for these words.
 
+### Specifying the Affixation Rules
 We want our verb roots to combine with one of the four prefix rules, and we want the resulting word fragment to combine with one of the two suffix rules.
 
 <table>
@@ -554,9 +548,17 @@ We want our verb roots to combine with one of the four prefix rules, and we want
 </tr>
 </table>
 
-In the rules we already created we used the combineFlags attribute to connect the SU rule to the ET rule, and the SF, IS, and IF rules to the EA rule. We used the setting `<needAffix flag='NA'/>` and added it to the SU, SF, IS, and IF combineFlags attribute, meaning that the word is never valid after completing these rules - additional rules must be processed. (i.e. just like the bare verb root "zal" is not valid by itself, neither is "nazal" or "kozal". A suffix needs to be added, e.g. "nazala".)
+### The Hunspell Way (one rule set per word)
+One way to specify the affixation rules is to use the Hunspell method of specifying affixation rules: `word/FlAg`. That is,
+* The dictionary word
+* A slash /
+* A list of affixation rule flags.
+    * Two letter flags are placed right next to each other, e.g. NA, SU, SF, IS, IF becomes NASUSFISIF
+    * One letter flags are placed right next to each other, e.g. N, U, F, S, I becomes NUFSI
+    * Numeric flags are separated by commas, e.g. 93,12,9
+* (Optionally: a tab followed by a list of morpheme rules. We're not going to deal with that here.)
 
-Now we need to write the rules that connect the bare verb roots "zal", "ling", etc. to the affix rules that will lead to complete words. We can do that by specifying the affix rules for each word individually like this:
+We need to write the rules that connect the bare verb roots "zal", "ling", etc. to the affix rules that will lead to complete words. We can do that by specifying the affix rules for each word individually like this:
 
 ```
 <dictionaryFile>
@@ -571,6 +573,7 @@ Now we need to write the rules that connect the bare verb roots "zal", "ling", e
 </dictionaryFile>
 ```
 
+### The HunspellXML Way (one rule set per group)
 Or we can indicate that the same affix rules apply for every word inside the `<words>...</words>` block lke this:
 
 ```
@@ -594,4 +597,18 @@ Or we can indicate that the same affix rules apply for every word inside the `<w
 This way you can specify the possible affixation rules just once per `<words>...</words>` block. And separate each class or words into its own `<words>...</words>` block.
 
 In Lingala, you might create one block for regular verbs, one block for nouns of class 1/2, one block for nouns of class 3/4, and so on. In Spanish, you might create one block for each of the -ar, -er, and -ir verbs, several blocks for different kinds of noun plurals, and so on.
+
+### Connecting Additional Rules
+By adding these affixation rules to the word list, we specify which affixation rules may apply to the word in the dictionary. Only one of the rules may be chosen. And special rules like "NA" which we declared to stand for the "needAffix" rule will not be followed at all - they change how the other rules are applied. So in the case of our wordlist above, `<words flags="NA SU SF IS IF">` means that one of the following affixation rules *must* be applied before the word can be valid:
+* SU
+* SF
+* IS
+* IF
+
+Once the dictionary word connects to the first affixation rule, that affixation rule can specify that additional rules may apply, using the `<rule .../>` element's `combineFlags` attribute. These rules can be optional or required also, depending on whether a "needAffix" flag is set.
+
+In the rules we already created above, we used the `combineFlags` attribute to connect the "SU" rule to the "ET" rule, and the "SF", "IS", and "IF" rules to the "EA" rule. We used the setting `<needAffix flag='NA'/>` and added it to the "SU", "SF", "IS", and "IF" `combineFlags` attribute. That means that the word can never stop at just the "SU", "SF", "IS", or "IF" rule. Additional rules must be processed. (i.e. just like the bare verb root "zal" is not valid by itself, neither is "nazal" or "kozal". A suffix needs to be added, e.g. "nazala".)
+
+
+
 
