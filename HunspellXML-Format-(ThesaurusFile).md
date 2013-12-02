@@ -8,10 +8,19 @@ UNDER CONSTRUCTION
 
 # `<thesaurusFile>...</thesaurusFile>`
 
-Here's an overview of what can go in the section of the HunspellXML file:
+The `<thesaurusFile>...</thesaurusFile>` section of the HunspellXML file can be used to build a MyThes thesaurus file which is used in OpenOffice and LibreOffice to provide synonym suggestions. HunspellXML gives you three ways to add synonyms into the MyThes file.
+
+1. `<include .../>` - Put the list of synonyms in a separate file in MyThes format.
+2. `<entries>...</entries>` - Put a list of synonyms in MyThes format directly inside the `<entries>...</entries>` block(s).
+3. `<entry><synonyms>[list of synonyms]</synonyms></entry>` - Create the list of synonyms in an XML format instead of a MyThes format.
 
 ```
 <thesaurusFile>
+<include file="my-thesaurus-file.txt"/>
+<include file="my-thesaurus-file2.txt"/>
+<entries>
+[MyThes data...]
+</entries>
 <entry word="...">
 	<synonyms info="...">
 		word
@@ -27,13 +36,10 @@ Here's an overview of what can go in the section of the HunspellXML file:
 <entry word="...">
 ...
 </entry>
-<entries>
-[myThes-data]
-</entries>
-<include file="my-thesaurus-file.txt"/>
-<include file="my-thesaurus-file2.txt"/>
 </thesaurusFile>
 ```
+
+## `<include .../>`
 
 ## MyThes File Format
 ```
