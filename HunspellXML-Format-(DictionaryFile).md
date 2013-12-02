@@ -4,6 +4,8 @@ DictionaryFile
 
 ***
 
+UNDER CONSTRUCTION
+
 # `<dictionaryFile>...</dictionaryFile>`
 The `<dictionaryFile>...</dictionayFile>` element contains lists of words with their affixation rules and/or links to files that contain lists of words with their affixation rules. The data from files and from the `<words>...</words>` elements combine to build the Hunspell .dic file.
 
@@ -30,6 +32,7 @@ The `<words>...</words>` element contain a list of words in the language. The li
       * dp: Derivational prefix
       * ip: Inflectional prefix
       * tp: Terminal prefix
+
 ```
 <words>
 moose
