@@ -86,4 +86,12 @@ meaning will have its part of speech and at least 1 synonym
 with other if present following on the same line.
 ```
 
+## `<entries>...</entries>`
+TODO
+
 ## `<include .../>`
+The `<include .../>` element instructs HunspellXML to open an external file and load all its MyThes rules (in the MyThes forma listed above) into the synonym list that will be used to create the MyThes .dat file. Anything that can go in a `<entries>...</entries>` block can go in the external file.
+
+```
+<include file="lin_synonyms.txt"/>
+```
