@@ -33,6 +33,7 @@ The `<words>...</words>` element contain a list of words in the language. The li
       * ip: Inflectional prefix
       * tp: Terminal prefix
 
+For example:
 ```
 <words>
 moose
@@ -47,6 +48,8 @@ sang	st:sing
 sung	st:sing
 </words>
 ```
+
+In the list above, "moose" and "fish" are dictionary entries with no affixation rules or morphology. "Cat" and "dog" have a single affix rule "s". "Foot", "feet", "mice", "sang", and "sung" all have morphology fields but no affixation rules. "Sing" has an affixation rule "S" and morphology fields.
 
 ## Slashes in Words
 If you need to put a slash / in a word (such as "either/or"), escape it using a backslash.
