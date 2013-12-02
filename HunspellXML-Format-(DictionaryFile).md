@@ -9,6 +9,26 @@ UNDER CONSTRUCTION
 # `<dictionaryFile>...</dictionaryFile>`
 The `<dictionaryFile>...</dictionayFile>` element contains lists of words with their affixation rules and/or links to files that contain lists of words with their affixation rules. The data from files and from the `<words>...</words>` elements combine to build the Hunspell .dic file.
 
+*Summary:*
+```
+<dictionaryFile>
+<words>
+word
+word
+word
+word
+</words>
+<words flags="[list of flags]" morph="[list of morphs]">
+word
+word
+word
+word
+</words>
+<include file="[filename]" flags="[list of flags]" morph="[list of morphs]"/>
+<include file="[filename]" flags="[list of flags]" morph="[list of morphs]"/>
+</dictionaryFile>
+```
+
 # `<words>...</words>`
 The `<words>...</words>` element contain a list of words in the language. The list is in plain text in Hunspell's .dic file format. The list contains one word per line. Each line consists of:
 
