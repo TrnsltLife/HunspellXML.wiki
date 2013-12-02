@@ -15,16 +15,44 @@ The `<words>...</words>` element contain a list of words in the language. The li
    * Two letter flags are placed right next to each other, e.g. NA, SU, SF, IS, IF becomes NASUSFISIF
    * One letter flags are placed right next to each other, e.g. N, U, F, S, I becomes NUFSI
    * Numeric flags are separated by commas, e.g. 93,12,9
-3. a tab followed by a list of morpheme rules (optional)
+3. a tab followed by a list of morpheme information (optional)
+   * Morphological description fields should consist of a two-letter code followed by a colon : followed by a text label.
+   * Multiple morphological description fields may be used. They are separated from each other by spaces.
+   * Morphological information is used for parsing and is not needed for spell checking.
+   * The morphological field codes that Hunspell defines are:
+      * ph: Phonetic
+      * st: Stem
+      * al: Allomorph(s)
+      * is: Inflectional suffix(es)
+      * ts: Terminal suffix(es)
+      * sp: Surface prefix
+      * pa: Parts of the compound words
+      * dp: Derivational prefix
+      * ip: Inflectional prefix
+      * tp: Terminal prefix
+```
+<words>
+moose
+fish
+cat/s
+dog/s
+foot	is:singular
+feet	st:foot is:plural
+mice	st:mouse is:plural
+sing/S	po:verb is:present al:sang al:sung
+sang	st:sing
+sung	st:sing
+</words>
+```
 
 ## Slashes in Words
-> Note: If you need to put a slash / in a word (such as "either/or"), escape it using a backslash.
+If you need to put a slash / in a word (such as "either/or"), escape it using a backslash.
 ```
 <words>
 either\/or
 </words>
 ```
-> You need to specify that "/" is a word character too.
+You'll also need to specify that "/" is a word character too.
 ```
 <affixFile>
 ...
