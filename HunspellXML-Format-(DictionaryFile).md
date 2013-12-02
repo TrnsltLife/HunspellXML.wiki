@@ -69,3 +69,57 @@ You'll also need to specify that "/" is a word character too.
 ...
 </affixFile>
 ```
+
+## Grouping Classes of Words
+Although it is possible to specify the affixation rules and morphology for each word separately, a more efficient way to do it in HunspellXML is to use the `flags` and `morph` attributes of the `<words>...</words>` element to specify the affixation rules and morphology of a whole group of words at once. e.g.
+
+```
+<words flags="s" morph="po:noun is:singular">
+cat
+dog
+rabbit
+cow
+horse
+chicken
+</words>
+```
+
+This will result in final output to the Hunspell .dic file that looks like this:
+
+```
+cat/s	po:noun is:singular
+dog/s	po:noun is:singular
+rabbit/s	po:noun is:singular
+cow/s	po:noun is:singular
+horse/s	po:noun is:singular
+chicken/s	po:noun is:singular
+```
+
+If you need to make changes to the affixation rules or morphology information for this group of words, you don't have to modify every word. You can just modify the `flags` or `morph` attribute for the whole group. But even when you specify the `flags` and `morph` attributes at the top, you can still specify additional affixation flags or morphology fields on individual words (see the example below where the list of irregular past participles specifies the stem for each word individually).
+
+```
+<!-- nouns with regular plural in "-s" -->
+<words flags="s" morph="po:noun is:singular">
+cat
+dog
+rabbit
+cow
+horse
+chicken
+</words>
+<words morph="po:verb is:past.part.">
+sung	st:sing
+drunk	st:drink
+gone	st:go
+shot	st:shoot
+flown	st:fly
+</words>
+```
+
+The use of the `flags` and `morph` attributes with different `<words>...</words>` blocks also makes it easier to separate different classes of words:
+
+* English: regular nouns, regular verbs, irregular past participles
+* Spanish: regular -ar verbs, regular -er verbs, regular -ir verbs
+* Lingala: nouns in class 1/2, nouns in class 3/4, nouns in class 5/6
+* etc.
+
