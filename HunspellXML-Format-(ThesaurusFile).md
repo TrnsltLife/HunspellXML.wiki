@@ -39,11 +39,12 @@ The `<thesaurusFile>...</thesaurusFile>` section of the HunspellXML file can be 
 </thesaurusFile>
 ```
 
-## `<include .../>`
-
 ## MyThes File Format
+
+Before we look more in depth at the three options for listing synonyms, we need to understand the MyThes data format. Here's what MyThes's data_layout.txt file has to say about the MyThes data format:
+
 ```
-- All of the remaning lines of the file follow this structure
+- All of the remaining lines of the file follow this structure
 
 entry|num_mean
 pos|syn1_mean|syn2|...
@@ -65,12 +66,11 @@ where:
    syn2       - synonym 2 for that meaning etc.
 
 
-To make this even more clearer, here is actual data for the
+To make this even more clear, here is actual data for the
 entry "simple".
 
 simple|9
-(adj)|simple |elemental|ultimate|oversimplified|simplistic|simplex|simplified|unanalyzable|
-undecomposable|uncomplicated|unsophisticated|easy|plain|unsubdivided
+(adj)|simple |elemental|ultimate|oversimplified|simplistic|simplex|simplified|unanalyzable|undecomposable|uncomplicated|unsophisticated|easy|plain|unsubdivided
 (adj)|elementary|uncomplicated|unproblematic|easy
 (adj)|bare|mere|plain
 (adj)|childlike|wide-eyed|dewy-eyed|naive |naif
@@ -85,3 +85,5 @@ It says that "simple" has 9 different meanings and each
 meaning will have its part of speech and at least 1 synonym 
 with other if present following on the same line.
 ```
+
+## `<include .../>`
