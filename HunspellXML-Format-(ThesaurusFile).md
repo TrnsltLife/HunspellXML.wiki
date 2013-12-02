@@ -61,8 +61,8 @@ where:
 
    There is one meaning per line and each meaning is comprised of
 
-   pos        -  part of speech or other meaning specific description
-   syn1_mean  -  synonym 1 also used to describe the meaning itself 
+   pos        - part of speech or other meaning specific description
+   syn1_mean  - synonym 1 also used to describe the meaning itself 
    syn2       - synonym 2 for that meaning etc.
 
 
