@@ -4,8 +4,6 @@ DictionaryFile
 
 ***
 
-UNDER CONSTRUCTION
-
 # `<dictionaryFile>...</dictionaryFile>`
 The `<dictionaryFile>...</dictionayFile>` element contains lists of words with their affixation rules and/or links to files that contain lists of words with their affixation rules. The data from files and from the `<words>...</words>` elements combine to build the Hunspell .dic file.
 
@@ -143,3 +141,17 @@ The use of the `flags` and `morph` attributes with different `<words>...</words>
 * Lingala: nouns in class 1/2, nouns in class 3/4, nouns in class 5/6
 * etc.
 
+# `<include .../>`
+The `<include .../>` element instructs HunspellXML to open an external file and load all its words (with optional affixation rules and morphology) into the dictionary word list that will be used to create the Hunspell .dic file. Anything that can go in a `<words>...</words>` block can go in the external file.
+
+Imagine that you have a text file with a list of all the regular nouns of class 1/2 in Lingala, and it is called "lin_nouns_1-2.txt". The file is in the same directory as your HunspellXML file. You could include the words in the file into your wordlist like this:
+
+```
+<include file="lin_nouns_1-2.txt"/>
+```
+
+And you can assign affixation rules and morphology to every word in the file by using the `flags` and `morph` attributes:
+
+```
+<include file="lin_nouns_1-2.txt" flags="12" morph="po:noun is:class_1-2"/>
+```
