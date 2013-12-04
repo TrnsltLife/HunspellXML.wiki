@@ -44,10 +44,10 @@ language in LibreOffice if you download one of the nightly builds.
 1. https://wiki.documentfoundation.org/LibreOffice_Localization_Guide/How_To_Submit_New_Locale_Data
 
 ## Sample Locale Files
-* [English]()
-* [French]()
-* [Sango]()
-* [Teke-Eboo]()
+* [English](https://github.com/TrnsltLife/HunspellXML/wiki/Other-Tips:-Add-Your-Language-to-LibreOffice#english)
+* [French](https://github.com/TrnsltLife/HunspellXML/wiki/Other-Tips:-Add-Your-Language-to-LibreOffice#french)
+* [Sango](https://github.com/TrnsltLife/HunspellXML/wiki/Other-Tips:-Add-Your-Language-to-LibreOffice#sango)
+* [Teke-Eboo](https://github.com/TrnsltLife/HunspellXML/wiki/Other-Tips:-Add-Your-Language-to-LibreOffice#teke-eboo)
 
 ### English
 ```
