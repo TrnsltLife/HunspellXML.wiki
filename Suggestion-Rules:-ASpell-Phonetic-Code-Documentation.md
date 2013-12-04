@@ -5,19 +5,19 @@ The new table driven phonetic code is very flexible and setting up phonetic tran
 
 The main phonetic code is free of any language specific code and should be powerful enough to allow setting up rules for any language. Anything which is language specific is kept in a plain text file and can easily be edited. So it's even possible to write phonetic transformation rules if you don't have any programming skills. All you need to know is how words of the language are written and how they are pronounced.
 
-\#\# Syntax of the transformation array
+## Syntax of the transformation array
 In the translation array there are two strings on each line; the first one is the search string (or switch name) and the second one is the replacement string (or switch parameter). The line
 
 ```
-version   version
+version   [version]
 ```
 
-is also required to appear somewhere in the translation array. The version string can be anything but it should be changed whenever a new version of the translation array is released. This is important because it will keep Aspell from using a compiled dictionary with the wrong set of rules. For example, if when coming up with suggestion for hallo, Aspell will use the new rules to come up with the soundslike say H\*L\*, but if 'hello' is stored in the dictionary using the old rules as HL instead of H\*L\* Aspell will never be able to come up with 'hello'. So to solve this problem Aspell checks if the version strings match and aborts with an error if they don't. Thus it is important to update it whenever a new version of the translation array is released. This is only a problem with the main word list as the personal word lists are now stored as simple word lists with a single header line (i.e. no soundslike data).
+is also required to appear somewhere in the translation array. The [version] string can be anything but it should be changed whenever a new version of the translation array is released. This is important because it will keep Aspell from using a compiled dictionary with the wrong set of rules. For example, if when coming up with suggestion for hallo, Aspell will use the new rules to come up with the soundslike say H\*L\*, but if 'hello' is stored in the dictionary using the old rules as HL instead of H\*L\* Aspell will never be able to come up with 'hello'. So to solve this problem Aspell checks if the version strings match and aborts with an error if they don't. Thus it is important to update it whenever a new version of the translation array is released. This is only a problem with the main word list as the personal word lists are now stored as simple word lists with a single header line (i.e. no soundslike data).
 
 Each non switch line represents one replacement (transformation) rule. Words beginning with the same letter must be grouped together; the order inside this group does not depend on alphabetical issues but it gives priorities; the higher the rule the higher the priority. That's why the first rule that matches is applied. In the following example:
 
 ```
-     GH   \_
+     GH   _
      G    K
 ```
 
@@ -63,7 +63,7 @@ If absolutely no rule can be found — might happen if you use strange character
 If you want double letters to be reduced to one you must set up a rule like 'LL- -> L'. If double letters in the resulting phonetic word should be allowed, you must place the line:
 
 ```
-     collapse\_result     0
+     collapse_result     0
 ```
 
 at the beginning of your transformation table file; otherwise set the value to '1'. The English rules for example strip all vowels from words and so the word "GOGO" would be transformed to "K" and not to "KK" (as desired) if collapse\_result is set to 1. That's why the English rules have collapse\_result set to 0.
@@ -71,7 +71,7 @@ at the beginning of your transformation table file; otherwise set the value to '
 By default, all accents are removed from a word before it is matched to the soundslike rules. If you do not want this then add the line
 
 ```
-     remove\_accents      0
+     remove_accents      0
 ```
 
 at the beginning of your file. The exact definition of an accent is language dependent and is controlled via the character set file. If you set remove\_accents to '0' then you should also set "store-as" to "lower" in the language data file (not the phonetic transformation file) otherwise Aspell will have problems when both the accented and the de-accented version of a word appearing in the dictionary; it will consider one of them as incorrectly spelled.
