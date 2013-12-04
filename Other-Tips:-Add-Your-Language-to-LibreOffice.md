@@ -35,9 +35,7 @@ bugs.freedesktop.org.
    * If the developers have questions or need more information, be sure to respond to them.
    * Your language should be available in the next minor release of LibreOffice.
    * But, once the developer says they have created your language and locale, you may be able to see the 
-language in LibreOffice if you download one of the nightly builds.
-      * LibreOffice 4 for Windows: http://dev-builds.libreoffice.org/daily/libreoffice-4-0/Win-x86@6/
-      * LibreOffice 4 for Mac & Linux: http://dev-builds.libreoffice.org/daily/libreoffice-4-0/
+language in LibreOffice if you download one of the nightly builds: http://dev-builds.libreoffice.org/daily/
 
 ## References: 
 1. https://wiki.documentfoundation.org/LibreOffice_Localization_Guide/Adding_a_New_Language_or_Locale
