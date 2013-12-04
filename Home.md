@@ -49,3 +49,5 @@ If you don't want to write your own program to interface with the HunspellXML li
     * [Lingala Verb Example HunspellXML File](wiki/Affix-Rules:-Lingala-Verb-Example-XML)
     * [Creating a Position Class Chart](wiki/Affix-Rules:-Creating-a-Position-Class-Chart)
     * [Undocumented Hunspell Constraints](wiki/Affix-Rules:-Undocumented Hunspell Constraints)
+* Suggestion Rules
+    * [ASpell Phonetic Code Documentation](wiki/Suggestion-Rules:-ASpell-Phonetic-Code-Documentation)
