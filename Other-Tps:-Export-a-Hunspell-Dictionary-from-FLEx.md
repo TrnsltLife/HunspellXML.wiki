@@ -1,3 +1,7 @@
+These are instructions on how to export a Hunspell-usable wordlist with affix flags from [FLEx (Field Works Language Explorer)](http://fieldworks.sil.org/). It assumes the use of an example database of English words like the "Simple" FLEx database. It also assumes that you are familiar with how to use FLEx.
+
+Note that these instructions present one way to store Hunspell affixation codes in your FLEx database, but there are probably other (even better) ways to do it, so feel free to experiment.
+
 1.  In FLEx, open the Lists tab on the side.
 2.  Choose the Insert->Custom List... menu item.
    1.  Name the List: Hunspell Flags
