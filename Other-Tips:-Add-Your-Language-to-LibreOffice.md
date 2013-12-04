@@ -11,7 +11,6 @@
    * When you validate each page, ignore the messages that say:
      
      **Deprecated:** Function ereg_replace() is deprecated in
-
    * Scroll all the way to the bottom and either fix errors you made in the form, or press the Next button.
    * On the final page, you will see a link to download the file at the very bottom. Download it.
 3. Step 3: Submit the information to LibreOffice as a feature request.
