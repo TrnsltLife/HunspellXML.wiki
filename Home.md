@@ -51,3 +51,6 @@ If you don't want to write your own program to interface with the HunspellXML li
     * [Undocumented Hunspell Constraints](wiki/Affix-Rules:-Undocumented Hunspell Constraints)
 * Suggestion Rules
     * [ASpell Phonetic Code Documentation](wiki/Suggestion-Rules:-ASpell-Phonetic-Code-Documentation)
+* Other Tips
+    * [Export a Hunspell dictionary from FLEx (Field Works Language Explorer)](wiki/Other-Tips:-Export a Hunspell dictionary from FLEx)
+    * [Add Your Language to LibreOffice](wiki/Other-Tips:-Add Your Language to LibreOffice)
