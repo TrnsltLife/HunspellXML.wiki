@@ -1,3 +1,5 @@
+(Reproduced from http://aspell.net/man-html/Phonetic-Code.html)
+
 # Phonetic Code
 Aspell is in fact the spell checker that comes up with the best suggestions if it finds an unknown word. One reason is that it does not just compare the word with other words in the dictionary (like Ispell does) but also uses phonetic comparisons with other words.
 
