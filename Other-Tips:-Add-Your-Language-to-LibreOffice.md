@@ -17,7 +17,7 @@
    * You will need to create an account at: https://bugs.freedesktop.org
    * Log in
    * Then go to this website, which will have information already filled in for requesting a new language:
-[Heres the link](https://bugs.freedesktop.org/enter_bug.cgi?product=LibreOffice&component=Localisation&bug_severity=enhancement&rep_platform=All&op_sys=All&short_desc=i18n%3a%20add%20new%20language%20and%20locale%20data%20&assigned_to=erack@redhat.com)
+[Here's the link](https://bugs.freedesktop.org/enter_bug.cgi?product=LibreOffice&component=Localisation&bug_severity=enhancement&rep_platform=All&op_sys=All&short_desc=i18n%3a%20add%20new%20language%20and%20locale%20data%20&assigned_to=erack@redhat.com)
    * In the Description, politely ask for your language to be added. Include all the information from Step 1:
       * Language Code (ISO 639-3): xxx
       * Language Name:
