@@ -74,7 +74,7 @@ cross/VBNS
    1.  Press Ctrl+C to copy it to the clipboard. 
    2.  Now open a simple text editor like Notepad or Notepad++, and paste the word list into a new text file. 
    3.  Look at the number of words in the word list (you can see this in the bottom right status bar in FLEx) and type that number at the top of the file before the very first word. 
-   4.  Finally, save the text in UTF-8 format as en_US.dic. 
+   4.  Finally, save the text in UTF-8 format as en_US.dic. (Replace "en" and "US" with the [Ethnologue](http://www.ethnologue.org) language code and the country code for *your* language.)
 ```
 85
 aardvark/NS
