@@ -98,6 +98,22 @@ Note that since the word 'dog' does not end in 'h', 's', or 'x', it will never c
 * **combineFlags**: If the rule matches, the `combineFlags` attribute indicates what other affixation rules may apply after this one. If you omit this attribute or leave its value blank, no other rules will apply and the currently applied rule will be a final word-form with no additional prefixes or suffixes possible.
 * **morph**: Specify the morphological information that should be attached to this word when the `where` condition matches.
 
+## Examples
+A set of prefix rules for English that differentiate between different past tense spellings for verbs:
+
+```
+<prefix flag="ED">
+	<rule where="e" add="d" morph="is:past"/>
+	<rule where="[^aeiou]y" remove="y" add="ied" morph="is:past"/>
+	<rule where="[^ey]" remove="0" add="ed" morph="is:past"/>
+	<rule where="[aeiou]y" remove="" add="ed" morph="is:past"/>
+</prefix>
+```
+
+In this example, the first rule matches only words that end in "e" (`where="e"`). Nothing gets removed (there is no `remove` attribute) and a "d" gets added to the end, along with the morphological tag "is:past". If the original word was "shade", this suffix rule would result in "shaded".
+
+The next rule matches only words that end in "y" preceded by any letter but "aeiou". Or put another way, words that end in [consonant]+y such as "rally" and "bully". Remember, `[aeiou]` is the regular expression for "any one letter in the list a,e,i,o,u". But in this cases, with the addition of a caret, `[^aeiou]` is the regular expression code for "any one letter *except* for a,e,i,o,u". The removal rule `remove="y"` means "remove the last character if it is 'y'". That would transform "rally" and "bully" into "rall" and "bull". The rule `add="ied"` then adds "ied" onto the end, resulting in "rallied" and "bullied".
+
 ## Morphological Tags
 Morphological description fields should consist of a two-letter code followed by a colon : followed by a text label.
    * Multiple morphological description fields may be used. They are separated from each other by spaces.
