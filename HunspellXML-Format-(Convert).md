@@ -12,8 +12,6 @@ Hunspell allows you to specify input and output conversion tables. (See the Huns
 <convert>
 	<input from="’" to="'"/>
 	<input from="à" to="à"/>
-	<input from="S" to="?"/>
-	<input from="T" to="?"/>
 
 	<output to="'" from="’"/>
 </convert>
