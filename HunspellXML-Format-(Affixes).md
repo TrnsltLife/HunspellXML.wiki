@@ -140,3 +140,5 @@ Morphological description fields should consist of a two-letter code followed by
 
 # `<multiply><group>...</group></multiply>`
 TODO
+
+For the time being, see the [Lingala Verb Example](Affix-Rules:-Lingala-Verb-Example#rule-1-subjectreflexive) for examples on the use of the `<multiply><group>...</group></multiply>` elements.
