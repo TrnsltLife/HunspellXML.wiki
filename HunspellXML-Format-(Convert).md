@@ -10,14 +10,11 @@ Hunspell allows you to specify input and output conversion tables. (See the Huns
 
 ```
 <convert>
-	<input from="s" to="?"/>
-	<input from="t" to="?"/>
+	<input from="’" to="'"/>
+	<input from="à" to="à"/>
 	<input from="S" to="?"/>
 	<input from="T" to="?"/>
 
-	<output to="s" from="?"/>
-	<output to="t" from="?"/>
-	<output to="S" from="?"/>
-	<output to="T" from="?"/>
+	<output to="'" from="’"/>
 </convert>
 ```
