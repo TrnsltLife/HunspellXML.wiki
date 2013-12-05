@@ -99,7 +99,7 @@ Note that since the word 'dog' does not end in 'h', 's', or 'x', it will never c
 * **morph**: Specify the morphological information that should be attached to this word when the `where` condition matches.
 
 ## Examples
-A set of prefix rules for English that differentiate between different past tense spellings for verbs:
+Here is a set of prefix rules that differentiate between different past tense spellings for regular English verbs:
 
 ```
 <prefix flag="ED">
@@ -110,9 +110,17 @@ A set of prefix rules for English that differentiate between different past tens
 </prefix>
 ```
 
+`<rule where="e" add="d" morph="is:past"/>`
 In this example, the first rule matches only words that end in "e" (`where="e"`). Nothing gets removed (there is no `remove` attribute) and a "d" gets added to the end, along with the morphological tag "is:past". If the original word was "shade", this suffix rule would result in "shaded".
 
+`<rule where="[^aeiou]y" remove="y" add="ied" morph="is:past"/>`
 The next rule matches only words that end in "y" preceded by any letter but "aeiou". Or put another way, words that end in [consonant]+y such as "rally" and "bully". Remember, `[aeiou]` is the regular expression for "any one letter in the list a,e,i,o,u". But in this cases, with the addition of a caret, `[^aeiou]` is the regular expression code for "any one letter *except* for a,e,i,o,u". The removal rule `remove="y"` means "remove the last character if it is 'y'". That would transform "rally" and "bully" into "rall" and "bull". The rule `add="ied"` then adds "ied" onto the end, resulting in "rallied" and "bullied".
+
+`<rule where="[^ey]" remove="0" add="ed" morph="is:past"/>`
+The first two rules have covered cases where the word ends in "e" and in "y". This rule matches all words that *don't* end in "e" or "y", using the matching rule `where="[^ey]"`. For words that match, nothing is removed `remove="0"`, and "ed" is added. So a verb like "post" would match and be transformed into "posted".
+
+`<rule where="[aeiou]y" remove="" add="ed" morph="is:past"/>`
+The final rule, in contrast to the first rule, looks for matches where the word ends in a vowel (a,e,i,o,u) + y. Words that match include "play", "buoy", "prey", etc. The `remove=""` rule means nothing is removed from the end of the word. The add rule adds "ed", resulting in words like "played", "buoyed", "preyed", etc.
 
 ## Morphological Tags
 Morphological description fields should consist of a two-letter code followed by a colon : followed by a text label.
