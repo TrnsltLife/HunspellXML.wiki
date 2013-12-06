@@ -3,7 +3,7 @@
 ***
 
 # Introduction
-HunspellXML defines an XML format for creating [Hunspell](http://hunspell.sourceforge.net/) dictionaries, and a [Groovy](http://groovy.codehaus.org) library (which can be used in Java) for transforming dictionaries described in HunspellXML into the standard [Hunspell format](http://sourceforge.net/projects/hunspell/files/Hunspell/Documentation/).
+HunspellXML defines an XML format for creating [Hunspell](http://hunspell.sourceforge.net/) dictionaries, and a Java/[Groovy](http://groovy.codehaus.org) library for transforming dictionaries described in HunspellXML into the standard [Hunspell format](http://sourceforge.net/projects/hunspell/files/Hunspell/Documentation/).
 
 # Purpose of HunspellXML
 Hunspell is a very flexible and powerful spell-check dictionary engine that has been used in a wide variety of  programs including Firefox, LibreOffice, OpenOffice, and Opera, as well as in other software. Nevertheless, the file format for specifying a Hunspell dictionary, although [documented](http://sourceforge.net/projects/hunspell/files/Hunspell/Documentation/), is rather complex and 
