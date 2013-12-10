@@ -485,4 +485,105 @@ Misspelled words test completed without errors.
 
 **Success!** We've eliminated all of our spelling errors and false positives. We've handled the vast majority of English noun pluralization rules. If we find more irregular nouns, we can put them in the irregular noun list.
 
+### An Alternative Solution
+There's often more than one way to solve a problem. Representing noun pluralization in English is no exception. The above solution used regular expressions to instruct Hunspell how to analyze the phonological/orthographic context of each word to decide what pluralization rule should be applied. But just like we separated the irregular nouns out into their own group at the end, we could have separated all the words out into different groups depending on the pluralization rule they should use.
+
+This could be a useful technique if the rules became too complicated to represent using regular expressions, for example. Let's try it out and see how it would look.
+
+* Create a new HunspellXML file called alternative_plural.xml.
+* Paste the following dictionary definition into it and save it.
+
+```
+<hunspell>
+	<affixFile>
+		<settings>
+			<languageCode>eng_US</languageCode>
+			<characterSet>UTF-8</characterSet>
+			<flagType>long</flagType>
+		</settings>
+		
+		<affixes>
+			<suffix flag="PS">
+				<rule add="s"/>
+			</suffix>
+			<suffix flag="PE">
+				<rule add="es"/>
+			</suffix>
+			<suffix flag="PI">
+				<rule remove="y" add="ies"/>
+			</suffix>
+		</affixes>
+	</affixFile>
+	
+
+	<dictionaryFile>
+		<!-- List of nouns with plurals in -s -->
+		<words flags="PS">
+		cat
+		cow
+		dog
+		frog
+		horse
+		jay
+		monkey
+		moth		
+		</words>
+		<!-- List of nouns with plurals in -es -->
+		<words flags="PE">
+		fish
+		fox
+		walrus
+		</words>
+		<!-- List of nouns with plurals in -ies -->
+		<words flags="PI">
+		bunny
+		butterfly
+		fly
+		pony
+		puppy
+		</words>
+		<!-- List of irregular nouns and their plurals -->
+		<words>
+		goose
+		geese
+		moose
+		mouse
+		mice
+		ox
+		oxen
+		</words>
+	</dictionaryFile>
+	
+	<tests>
+		<!-- Regular plural -s -->
+		<good>cats cows dogs frogs monkeys moths</good>
+		<bad>caties cowen froges monkies gooses mooses mouses walruss</bad>
+		<!-- plural in -es -->
+		<good>fishes foxes walruses</good>
+		<bad>horsees fishs foxs mothes oxs</bad>
+		<!-- plural in -ies -->
+		<good>bunnies butterflies flies ponies puppies</good>
+		<bad>cowies monkies monkeies mousies</bad>
+		<!-- irregular plurals -->
+		<good>geese mice oxen</good>
+		<bad>gooses mouses oxes foxen meese</bad>
+	</tests>
+</hunspell>
+```
+
+Note the changes from our original example in the tutorial.xml file. In this file, we specify three pluralization rules:
+1. -s (PS)
+2. -es (PE)
+3. -ies (PI)
+
+And in the `<dictionaryFile>` section, we split up the word lists into 4 groups instead of 2.
+1. One group for nouns whose plurals are -s (with the affixation rule "PS")
+2. One group for nouns whose plurals are -es (with the affixation rule "PE")
+3. One group for nouns whose plurals are -ies (with the affixation rule "PI")
+4. As before, one group for irregular plural and singular nouns.
+
+To some extent, it is up to you in each case to decide which method is better.
+1. Try to specify all the necessary rules using regular expressions (not always possible)
+2. Use different affixation rules altogether for different sets of words (but this will have added complexity when you start chaining one affixation rule to another. You'll have more chaining rules to keep track of this way, since you'll have more overall affixation rule sets.)
+
 /!\ UNDER CONSTRUCTION /!\
