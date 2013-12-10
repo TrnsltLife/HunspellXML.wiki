@@ -126,6 +126,7 @@ Let's add some words now. The easiest way to do that for a simple test like ours
 		ox
 		pony
 		puppy
+		walrus
 		</words>
 	</dictionaryFile>
 </hunspell>
@@ -198,12 +199,13 @@ Now try some of these English misspellings:
 * foxs
 * mouses
 * oxs
+* walruss
 
 These incorrect words are marked as correctly spelled! We have some work to do on our plural rules still.
 
 Breaking down the problems from our first attempt, we can see that there are several different plural rules that we'll eventually need to get pluralization right:
 * -s for most nouns (e.g. cats)
-* -es for most nouns that end in "ch", "sh", "s" (e.g. foxes)
+* -es for most nouns that end in "ch", "sh", "s", "z" (e.g. foxes)
 * -ies for some nouns that end in "y" (e.g. pony)
 * -s for nouns that end in a vowel + "y" (e.g. monkeys)
 * nouns with irregular plurals (e.g. moose, geese, mice, oxen)
@@ -244,6 +246,7 @@ Testing 'correctly' spelled words in D:\Dev\LangDev\SpellCheck\HunspellXML-Minim
 WARNING: Some words listed in tutorial_good.txt (which should contain only correct spellings) are rejected as misspellings by the current Hunspell dictionary:
 	*  fishes :: suggest:[fishs, fish]
 	*  foxes :: suggest:[foxs]
+	*  walruses :: suggest:[walruss, walrus]
 	*  bunnies :: suggest:[bunnys]
 	*  butterflies :: suggest:[butterflys, butterfly]
 	*  flies :: suggest:[flys]
@@ -257,6 +260,7 @@ WARNING: Some words listed in tutorial_bad.txt (which should contain only incorr
 	*  gooses :: morph:[ st:goose fl:NP] stem:[goose]
 	*  mooses :: morph:[ st:moose fl:NP] stem:[moose]
 	*  mouses :: morph:[ st:mouse fl:NP] stem:[mouse]
+	*  walruss :: morph:[ st:walrus fl:NP] stem:[walrus]
 	*  fishs :: morph:[ st:fish fl:NP] stem:[fish]
 	*  foxs :: morph:[ st:fox fl:NP] stem:[fox]
 	*  oxs :: morph:[ st:ox fl:NP] stem:[ox]
@@ -269,5 +273,45 @@ Hunspell is identifying the places where your list of `<good>` words show up as 
 Of course, when creating these tests, you don't want to include every word in the dictionary. You should just choose a small sampling of words that you feel adequately represents the entire range of options for a particular class of words, from the normal (cats and dogs) to more problematic (meese and foxen - I mean, geese and oxen). You also need to use a bit of creativity as you imagine what problems you might accidentally introduce with the rules you'll be writing. "What if I accidentally apply the rule for 'pony->ponies' to 'monkey' and get "'monkeies'?"
 
 ### Adding More Plural Rules
+Let's try adding another plural rule.
+
+* -es for most nouns that end in "ch", "sh", "s", "z" (e.g. foxes)
+
+We can add this rule inside the `<suffix flag="NP">` block. What would this rule look like?
+
+```
+<rule where="ch" add="es" />
+<rule where="sh" add="es" />
+<rule where="s" add="es" />
+<rule where="x" add="es" />
+<rule where="z" add="es" />
+```
+
+The `where="..."` in each of these rules tells what the end of a word needs to look like if the rule is going to apply. (If this were a prefix rule, it would show what the *start* of the word needed to look like.) So for the second rule `<rule where="sh" add="es" />`, the rule could apply to "fi**sh**" but not to "fo**x**". The rule `<rule where="x" add="es" />` could apply to "fo**x**" but not to "fi**sh**" or "walru**s**".
+
+Before we add these rules into our tutorial.xml file, we should really try to do a little work to combine them as much as possible. Hunspell actually gives us access to simplified regular expressions to use in the `where` attribute of rules. Besides an exact character match like `where="ch"` that we mentioned above, here are the additional expressions we can use:
+
+* **.** - A dot/period matches any single character. Within bracket expressions, the dot character matches a literal dot. For example, a.c matches "abc", etc., but [a.c] matches only "a", ".", or "c".
+* **[ ]** - A bracket expression. Matches a single character that is contained within the brackets. For example, [abc] matches "a", "b", or "c". [a-z] specifies a range which matches any lowercase letter from "a" to "z". These forms can be mixed: [abcx-z] matches "a", "b", "c", "x", "y", or "z", as does [a-cx-z].
+The - character is treated as a literal character if it is the last or the first (after the ^, if present) character within the brackets: [abc-], [-abc]. Note that backslash escapes are not allowed.
+* [^ ] - A bracket exclusion expression. Matches a single character that is not contained within the brackets. For example, [^abc] matches any character other than "a", "b", or "c". [^a-z] matches any single character that is not a lowercase letter from "a" to "z". Likewise, literal characters and ranges can be mixed.
+
+So let's simplify our "-es" rules a little bit.
+```
+<rule where="[cs]h" add="es" />
+<rule where="[sxz]" add="es" />
+```
+
+* Add these rules into the "NP" suffix rule set. Your `<affixes>` block should now look like this:
+
+```
+		<affixes>
+			<suffix flag="NP">
+				<rule add="s" />
+				<rule where="[cs]h" add="es" />
+				<rule where="[sxz]" add="es" />
+			</suffix>
+		</affixes>
+```
 
 /!\ UNDER CONSTRUCTION /!\
