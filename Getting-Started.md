@@ -287,7 +287,9 @@ We can add this rule inside the `<suffix flag="NP">` block. What would this rule
 <rule where="z" add="es" />
 ```
 
-The `where="..."` in each of these rules tells what the end of a word needs to look like if the rule is going to apply. (If this were a prefix rule, it would show what the *start* of the word needed to look like.) So for the second rule `<rule where="sh" add="es" />`, the rule could apply to "fi**sh**" but not to "fo**x**". The rule `<rule where="x" add="es" />` could apply to "fo**x**" but not to "fi**sh**" or "walru**s**".
+The `where="..."` in each of these rules tells what the end of a word needs to look like if the rule is going to apply. (If this were a prefix rule, it would show what the *start* of the word needed to look like.) So for the second rule `<rule where="sh" add="es" />`, the rule could apply to "fish" but not to "fox". The rule `<rule where="x" add="es" />` could apply to "fox" but not to "fish" or "walrus".
+
+Why don't we just write a rule that says `<rule where="h" add="es"/>`? This would allow invalid plurals like "moth" -> "mothes".
 
 Before we add these rules into our tutorial.xml file, we should really try to do a little work to combine them as much as possible. Hunspell actually gives us access to simplified regular expressions to use in the `where` attribute of rules. Besides an exact character match like `where="ch"` that we mentioned above, here are the additional expressions we can use:
 
@@ -312,6 +314,51 @@ So let's simplify our "-es" rules a little bit.
 				<rule where="[sxz]" add="es" />
 			</suffix>
 		</affixes>
+```
+
+However, just adding these new rules is not enough. We need to change the original `<rule add="s"/>` rule. Right now, it will still happily allow the creation of words like "fishs" and and "foxs". We need to restrict where the "s" rule can apply.
+
+```
+<rule where="[^hsxz]" add="s"/>
+<rule where="[^cs]h" add="s"/>
+```
+
+The first new "s" rule allows an s anywhere the word does not end in an "h", "s", "x", or "z". The second rule is an exception to the "no h" rule. It allows an "s" on words that end in "h" but don't end in "ch" or "sh".
+
+* Change the suffix rule to look like this:
+
+```
+		<affixes>
+			<suffix flag="NP">
+				<rule where="[cs]h" add="es" />
+				<rule where="[sxz]" add="es" />
+				<rule where="[^hsxz]" add="s" />
+				<rule where="[^cs]h" add="s" />
+			</suffix>
+		</affixes>
+```
+
+* Save the tutorial.xml file and drop it on the converter. You should see test results like this:
+
+```
+Testing 'correctly' spelled words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\tutorial\tutorial_good.txt...
+WARNING: Some words listed in tutorial_good.txt (which should contain only correct spellings) are rejected as misspellings by the current Hunspell dictionary:
+	*  bunnies :: suggest:[bunnys]
+	*  butterflies :: suggest:[butterflys, butterfly]
+	*  flies :: suggest:[fishes]
+	*  ponies :: suggest:[ponys]
+	*  puppies :: suggest:[puppys]
+	*  geese :: suggest:[goose]
+	*  mice :: suggest:[mouse]
+	*  oxen :: suggest:[ox]
+Testing 'misspelled' words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\tutorial\tutorial_bad.txt...
+WARNING: Some words listed in tutorial_bad.txt (which should contain only incorrect spellings) are accepted as correctly spelled by the current Hunspell dictionary:
+	*  gooses :: morph:[ st:goose fl:NP] stem:[goose]
+	*  mooses :: morph:[ st:moose fl:NP] stem:[moose]
+	*  mouses :: morph:[ st:mouse fl:NP] stem:[mouse]
+	*  gooses :: morph:[ st:goose fl:NP] stem:[goose]
+	*  mouses :: morph:[ st:mouse fl:NP] stem:[mouse]
+	*  oxes :: morph:[ st:ox fl:NP] stem:[ox]
 ```
 
 /!\ UNDER CONSTRUCTION /!\
