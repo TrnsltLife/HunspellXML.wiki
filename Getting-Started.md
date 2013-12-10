@@ -158,26 +158,26 @@ Inside the `<affixFile>` section, we need to add an `<affixes>` section and a su
 		</settings>
 		
 		<affixes>
-			<suffix flag="PS">
+			<suffix flag="NP">
 				<rule add="s" />
 			</suffix>
 		</affixes>
 	</affixFile>
 ```
 
-This suffix rule (nicknamed "PS" for "Plural in -s") states that we can add "s" to the end of words that take the "PS" rule.
+This suffix rule (nicknamed "NP" for "Noun Plurals") states that we can add "s" to the end of words that take the "NP" rule.
 
-If you were to save the file and drop it into the converter at this point, none of the plural forms of words (cats, dogs, cows) would work yet. That's because we haven't applied the "PS" rule to any of the words in our dictionary!
+If you were to save the file and drop it into the converter at this point, none of the plural forms of words (cats, dogs, cows) would work yet. That's because we haven't applied the "NP" rule to any of the words in our dictionary!
 
 * Make the following change to the `<dictionaryFile>` section:
 
 ```
 	<dictionaryFile>
-		<words flags="PS">
+		<words flags="NP">
 		bunny
 ```
 
-By adding the `flags="PS"` attribute to the `<words>` element, we are telling Hunspell that the "PS" suffix rule can apply to any of the words inside the `<words>` element.
+By adding the `flags="NP"` attribute to the `<words>` element, we are telling Hunspell that the "NP" suffix rule can apply to any of the words inside the `<words>` element.
 
 * Now save the tutorial.xml file and drop it onto the converter window.
 * Test some words and their plurals, e.g.:
@@ -194,6 +194,7 @@ As you can see, some of the words for plurals still show up with red underlines,
 Now try some of these English misspellings:
 * bunnys
 * fishs
+* flys
 * foxs
 * mouses
 * oxs
@@ -212,12 +213,26 @@ The thing to understand is that when you write new rules, it is possible to:
 * flag words as correctly spelled that are actually incorrect
 * flag words as incorrectly spelled that are actually correct
 
-One way to help deal with this problem is to create tests for each new type of rule you create. When you have a complicated task, like adding rules that cover all of the English noun pluralization patterns, it can be helpful to create a series of tests before you even start writing the affixation rules. Every time you make changes and drop the file on the converter, the conversion process will run the tests, and you'll be able to see your progress.
+One way to help deal with this problem is to create tests for each new type of rule you create. When you have a complicated task, like adding rules that cover all of the English noun pluralization patterns, it can be helpful to create a series of tests before you even start writing the affixation rules. Every time you make changes and drop the file on the converter, the conversion process will run the tests, and you'll be able to see your progress towards your goal.
 
 Let's write some tests. What tests would you add to see if our plural rule behaves properly? We can try to check for words that Hunspell shows as correct that we know are incorrect, and words that Hunspell shows as incorrect that we know are correct.
 
 At the bottom of the `<hunspell>` element, after the `<dictionaryFile>` block, create a new `<tests>` block like this:
 
 ```
-
+	<tests>
+		<!-- Regular plural -s -->
+		<good>cats cows dogs frogs monkeys</good>
+		<bad>caties cowen froges monkies gooses mooses mouses</bad>
+		<!-- plural in -es -->
+		<good>fishes foxes horses</good>
+		<bad>fishs foxs oxs</bad>
+		<!-- plural in -ies -->
+		<good>bunnies butterflies flies ponies puppies</good>
+		<bad>cowies monkies mousies</bad>
+		<!-- irregular plurals -->
+		<good>geese mice oxen</good>
+		<bad>gooses mouses oxes foxen meese</bad>
+	</tests>
+</hunspell>
 ```
