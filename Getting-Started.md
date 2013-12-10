@@ -1,8 +1,5 @@
 /!\ UNDER CONSTRUCTION /!\
 
-* auto-gen TOC:
-{:toc}
-
 # Getting Started Tutorial
 This tutorial will try to get you off to a good start learning HunspellXML. It's not going to cover every aspect of HunspellXML, but it should teach you enough to get started. If you are willing to experiment, you should be able to figure the rest out as you go along by consulting the rest of the wiki.
 
