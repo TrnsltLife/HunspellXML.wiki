@@ -130,3 +130,94 @@ Let's add some words now. The easiest way to do that for a simple test like ours
 	</dictionaryFile>
 </hunspell>
 ```
+
+* Drop the tutorial.xml file on the HunspellXML-Converter window again. If everything runs fine, you should be able to type some of the words in the test box. Good words should be underlined in green.
+* Type cow, dog, and cat. They should be underlined in green.
+* Type cows, dogs, and cats. They should be underlined in red. These words aren't in the dictionary.
+
+## Adding a Simple Affix Rule (Part 1)
+What if we want our dictionary to recognize the plural forms of nouns? How do we do this? We could add all the plural forms to our dictionary. That would almost double the size of our dictionary. It turns out that this is not a very good strategy. What about the forms of verbs? If we enter English infinitive forms, there are a lot of verbs. But there are also the 3rd Person Present, the Gerund (-ing), the Past Tense (-ed), sometimes the Past Participle (-en etc.). That would require entering 5 different forms for each verb. Other languages have much richer morphology. Can you imagine entering every form of a Spanish verb or a Greek verb? There might be dozens, scores, or hundreds of forms per verb.
+
+Fortunately, Hunspell allows us to define affixation rules that specify what affixes can attach to certain words. The Hunspell spell-checker computes possible word-forms based on these rules, which means we can have a much smaller dictionary file.
+
+Let's see how this works by working on a set of noun pluralization rules for English.
+
+### A First Attempt
+In English, most nouns become plural by adding an "s" to the end of the word (a suffix). Cat becomes cats, dog becomes dogs, cow becomes cows, and so on.
+
+Inside the `<affixFile>` section, we need to add an `<affixes>` section and a suffix rule.
+
+* Modify the tutorial.xml file so that the `<affixFile>` block looks like this (leave the rest of the file unchanged):
+
+```
+	<affixFile>
+		<settings>
+			<languageCode>eng_US</languageCode>
+			<characterSet>UTF-8</characterSet>
+			<flagType>long</flagType>
+		</settings>
+		
+		<affixes>
+			<suffix flag="PS">
+				<rule add="s" />
+			</suffix>
+		</affixes>
+	</affixFile>
+```
+
+This suffix rule (nicknamed "PS" for "Plural in -s") states that we can add "s" to the end of words that take the "PS" rule.
+
+If you were to save the file and drop it into the converter at this point, none of the plural forms of words (cats, dogs, cows) would work yet. That's because we haven't applied the "PS" rule to any of the words in our dictionary!
+
+* Make the following change to the `<dictionaryFile>` section:
+
+```
+	<dictionaryFile>
+		<words flags="PS">
+		bunny
+```
+
+By adding the `flags="PS"` attribute to the `<words>` element, we are telling Hunspell that the "PS" suffix rule can apply to any of the words inside the `<words>` element.
+
+* Now save the tutorial.xml file and drop it onto the converter window.
+* Test some words and their plurals, e.g.:
+    * cat, cats
+    * dog, dogs
+    * cow, cows
+    * fox, foxes
+    * bunny, bunnies
+    * mouse, mice
+    * ox, oxen
+
+As you can see, some of the words for plurals still show up with red underlines, because our simplistic "plural in -s" rule doesn't cover all the necessary cases in English.
+
+Now try some of these English misspellings:
+* bunnys
+* fishs
+* foxs
+* mouses
+* oxs
+
+These incorrect words are marked as correctly spelled! We have some work to do on our plural rules still.
+
+Breaking down the problems from our first attempt, we can see that there are several different plural rules that we'll eventually need to get pluralization right:
+* -s for most nouns (e.g. cats)
+* -es for most nouns that end in "ch", "sh", "s" (e.g. foxes)
+* -ies for some nouns that end in "y" (e.g. pony)
+* -s for nouns that end in a vowel + "y" (e.g. monkeys)
+* nouns with irregular plurals (e.g. moose, geese, mice, oxen)
+
+### Adding Some Tests
+The thing to understand is that when you write new rules, it is possible to:
+* flag words as correctly spelled that are actually incorrect
+* flag words as incorrectly spelled that are actually correct
+
+One way to help deal with this problem is to create tests for each new type of rule you create. When you have a complicated task, like adding rules that cover all of the English noun pluralization patterns, it can be helpful to create a series of tests before you even start writing the affixation rules. Every time you make changes and drop the file on the converter, the conversion process will run the tests, and you'll be able to see your progress.
+
+Let's write some tests. What tests would you add to see if our plural rule behaves properly? We can try to check for words that Hunspell shows as correct that we know are incorrect, and words that Hunspell shows as incorrect that we know are correct.
+
+At the bottom of the `<hunspell>` element, after the `<dictionaryFile>` block, create a new `<tests>` block like this:
+
+```
+
+```
