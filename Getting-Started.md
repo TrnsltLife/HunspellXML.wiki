@@ -571,7 +571,9 @@ This could be a useful technique if the rules became too complicated to represen
 </hunspell>
 ```
 
-Note the changes from our original example in the tutorial.xml file. In this file, we specify three pluralization rules:
+* Save the file, drop it onto the converter, and note that all of the tests pass.
+
+Now note the changes from our original example in the tutorial.xml file. In this file, we specify three pluralization rules:
 1. -s (PS)
 2. -es (PE)
 3. -ies (PI)
