@@ -137,7 +137,7 @@ Let's add some words now. The easiest way to do that for a simple test like ours
 * Type cow, dog, and cat. They should be underlined in green.
 * Type cows, dogs, and cats. They should be underlined in red. These words aren't in the dictionary.
 
-## Adding a Simple Affix Rule (Part 1)
+## Adding a Simple Affix Rule
 What if we want our dictionary to recognize the plural forms of nouns? How do we do this? We could add all the plural forms to our dictionary. That would almost double the size of our dictionary. It turns out that this is not a very good strategy. What about the forms of verbs? If we enter English infinitive forms, there are a lot of verbs. But there are also the 3rd Person Present, the Gerund (-ing), the Past Tense (-ed), sometimes the Past Participle (-en etc.). That would require entering 5 different forms for each verb. Other languages have much richer morphology. Can you imagine entering every form of a Spanish verb or a Greek verb? There might be dozens, scores, or hundreds of forms per verb.
 
 Fortunately, Hunspell allows us to define affixation rules that specify what affixes can attach to certain words. The Hunspell spell-checker computes possible word-forms based on these rules, which means we can have a much smaller dictionary file.
@@ -575,9 +575,9 @@ This could be a useful technique if the rules became too complicated to represen
 
 Now note the changes from our original example in the tutorial.xml file. In this file, we specify three pluralization rules:
 
-1. -s (PS)
-2. -es (PE)
-3. -ies (PI)
+1. -s (the "PS" rule)
+2. -es (the "PE" rule)
+3. -ies (the "PI" rule)
 
 And in the `<dictionaryFile>` section, we split up the word lists into 4 groups instead of 2.
 
@@ -588,7 +588,58 @@ And in the `<dictionaryFile>` section, we split up the word lists into 4 groups 
 
 To some extent, it is up to you in each case to decide which method is better.
 
-1. Try to specify all the necessary rules using regular expressions (not always possible)
-2. Use different affixation rules altogether for different sets of words (but this will have added complexity when you start chaining one affixation rule to another. You'll have more chaining rules to keep track of this way, since you'll have more overall affixation rule sets.)
+1. Try to specify all the necessary rules using regular expressions (not always possible as we saw with "ox -> oxen")
+2. Use different affixation rules for different sets of words. (But this will have added complexity when you start chaining one affixation rule to another. You'll have more chaining rules to keep track of this way, since you'll have more affixation rule sets overall.)
+
+Note: If you're using FLEx to manage your data, you could create a Hunspell field to keep track of the rule flags that can apply to each word. Then you could use FLEx's powerful bulk editing features to assign the proper rules to words, and [export the resulting word lists](wiki/Other-Tips:-Export a Hunspell dictionary from FLEx).
+
+## Chaining Affix Rules
+In this section, we'll work on adding another affix to nouns - the possessive "-'s" suffix. There are various opinions on what the "rules" for English apostrophization should be, but here are the rules we'll use for this example:
+
+1. If a noun is singular, add -'s even if it ends in -s already: (dog's, fox's, walrus's)
+2. If a plural noun ends in -s, add an apostrophe: (cats', foxes' walruses')
+3. Otherwise, add -'s (geese's, mice's)
+
+There are several ways to achieve this, but for now we will define two new suffix rules:
+
+1. "SP" for Singular Possessives
+2. "PP" for Plural Possessives
+
+They should look like this:
+
+```
+			<suffix flag="SP">
+				<rule add="'s"/>
+			</suffix>
+			<suffix flag="PP">
+				<rule where="s" add="'"/>
+				<rule where="[^s]" add="'s"/>
+			</suffix>
+```
+
+In our original suffix rule for noun pluralization, we'll add a chaining rule by adding the `combineFlags="PP"` attribute to each of the individual rules. This tells Hunspell that once a particular rule has been applied, it can continue on to apply another rule, in this case the Plural Possessive (PP) rule.
+
+The whole `<affixes>` block should now look like this:
+
+```
+		<affixes>
+			<suffix flag="NP">
+				<rule where="[cs]h" add="es" combineFlags="PP"/>
+				<rule where="[sxz]" add="es" combineFlags="PP"/>
+				<rule where="[^aeiou]y" remove="y" add="ies" combineFlags="PP"/>
+				<rule where="[^hsxyz]" add="s" combineFlags="PP"/>
+				<rule where="[^cs]h" add="s" combineFlags="PP"/>
+				<rule where="[aeiou]y" add="s" combineFlags="PP"/>
+			</suffix>
+			
+			<suffix flag="SP">
+				<rule add="'s"/>
+			</suffix>
+			<suffix flag="PP">
+				<rule where="s" add="'"/>
+				<rule where="[^s]" add="'s"/>
+			</suffix>
+		</affixes>
+```
 
 /!\ UNDER CONSTRUCTION /!\
