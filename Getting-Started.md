@@ -421,5 +421,68 @@ WARNING: Some words listed in tutorial_bad.txt (which should contain only incorr
 More progress! "Bunnies" and "monkeys" both work properly. It's not incorrectly accepting "bunnys" or "monkeies". All the errors now have to do with irregular plurals like "oxen" and "mice".
 
 ### Adding Irregular Plurals
+In English, there are no longer any significant number of nouns that undergo pluralization processes like these:
+* goose -> geese
+* moose -> moose
+* mouse -> mice
+* ox -> oxen
+
+It would also be somewhat ridiculous to specify an individual affixation rule for each of them, although it would be possible in some cases, e.g.
+
+```
+<rule where="goose" remove="oose" add="eese"/>
+<rule where="moose" add=""/>
+<rule where="mouse" remove="ouse" add="ice"/>
+```
+
+And a rule like `<rule where="ox" add="en"/>` wouldn't even work, because it would improperly match "fox" and "box" too. The Hunspell implementation of regular expressions isn't sophisticated enough to allow us to make the distinction.
+
+A better way to handle these exceptions is to put both the singular and plural words in the dictionary. And the singular word-forms should not have the "NP" affixation rule flag attached to them in the dictionary like they currently do.
+
+* Modify the `<dictionaryFile>` block so that it looks like this:
+
+```
+	<dictionaryFile>
+		<words flags="NP">
+		bunny
+		butterfly
+		cat
+		cow
+		dog
+		fish
+		fly
+		frog
+		fox
+		horse
+		jay
+		monkey
+		moth
+		pony
+		puppy
+		walrus
+		</words>
+		<!-- List of irregular nouns and their plurals -->
+		<words>
+		goose
+		geese
+		moose
+		mouse
+		mice
+		ox
+		oxen
+		</words>
+	</dictionaryFile>
+```
+
+* Now save the tutorial.xml file and drop it on the converter. You should see test results like these:
+
+```
+Testing 'correctly' spelled words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\tutorial\tutorial_good.txt...
+Correctly spelled words test completed without errors.
+Testing 'misspelled' words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\tutorial\tutorial_bad.txt...
+Misspelled words test completed without errors.
+```
+
+**Success!** We've eliminated all of our spelling errors and false positives. We've handled the vast majority of English noun pluralization rules. If we find more irregular nouns, we can put them in the irregular noun list.
 
 /!\ UNDER CONSTRUCTION /!\
