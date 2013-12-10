@@ -20,7 +20,7 @@ This is the minimal valid HunspellXML file. If you leave any of these elements o
 <hunspell>
 	<affixFile>
 		<settings>
-			<languageCode>ebo_CG</languageCode>
+			<languageCode>eng_US</languageCode>
 			<characterSet>UTF-8</characterSet>
 			<flagType>long</flagType>
 		</settings>
@@ -35,3 +35,54 @@ This is the minimal valid HunspellXML file. If you leave any of these elements o
 * You should change the language and country code values in `<languageCode>...</languageCode>` to match your language and country.
 * You can change the value in `<characterSet>...</characterSet>` but "UTF-8" is the recommended value. (See info about [`<characterSet>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#charactersetoptioncharacterset-required).)
 * You can change the value in `<flagType>...</flagType>` but "long" is the recommended value. (See [`<flagType>`](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Settings%29#flagtypeoptionflagtype-required).)
+
+## Converting the File with HunspellXML-Converter
+* If HunspellXML-Converter isn't running, run it by double-clicking the HunspellXML-Converter-[version].jar file that you downloaded.
+* Drag the HunspellXML-Minimal.xml file onto the open HunspellXML-Converter window, or use HunspellXML-Converter's File->Open and Convert... menu to find and open the HunspellXML-Minimal.xml file.
+* You should see output like this:
+```
+Opening file D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\HunspellXML-Minimal.xml
+Validate HunspellXML...
+Reading the HunspellXML...
+Read.
+Character Set: UTF-8
+(Java Character Set: UTF-8)
+Hunspell flag type: long
+Validating the HunspellXML file...
+HunspellXMLValidator: successfully validated
+Parsing the HunspellXML file...
+Exporting the XML file...
+Exporting to D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\HunspellXML-Minimal
+Affix file created.
+Dictionary file created.
+Test files created.
+License file created.
+Readme file created.
+Firefox plugin file created.
+LibreOffice plugin file created.
+Opera plugin file created.
+Finished!
+Find your files in: D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\HunspellXML-Minimal
+
+Testing 'correctly' spelled words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\HunspellXML-Minimal\HunspellXML-Minimal_good.txt...
+Correctly spelled words test completed without errors.
+Testing 'misspelled' words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\HunspellXML-Minimal\HunspellXML-Minimal_bad.txt...
+Misspelled words test completed without errors.
+```
+
+It gives a lot of information about what it's doing. It opens, reads, validates, and parses the file. It exports the dictionary file and creates the plugin files. It runs tests (although there aren't any right now) and doesn't encounter any errors.
+
+Normal informational messages will show up in black or blue. If you see a message in red (as you scroll back through the messages) that usually means that something went wrong and you'll need to figure out what happened and fix it.
+
+## Dictionary Files and Plugins
+If you look back in the directory where your HunspellXML-Minimal.xml file is, you should see that some new files and directories have been created. Specifically:
+* HunspellXML-Minimal_HunspellXML-Converter.log (This contains log messages about your latest HunspellXML conversion)
+* HunspellXML-Minimal/
+    * HunspellXML-Minimal.aff (The Hunspell .aff file. It will eventually contain all the affix rules, suggestion rules, etc. used to make your dictionary useful. It currently only has the language code, character encoding, and flag type settings.)
+    * HunspellXML-Minimal.dic (This will eventually contain all your dictionary words. It currently has 0 words.)
+    * HunspellXML-Minimal_bad.txt (A file to contain a list of all the test words that should be flagged as improperly spelled.)
+    * HunspellXML-Minimal_good.txt (A file to contain a list of words that should be flagged as **properly** spelled. If any of them are flagged as misspelled, it means something went wrong in your dictionary definition.)
+    * license.txt (The basic license for use in your spell-check plugins is "All rights reserved." You can edit this in the `<metadata>` section.)
+    * Firefox/ (This directory contains the spell-check plugin that will work with Firefox.)
+    * LibreOffice/ (This directory contains the spell-check plugin that will work with LibreOffice.)
+    * Opera/ (This directory contains the spell-check plugin that will work with Opera.)
