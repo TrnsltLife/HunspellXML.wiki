@@ -30,6 +30,13 @@ Defining your dictionary first in HunspellXML provides the following advantages 
 # User Interface
 If you don't want to write your own program to interface with the HunspellXML library, you can use the [HunspellXML Converter](https://github.com/TrnsltLife/HunspellXMLConverter). Just drop your HunspellXML file onto the running HunspellXML Converter window and it will automatically create your Hunspell dictionary, all the Hunspell plugins, as well as giving you a text area to try out the spell-check functionality of your new Hunspell dictionary.
 
+# Getting Started
+Here are some basic instructions on how to get started:
+* Download the [latest version](https://code.google.com/p/hunspellxml/downloads/list) (Google Code) of [HunspellXML Converter](https://github.com/TrnsltLife/HunspellXMLConverter).
+* Unzip the contents.
+* Run the HunspellXML-Converter-[version].jar file. (You need to have Java installed. If you don't, download it from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and install it first.)
+* Read through the [Getting Started Tutorial](wiki/Getting-Started) to build your first HunspellXML file.
+
 # HunspellXML File Format Reference
 * [HunspellXML Format Overview](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format)
 * [Metadata](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Metadata%29)
