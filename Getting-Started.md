@@ -361,4 +361,64 @@ WARNING: Some words listed in tutorial_bad.txt (which should contain only incorr
 	*  oxes :: morph:[ st:ox fl:NP] stem:[ox]
 ```
 
+This is progress! We aren't seeing problem words like "foxs" and "fishs" anymore. And correct words like "fishes", "foxes", and "walruses" are being correctly recognized. But we still have problems with plurals that should end in "ies" and with irregular plurals.
+
+### Adding the -ies Rule
+Let's think about the -ies rule. It applies to words that end in "y". But not *all* words that end in "y". Witness "jay", "donkey", "monkey". In fact, words that end in a vowel + "y" have a regular plural in "s". Words that end in a consonant + "y" should drop the "y" and add "ies".
+
+Here is a rule that will add "ies" as a plural to the right words:
+
+```
+<rule where="[^aeiou]y" remove="y" add="ies"/>
+```
+
+The `[^aeiou]` portion means "one character that is not a vowel". So the rule will match when there is a word like "puppy", where the last two letters are "py". "P" is not a vowel, and the final "y" matches. It wouldn't match for "monkey" because the next-to-last letter is an "e" which is disallowed by the `[^aeiou]` portion of the rule, even though the final "y" matches.
+
+How can we modify our "s" plural rules so that they will apply for words like "monkey" but not words like "puppy"?
+
+```
+<rule where="[^hsxyz]" add="s" />
+<rule where="[^cs]h" add="s" />
+<rule where="[aeiou]y" add="s"/>
+```
+
+First, we modify the rule for `where="[^hsxz]"` and make it be `where="[^hsxyz]"`. This forbids an "s" to be added to a word ending in "y". Then, we add an exception rule `where="[^aeiou]y"` that allows an "s" to be added to a word ending in "y" only when the next-to-last letter is a vowel.
+
+* Modify the affix section of your tutorial.xml file so that it looks like this:
+
+```
+		<affixes>
+			<suffix flag="NP">
+				<rule where="[cs]h" add="es" />
+				<rule where="[sxz]" add="es" />
+				<rule where="[^aeiou]y" remove="y" add="ies" />
+				<rule where="[^hsxyz]" add="s" />
+				<rule where="[^cs]h" add="s" />
+				<rule where="[aeiou]y" add="s"/>
+			</suffix>
+		</affixes>
+```
+
+* Save the file and drop it on the converter. You should see test output like this:
+
+```
+Testing 'correctly' spelled words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\tutorial\tutorial_good.txt...
+WARNING: Some words listed in tutorial_good.txt (which should contain only correct spellings) are rejected as misspellings by the current Hunspell dictionary:
+	*  geese :: suggest:[goose]
+	*  mice :: suggest:[mouse]
+	*  oxen :: suggest:[ox]
+Testing 'misspelled' words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\tutorial\tutorial_bad.txt...
+WARNING: Some words listed in tutorial_bad.txt (which should contain only incorrect spellings) are accepted as correctly spelled by the current Hunspell dictionary:
+	*  gooses :: morph:[ st:goose fl:NP] stem:[goose]
+	*  mooses :: morph:[ st:moose fl:NP] stem:[moose]
+	*  mouses :: morph:[ st:mouse fl:NP] stem:[mouse]
+	*  gooses :: morph:[ st:goose fl:NP] stem:[goose]
+	*  mouses :: morph:[ st:mouse fl:NP] stem:[mouse]
+	*  oxes :: morph:[ st:ox fl:NP] stem:[ox]
+```
+
+More progress! "Bunnies" and "monkeys" both work properly. It's not incorrectly accepting "bunnys" or "monkeies". All the errors now have to do with irregular plurals like "oxen" and "mice".
+
+### Adding Irregular Plurals
+
 /!\ UNDER CONSTRUCTION /!\
