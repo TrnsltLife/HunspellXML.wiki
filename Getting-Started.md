@@ -94,7 +94,7 @@ Right now, the spell-check dictionary doesn't do anything. We haven't specified 
 
 In HunspellXML-Converter, if you try typing words in the spell-check test box at the lower left, they will all show up with red underlines, meaning they are not recognized as correctly spelled words. Try it out.
 
-Let's add some words now. The easiest way to do that for a simple test like ours is to include the dictionary words directly into the HunspellXML file. (The other method is to include words from a separate file using the [`<include>` element](wiki/HunspellXML-Format-%28DictionaryFile%29#include-).)
+Let's add some words now. The easiest way to do that for a simple test like ours is to include the dictionary words directly into the HunspellXML file. (The other method is to include words from a separate file using the [`<include>` element](HunspellXML-Format-%28DictionaryFile%29#include-).)
 
 * Modify the `<dictionaryFile>` section of the tutorial.xml file to include a set of basic nouns:
 
