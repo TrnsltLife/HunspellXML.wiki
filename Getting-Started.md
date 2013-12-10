@@ -229,10 +229,45 @@ At the bottom of the `<hunspell>` element, after the `<dictionaryFile>` block, c
 		<bad>fishs foxs oxs</bad>
 		<!-- plural in -ies -->
 		<good>bunnies butterflies flies ponies puppies</good>
-		<bad>cowies monkies mousies</bad>
+		<bad>cowies monkies monkeies mousies</bad>
 		<!-- irregular plurals -->
 		<good>geese mice oxen</good>
 		<bad>gooses mouses oxes foxen meese</bad>
 	</tests>
 </hunspell>
 ```
+
+When you save the file and drop it onto the conversion window, you should see messages like this at the end of the log:
+
+```
+Testing 'correctly' spelled words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\tutorial\tutorial_good.txt...
+WARNING: Some words listed in tutorial_good.txt (which should contain only correct spellings) are rejected as misspellings by the current Hunspell dictionary:
+	*  fishes :: suggest:[fishs, fish]
+	*  foxes :: suggest:[foxs]
+	*  bunnies :: suggest:[bunnys]
+	*  butterflies :: suggest:[butterflys, butterfly]
+	*  flies :: suggest:[flys]
+	*  ponies :: suggest:[ponys]
+	*  puppies :: suggest:[puppys]
+	*  geese :: suggest:[goose]
+	*  mice :: suggest:[moose]
+	*  oxen :: suggest:[ox]
+Testing 'misspelled' words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\tutorial\tutorial_bad.txt...
+WARNING: Some words listed in tutorial_bad.txt (which should contain only incorrect spellings) are accepted as correctly spelled by the current Hunspell dictionary:
+	*  gooses :: morph:[ st:goose fl:NP] stem:[goose]
+	*  mooses :: morph:[ st:moose fl:NP] stem:[moose]
+	*  mouses :: morph:[ st:mouse fl:NP] stem:[mouse]
+	*  fishs :: morph:[ st:fish fl:NP] stem:[fish]
+	*  foxs :: morph:[ st:fox fl:NP] stem:[fox]
+	*  oxs :: morph:[ st:ox fl:NP] stem:[ox]
+	*  gooses :: morph:[ st:goose fl:NP] stem:[goose]
+	*  mouses :: morph:[ st:mouse fl:NP] stem:[mouse]
+```
+
+Hunspell is identifying the places where your list of `<good>` words show up as incorrectly spelled, and where your list of `<bad>` words show up as correctly spelled. These are the problem areas you still need to fix.
+
+Of course, when creating these tests, you don't want to include every word in the dictionary. You should just choose a small sampling of words that you feel adequately represents the entire range of options for a particular class of words, from the normal (cats and dogs) to more problematic (meese and foxen - I mean, geese and oxen). You also need to use a bit of creativity as you imagine what problems you might accidentally introduce with the rules you'll be writing. "What if I accidentally apply the rule for 'pony->ponies' to 'monkey' and get "'monkeies'?"
+
+### Adding More Plural Rules
+
+/!\ UNDER CONSTRUCTION /!\
