@@ -10,7 +10,7 @@ This tutorial will try to get you off to a good start learning HunspellXML. It's
 
 
 ## Minimal HunspellXML File
-* Create a new file called "HunspellXML-Minimal.xml".
+* Create a new file called "tutorial.xml".
 * Open it with a simple text editor such as [Notepad++](http://notepad-plus-plus.org/).
 * For this file, you'll want to save it as UTF-8 encoded. In Notepad++, you do this through the Encoding->Convert to UTF-8 without BOM menu item.
 * Copy and paste the following HunspellXML definition into your file and save it.s
@@ -38,10 +38,10 @@ This is the minimal valid HunspellXML file. If you leave any of these elements o
 
 ## Converting the File with HunspellXML-Converter
 * If HunspellXML-Converter isn't running, run it by double-clicking the HunspellXML-Converter-[version].jar file that you downloaded.
-* Drag the HunspellXML-Minimal.xml file onto the open HunspellXML-Converter window, or use HunspellXML-Converter's File->Open and Convert... menu to find and open the HunspellXML-Minimal.xml file.
+* Drag the tutorial.xml file onto the open HunspellXML-Converter window, or use HunspellXML-Converter's File->Open and Convert... menu to find and open the tutorial.xml file.
 * You should see output like this:
 ```
-Opening file D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\HunspellXML-Minimal.xml
+Opening file D:\Dev\LangDev\SpellCheck\tutorialFile\tutorial.xml
 Validate HunspellXML...
 Reading the HunspellXML...
 Read.
@@ -52,7 +52,7 @@ Validating the HunspellXML file...
 HunspellXMLValidator: successfully validated
 Parsing the HunspellXML file...
 Exporting the XML file...
-Exporting to D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\HunspellXML-Minimal
+Exporting to D:\Dev\LangDev\SpellCheck\tutorialFile\tutorial
 Affix file created.
 Dictionary file created.
 Test files created.
@@ -62,11 +62,11 @@ Firefox plugin file created.
 LibreOffice plugin file created.
 Opera plugin file created.
 Finished!
-Find your files in: D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\HunspellXML-Minimal
+Find your files in: D:\Dev\LangDev\SpellCheck\tutorialFile\tutorial
 
-Testing 'correctly' spelled words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\HunspellXML-Minimal\HunspellXML-Minimal_good.txt...
+Testing 'correctly' spelled words in D:\Dev\LangDev\SpellCheck\tutorialFile\tutorial\tutorial_good.txt...
 Correctly spelled words test completed without errors.
-Testing 'misspelled' words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\HunspellXML-Minimal\HunspellXML-Minimal_bad.txt...
+Testing 'misspelled' words in D:\Dev\LangDev\SpellCheck\tutorialFile\tutorial\tutorial_bad.txt...
 Misspelled words test completed without errors.
 ```
 
@@ -75,14 +75,58 @@ It gives a lot of information about what it's doing. It opens, reads, validates,
 Normal informational messages will show up in black or blue. If you see a message in red (as you scroll back through the messages) that usually means that something went wrong and you'll need to figure out what happened and fix it.
 
 ## Dictionary Files and Plugins
-If you look back in the directory where your HunspellXML-Minimal.xml file is, you should see that some new files and directories have been created. Specifically:
-* **HunspellXML-Minimal_HunspellXML-Converter.log** (This contains log messages about your latest HunspellXML conversion)
-* **HunspellXML-Minimal/**
-    * **HunspellXML-Minimal.aff** (The Hunspell .aff file. It will eventually contain all the affix rules, suggestion rules, etc. used to make your dictionary useful. It currently only has the language code, character encoding, and flag type settings.)
-    * **HunspellXML-Minimal.dic** (This will eventually contain all your dictionary words. It currently has 0 words.)
-    * **HunspellXML-Minimal_bad.txt** (A file to contain a list of all the test words that should be flagged as improperly spelled.)
-    * **HunspellXML-Minimal_good.txt** (A file to contain a list of words that should be flagged as **properly** spelled. If any of them are flagged as misspelled, it means something went wrong in your dictionary definition.)
+If you look back in the directory where your tutorial.xml file is, you should see that some new files and directories have been created. Specifically:
+* **tutorial_HunspellXML-Converter.log** (This contains log messages about your latest HunspellXML conversion)
+* **tutorial/**
+    * **tutorial.aff** (The Hunspell .aff file. It will eventually contain all the affix rules, suggestion rules, etc. used to make your dictionary useful. It currently only has the language code, character encoding, and flag type settings.)
+    * **tutorial.dic** (This will eventually contain all your dictionary words. It currently has 0 words.)
+    * **tutorial_bad.txt** (A file to contain a list of all the test words that should be flagged as improperly spelled.)
+    * **tutorial_good.txt** (A file to contain a list of words that should be flagged as **properly** spelled. If any of them are flagged as misspelled, it means something went wrong in your dictionary definition.)
     * **license.txt** (The basic license for use in your spell-check plugins is "All rights reserved." You can edit this in the `<metadata>` section.)
     * **Firefox/** (This directory contains the spell-check plugin that will work with Firefox.)
     * **LibreOffice/** (This directory contains the spell-check plugin that will work with LibreOffice.)
     * **Opera/** (This directory contains the spell-check plugin that will work with Opera.)
+
+## Adding Word Lists
+Right now, the spell-check dictionary doesn't do anything. We haven't specified any affixation rules, and more importantly, we haven't included any dictionary words!
+
+In HunspellXML-Converter, if you try typing words in the spell-check test box at the lower left, they will all show up with red underlines, meaning they are not recognized as correctly spelled words. Try it out.
+
+Let's add some words now. The easiest way to do that for a simple test like ours is to include the dictionary words directly into the HunspellXML file. (The other method is to include words from a separate file.)
+
+* Modify the `<dictionaryFile>` section of the tutorial.xml file to include a set of basic nouns:
+
+```
+<hunspell>
+	<affixFile>
+		<settings>
+			<languageCode>eng_US</languageCode>
+			<characterSet>UTF-8</characterSet>
+			<flagType>long</flagType>
+		</settings>
+	</affixFile>
+	
+
+	<dictionaryFile>
+		<words>
+		bunny
+		butterfly
+		cat
+		cow
+		dog
+		fish
+		fly
+		frog
+		fox
+		goose
+		horse
+		monkey
+		moose
+		mouse
+		ox
+		pony
+		puppy
+		</words>
+	</dictionaryFile>
+</hunspell>
+```
