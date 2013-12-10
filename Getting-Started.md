@@ -600,7 +600,20 @@ In this section, we'll work on adding another affix to nouns - the possessive "-
 2. If a plural noun ends in -s, add an apostrophe: (cats', foxes' walruses')
 3. Otherwise, add -'s (geese's, mice's)
 
-There are several ways to achieve this, but for now we will define two new suffix rules:
+### Add More Tests
+If you want to make sure you're doing it right, you need to have some tests. And although you can add tests after you add your rules, it doesn't hurt to add the tests first so you'll have your goal in mind.
+
+* Create a new file called possessives.xml. Copy the contents of your tutorial.xml file into it and save it.
+* Now add these tests to the `<tests>` block in your file:
+
+```
+		<!-- possessives -->
+		<good>dog's fox's walrus's cats' fox's foxes' walruses' goose's geese's mice's oxen's</good>
+		<bad>dog' walrus' fox' goose' geese' mices' oxens'</bad>
+```
+
+### Define New Suffix Rules
+Now we will define two new suffix rules:
 
 1. "SP" for Singular Possessives
 2. "PP" for Plural Possessives
@@ -641,5 +654,111 @@ The whole `<affixes>` block should now look like this:
 			</suffix>
 		</affixes>
 ```
+
+That takes care of adding possessives to regular plural nouns.
+
+### Test the New Suffix Rules
+* Save the file and drop it onto the converter. You should see test results like this:
+```
+Testing 'correctly' spelled words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\possessive\possessive_good.txt...
+WARNING: Some words listed in possessive_good.txt (which should contain only correct spellings) are rejected as misspellings by the current Hunspell dictionary:
+	*  dog's :: suggest:[dogs', dogs]
+	*  fox's :: suggest:[fox]
+	*  walrus's :: suggest:[walrus]
+	*  fox's :: suggest:[fox]
+	*  goose's :: suggest:[goose]
+	*  geese's :: suggest:[geese]
+	*  mice's :: suggest:[mice]
+	*  oxen's :: suggest:[oxen]
+Testing 'misspelled' words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\possessive\possessive_bad.txt...
+Misspelled words test completed without errors.
+```
+
+We see that none of our "bad" tests failed by showing up as correctly spelled words. But our singular possessives and our possessives of irregular plurals are still not working.
+
+### Adding New Rules to the Dictionary Words
+Our regular singular noun list in the dictionary file already links to the "NP" sufix rule to do Noun Pluralization. Those rules in turn link to the "PP" suffix rule for Plural Possessives. But the regular noun list *doesn't* link to the "SP" rule for Singular Possessives. And the words in the irregular nouns list don't link to the singular or plural possessive rules either.
+
+For the list of regular singular nouns, we can just add a second flag, so that the `<words>` element looks like this:
+
+```
+		<words flags="NP SP">
+```
+
+* Make that change and save the file. Test the changes.
+
+```
+Testing 'correctly' spelled words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\possessive\possessive_good.txt...
+WARNING: Some words listed in possessive_good.txt (which should contain only correct spellings) are rejected as misspellings by the current Hunspell dictionary:
+	*  goose's :: suggest:[goose]
+	*  geese's :: suggest:[geese]
+	*  mice's :: suggest:[mice]
+	*  oxen's :: suggest:[oxen]
+Testing 'misspelled' words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\possessive\possessive_bad.txt...
+Misspelled words test completed without errors.
+```
+
+Now the only remaining errors have to do with the irregular nouns.
+
+One problem we have now is that there are both singular and plural nouns in the list of irregular noun forms. We could specify a link on each word to say whether it links to the "SP" or "PP" rule like this:
+
+```
+		<words>
+		goose/SP
+		geese/PP
+		moose/SPPP
+		mouse/SP
+		mice/PP
+		ox/SP
+		oxen/PP
+		</words>
+```
+
+That would solve the problem. But it might be more difficult to maintain over the long term.
+
+We can also split the word list in two, one list for irregular singular forms and one list for irregular plural forms, like below. (Note that "moose" needs to go in both lists.)
+
+* Change your `<dictionaryFile>` block to look like this:
+
+```
+	<dictionaryFile>
+		<words flags="NP SP">
+		bunny
+		butterfly
+		cat
+		cow
+		dog
+		fish
+		fly
+		frog
+		fox
+		horse
+		jay
+		monkey
+		moth
+		pony
+		puppy
+		walrus
+		</words>
+		<!-- List of irregular singular nouns -->
+		<words flags="SP">
+		goose
+		moose
+		mouse
+		ox
+		</words>
+		<!-- List of irregular plural nouns -->
+		<words flags="PP">
+		geese
+		moose
+		mice
+		oxen
+		</words>
+	</dictionaryFile>
+```
+
+* Save the file and test it. You shouldn't see any errors.
+
+Now you've seen the basics of how to chain one suffix rule set to another, and different ways of linking the dictionary words to affix rule sets.
 
 /!\ UNDER CONSTRUCTION /!\
