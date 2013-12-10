@@ -574,17 +574,20 @@ This could be a useful technique if the rules became too complicated to represen
 * Save the file, drop it onto the converter, and note that all of the tests pass.
 
 Now note the changes from our original example in the tutorial.xml file. In this file, we specify three pluralization rules:
+
 1. -s (PS)
 2. -es (PE)
 3. -ies (PI)
 
 And in the `<dictionaryFile>` section, we split up the word lists into 4 groups instead of 2.
+
 1. One group for nouns whose plurals are -s (with the affixation rule "PS")
 2. One group for nouns whose plurals are -es (with the affixation rule "PE")
 3. One group for nouns whose plurals are -ies (with the affixation rule "PI")
 4. As before, one group for irregular plural and singular nouns.
 
 To some extent, it is up to you in each case to decide which method is better.
+
 1. Try to specify all the necessary rules using regular expressions (not always possible)
 2. Use different affixation rules altogether for different sets of words (but this will have added complexity when you start chaining one affixation rule to another. You'll have more chaining rules to keep track of this way, since you'll have more overall affixation rule sets.)
 
