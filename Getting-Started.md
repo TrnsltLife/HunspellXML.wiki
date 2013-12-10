@@ -121,6 +121,7 @@ Let's add some words now. The easiest way to do that for a simple test like ours
 		goose
 		horse
 		monkey
+		jay
 		moose
 		mouse
 		ox
@@ -207,7 +208,7 @@ Breaking down the problems from our first attempt, we can see that there are sev
 * -s for most nouns (e.g. cats)
 * -es for most nouns that end in "ch", "sh", "s", "z" (e.g. foxes)
 * -ies for some nouns that end in "y" (e.g. pony)
-* -s for nouns that end in a vowel + "y" (e.g. monkeys)
+* -s for nouns that end in a vowel + "y" (e.g. jays, monkeys)
 * nouns with irregular plurals (e.g. moose, geese, mice, oxen)
 
 ### Adding Some Tests
