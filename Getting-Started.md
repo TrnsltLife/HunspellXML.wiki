@@ -76,13 +76,13 @@ Normal informational messages will show up in black or blue. If you see a messag
 
 ## Dictionary Files and Plugins
 If you look back in the directory where your HunspellXML-Minimal.xml file is, you should see that some new files and directories have been created. Specifically:
-* HunspellXML-Minimal_HunspellXML-Converter.log (This contains log messages about your latest HunspellXML conversion)
-* HunspellXML-Minimal/
-    * HunspellXML-Minimal.aff (The Hunspell .aff file. It will eventually contain all the affix rules, suggestion rules, etc. used to make your dictionary useful. It currently only has the language code, character encoding, and flag type settings.)
-    * HunspellXML-Minimal.dic (This will eventually contain all your dictionary words. It currently has 0 words.)
-    * HunspellXML-Minimal_bad.txt (A file to contain a list of all the test words that should be flagged as improperly spelled.)
-    * HunspellXML-Minimal_good.txt (A file to contain a list of words that should be flagged as **properly** spelled. If any of them are flagged as misspelled, it means something went wrong in your dictionary definition.)
-    * license.txt (The basic license for use in your spell-check plugins is "All rights reserved." You can edit this in the `<metadata>` section.)
-    * Firefox/ (This directory contains the spell-check plugin that will work with Firefox.)
-    * LibreOffice/ (This directory contains the spell-check plugin that will work with LibreOffice.)
-    * Opera/ (This directory contains the spell-check plugin that will work with Opera.)
+* **HunspellXML-Minimal_HunspellXML-Converter.log** (This contains log messages about your latest HunspellXML conversion)
+* **HunspellXML-Minimal/**
+    * **HunspellXML-Minimal.aff** (The Hunspell .aff file. It will eventually contain all the affix rules, suggestion rules, etc. used to make your dictionary useful. It currently only has the language code, character encoding, and flag type settings.)
+    * **HunspellXML-Minimal.dic** (This will eventually contain all your dictionary words. It currently has 0 words.)
+    * **HunspellXML-Minimal_bad.txt** (A file to contain a list of all the test words that should be flagged as improperly spelled.)
+    * **HunspellXML-Minimal_good.txt** (A file to contain a list of words that should be flagged as **properly** spelled. If any of them are flagged as misspelled, it means something went wrong in your dictionary definition.)
+    * **license.txt** (The basic license for use in your spell-check plugins is "All rights reserved." You can edit this in the `<metadata>` section.)
+    * **Firefox/** (This directory contains the spell-check plugin that will work with Firefox.)
+    * **LibreOffice/** (This directory contains the spell-check plugin that will work with LibreOffice.)
+    * **Opera/** (This directory contains the spell-check plugin that will work with Opera.)
