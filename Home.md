@@ -32,9 +32,12 @@ If you don't want to write your own program to interface with the HunspellXML li
 
 # Getting Started
 * Read through the [Getting Started Tutorial](wiki/Getting-Started) to build your first simple HunspellXML file.
+* Browse through the [HunspellXML File Format Overview](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format) and its subsections
+* Read more about creating affixation rules in [Creating Affixation Rules: an Example with Lingala Verbs](wiki/Affix-Rules:-Lingala-Verb-Example)
+* Read about [Undocumented Hunspell Constraints](wiki/Affix-Rules:-Undocumented Hunspell Constraints)
 
 # HunspellXML File Format Reference
-* [HunspellXML Format Overview](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format)
+* [HunspellXML File Format Overview](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format)
 * [Metadata](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Metadata%29)
 * [AffixFile](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28AffixFile%29)
     * [Affixes](https://github.com/TrnsltLife/HunspellXML/wiki/HunspellXML-Format-%28Affixes%29)
