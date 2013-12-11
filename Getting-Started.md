@@ -813,8 +813,29 @@ First, let's create the test that will help us define whether our rules work suc
 
 ```
 		<!-- Un-verb-able tests -->
-		<good>addable multiplyable arrayable unpushable unmatchable undividable</good>
-		<bad>unadd unpush undivideable</bad>
+		<good>addable multipliable arrayable unpushable unmatchable undividable unamassable unsubtractable unarrayable unmultipliable</good>
+		<bad>unadd unpush multiplyable undivideable arraiable</bad>
+```
+
+We need to add our list of verbs, with a rule that links to the "-able" suffix rule. Let's call that rule "BL". (If you already created this list of words in the exercise, you can simply add the "BL" rule to the rule(s) you already linked to. In the example below, the "VB" rule already linked to suffixes for regular verbs like -s, -ed, -ing.)
+
+```
+		<words flags="VB BL">
+		add
+		subtract
+		multiply
+		divide
+		array
+		match
+		push
+		amass
+		</words>
+```
+
+Now let's create a simple "BL" suffix rule for the "-able" suffix. We'll handle the special spelling rules for verbs that end in -e and -y.
+
+```
+
 ```
 
 /!\ UNDER CONSTRUCTION /!\
