@@ -863,6 +863,23 @@ Testing 'misspelled' words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\
 Misspelled words test completed without errors.
 ```
 
-Basically, all the "un-" forms don't work, because we haven't provided a way for the suffix rules
+Basically, none of the "un-" forms work. Why? We linked all the word-forms produced by the "BL" rule so they could chain to the "UN" rule. As it turns out, Hunspell requires us to explicitly state when a suffix rule is allowed to combine with a prefix rule and vice versa. We do this using the `cross="true"` attribute in the `<prefix>` and `<suffix>` elements. Think of "cross" as being needed whenever an affixation rule chain needs to cross the dictionary word. (The Hunspell documentation talks about "cross-multiplying" the prefix and suffix.)
+
+So we need to add `cross="true"` to both the "BL" and "UN" rules:
+
+```
+			<suffix flag="BL" cross="true">
+				<rule where="[^aeiou]y" remove="y" add="iable" combineFlags="UN"/>
+				<rule where="[aeiou]y" add="able" combineFlags="UN"/>
+				<rule where="e" remove="e" add="able" combineFlags="UN"/>
+				<rule where="[^ey]" add="able" combineFlags="UN"/>
+			</suffix>
+			
+			<prefix flag="UN" cross="true">
+				<rule add="un"/>
+			</prefix>
+```
+
+Now when you save the file and drop it onto HunspellXML-Converter, it should tell you that all the tests passed.
 
 /!\ UNDER CONSTRUCTION /!\
