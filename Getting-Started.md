@@ -789,7 +789,7 @@ Don't forget to define your tests first! What invalid forms might your rules acc
 
 Hint: Can you reuse some of the work you did on noun plurals, especially for the present 3rd person singular -s suffix?
 
-When you have finished working on the problem, you can compare your answer to the [basic_verbs.xml file in the samples/ directory for this project](https://github.com/TrnsltLife/HunspellXML/tree/master/samples/tutorial). Remember, there's more than one way to solve a problem!
+When you have finished working on the problem, you can compare your answer to the basic_verbs.xml file in the [samples/ directory for this project](https://github.com/TrnsltLife/HunspellXML/tree/master/samples/tutorial). Remember, there's more than one way to solve a problem!
 
 ## Chaining from a Suffix to a Prefix
 Up to now, we've only looked at suffix rules in our examples. In this section, we'll talk about what you need to do to chain affixation rules from a suffix to a prefix or from a prefix to a suffix.
@@ -882,4 +882,5 @@ So we need to add `cross="true"` to both the "BL" and "UN" rules:
 
 Now when you save the file and drop it onto HunspellXML-Converter, it should tell you that all the tests passed.
 
+See the un-verb-able.xml file in the [samples/ directory for this project](https://github.com/TrnsltLife/HunspellXML/tree/master/samples/tutorial)
 /!\ UNDER CONSTRUCTION /!\
