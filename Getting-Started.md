@@ -763,4 +763,32 @@ We can also split the word list in two, one list for irregular singular forms an
 
 Now you've seen the basics of how to chain one suffix rule set to another, and different ways of linking the dictionary words to affix rule sets.
 
+## Exercise: Regular English Verbs
+As an exercise, add the following list of regular English verbs to your HunspellXML file:
+
+* add
+* subtract
+* multiply
+* divide
+* array
+* match
+* push
+* amass
+
+Create affixation rules so that Hunspell will also recognize the present 3rd person singular, past, an gerund forms of these words. i.e.:
+
+* add, adds, added, adding
+* subtract, subtracts, subtracted, subtracting
+* multiply, multiplies, multiplied, multiplying
+* divide, divides, divided, dividing
+* array, arrays, arrayed, arraying
+* match, matches, matched, matching
+* amass, amasses, amassed, amassing
+
+Don't forget to define your tests first! What invalid forms might your rules accidentally produce? Test for those too!
+
+Hint: Can you reuse some of the work you did on noun plurals, especially for the present 3rd person singular -s suffix?
+
+When you have finished working on the problem, you can compare your answer to the [basic_verbs.xml file in the samples/ directory for this project](https://github.com/TrnsltLife/HunspellXML/tree/master/samples/tutorial).. Remember, there's more than one way to solve a problem!
+
 /!\ UNDER CONSTRUCTION /!\
