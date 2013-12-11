@@ -832,10 +832,37 @@ We need to add our list of verbs, with a rule that links to the "-able" suffix r
 		</words>
 ```
 
-Now let's create a simple "BL" suffix rule for the "-able" suffix. We'll handle the special spelling rules for verbs that end in -e and -y.
+Now let's create a simple "BL" suffix rule for the "-able" suffix. We'll handle the special spelling rules for verbs that end in -e and -y. We'll also add an "UN" rule for the "un-" prefix. And of course we'll use the `combineFlags="UN"` attribute on all the rules in the "BL" suffix rule so that they will point to the "UL" prefix rule.
 
 ```
+			<suffix flag="BL">
+				<rule where="[^aeiou]y" remove="y" add="iable" combineFlags="UN"/>
+				<rule where="[aeiou]y" add="able" combineFlags="UN"/>
+				<rule where="e" remove="e" add="able" combineFlags="UN"/>
+				<rule where="[^ey]" add="able" combineFlags="UN"/>
+			</suffix>
+			
+			<prefix flag="UN">
+				<rule add="un"/>
+			</prefix>
+```
+
+If you test it at this point, you'll get these results:
 
 ```
+Testing 'correctly' spelled words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\un-verb-able\un-verb-able_good.txt...
+WARNING: Some words listed in un-verb-able_good.txt (which should contain only correct spellings) are rejected as misspellings by the current Hunspell dictionary:
+	*  unpushable :: suggest:[pushable]
+	*  unmatchable :: suggest:[matchable]
+	*  undividable :: suggest:[dividable]
+	*  unamassable :: suggest:[amassable]
+	*  unsubtractable :: suggest:[subtractable]
+	*  unarrayable :: suggest:[arrayable]
+	*  unmultipliable :: suggest:[multipliable]
+Testing 'misspelled' words in D:\Dev\LangDev\SpellCheck\HunspellXML-MinimalFile\un-verb-able\un-verb-able_bad.txt...
+Misspelled words test completed without errors.
+```
+
+Basically, all the "un-" forms don't work, because we haven't provided a way for the suffix rules
 
 /!\ UNDER CONSTRUCTION /!\
