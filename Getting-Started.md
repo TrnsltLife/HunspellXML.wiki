@@ -789,6 +789,32 @@ Don't forget to define your tests first! What invalid forms might your rules acc
 
 Hint: Can you reuse some of the work you did on noun plurals, especially for the present 3rd person singular -s suffix?
 
-When you have finished working on the problem, you can compare your answer to the [basic_verbs.xml file in the samples/ directory for this project](https://github.com/TrnsltLife/HunspellXML/tree/master/samples/tutorial).. Remember, there's more than one way to solve a problem!
+When you have finished working on the problem, you can compare your answer to the [basic_verbs.xml file in the samples/ directory for this project](https://github.com/TrnsltLife/HunspellXML/tree/master/samples/tutorial). Remember, there's more than one way to solve a problem!
+
+## Chaining from a Suffix to a Prefix
+Up to now, we've only looked at suffix rules in our examples. In this section, we'll talk about what you need to do to chain affixation rules from a suffix to a prefix or from a prefix to a suffix.
+
+We'll use the example of a fairly regular construction in English. The suffix -able (or -ible) can be added to most transitive verbs in English, e.g. break -> breakable, drink -> drinkable, speak -> speakable. Only after the -able morpheme has been added can another prefix, un-, be added to the front of most verbs. e.g. unbreakable but not *unbreak, undrinkable but not *undrink, unspeakable but not *unspeak.
+
+To allow Hunspell to recognize words like unbreakable and undrinkable as correctly spelled, we need the dictionary word to link to the "-able" suffix rule, and we need the "-able" rule to link to the "un-" prefix rule.
+
+Let's test our rules on a set of regular verbs (break, drink, and speak all have irregular past forms). Let's use the list of verbs from the exercise above:
+
+* add
+* subtract
+* multiply
+* divide
+* array
+* match
+* push
+* amass
+
+First, let's create the test that will help us define whether our rules work successfully or not. Something like this:
+
+```
+		<!-- Un-verb-able tests -->
+		<good>addable multiplyable arrayable unpushable unmatchable undividable</good>
+		<bad>unadd unpush undivideable</bad>
+```
 
 /!\ UNDER CONSTRUCTION /!\
