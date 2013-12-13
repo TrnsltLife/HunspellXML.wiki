@@ -884,47 +884,7 @@ Now when you save the file and drop it onto HunspellXML-Converter, it should tel
 
 See the un-verb-able.xml file in the [samples/ directory for this project](https://github.com/TrnsltLife/HunspellXML/tree/master/samples/tutorial)
 
-## Two Suffixes and One Prefix
-From here, we can go on to consider the case of valid (but rather infrequent) English formations like **multipliably** and **undividably**. (Certain verbs are used in this form more than others, such as **remarkably** and **undeniably**.)
 
-In these cases, the "-able" morpheme is further transformed by the "-ly" adjective morpheme. The negating "un-" morpheme can also apply. We can look at it like this. The verb root can add the "-able" morpheme. The "un-" morpheme can apply at this point. If it does not, the "-ly" morpheme can apply. After which, the "un-" morpheme has another chance to apply.
 
-We could model these rules like this: 
-
-Here are the prefix and suffix rule flags:
-
-* WORD = a word in the dictionary file
-* BL = "-able"
-* LY = "-ly"
-* UN = "un-"
-
-Here's a mapping of how they can apply: (RULE -> LIST OF CHAINED RULES [zero or one is chosen])
-
-* WORD -> BL
-* BL -> UN, LY
-* LY -> UN
-
-This could result in the following kinds of word formations (x represents crossing over from suffixes to prefixes):
-
-* multiply (WORD)
-* multipliable (WORD + BL)
-* multipliably (WORD + BL + LY)
-* unmultipliable (WORD + BL x UN)
-* unmultipliably (WORD + BL + LY x UN)
-
-What **cannot** happen from Hunspell's point of view is this:
-
-* WORD -> BL
-* BL -> UN LY
-* UN -> LY
-
-If we traced these possibilities, we would get:
-* multiply (WORD)
-* multipliable (WORD + BL)
-* multipliably (WORD + BL + LY)
-* unmultipliable (WORD + BL x UN)
-* unmultipliably (WORD + BL x UN x LY)
-
-The last word **unmultipliably** is the problem in this rule set. The word starts with the base word, adds a suffix, crosses over to add a prefix, and then crosses over to add a second suffix. Hunspell doesn't allow this. You have to add all your suffixes in a row, and then switch to adding your prefix. Or add all your prefixes in a row, and then switch to adding your suffixes. If you create rules that attempt to cross over twice, you won't receive any error messages, but Hunspell will also not recognize your doubly-crossed-over words like **unmultipliably** as being correct. It will mark them as spelling errors.
 
 /!\ UNDER CONSTRUCTION /!\
