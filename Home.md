@@ -1,4 +1,4 @@
-<img src="https://hunspellxml.googlecode.com/files/HX.png" width="64" height="64" title="HunspellXML" alt="HunspellXML">
+<img src="https://user-images.githubusercontent.com/280842/26846536-ce44bbea-4aae-11e7-8b7f-63787698ddef.png" width="64" height="64" title="HunspellXML" alt="HunspellXML">
 
 ***
 
