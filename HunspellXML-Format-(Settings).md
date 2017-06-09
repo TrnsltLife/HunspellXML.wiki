@@ -48,7 +48,7 @@ All flags in the Hunspell affix rules and in the dictionary must have the same f
 * short - 1-character ASCII codes, e.g. A B s x ! (recommended)
 * long - 2-character ASCII codes, e.g. AF PF ED -S dv (recommended)
 * num - integer number codes between 1 and 65000, e.g. 1 2 4 129 65000
-* UTF-8 - 1-character Unicode code (not currently recommended)
+* UTF-8 - 1-character Unicode code (not currently recommended since it doesn't work on ARM platforms)
 
 # `<wordChars>[list of chars]</wordChars>`
 This element can contain a list of single characters that are considered as part of a word. For example, - (dash) and ' (apostrophe). Each character should be just a single letter separated from the others by a space.
