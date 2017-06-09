@@ -16,7 +16,7 @@ language. See the Hunspell documentation for more information. All of these elem
 	<compoundPatterns>...</compoundPatterns>
 	<compoundMin>[integer]</compoundMin>
 	<compoundWordMax>[integer]</compoundWordMax>
-	<compoundSyllables max="[integer]" vowels="aeiou"/>
+	<compoundSyllable max="[integer]" vowels="aeiou"/>
 	<syllableNum flags="[list of flags]"/>
 	<compound flag="[flag]"/>
 	<compoundBegin flag="[flag]"/>
