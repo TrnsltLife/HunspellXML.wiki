@@ -42,13 +42,24 @@ language. See the Hunspell documentation for more information. All of these elem
 **Hunspell documentation:**
 > Define new break points for breaking words and checking word parts separately. Use ˆ and $ to delete characters at end and start of the word. Rationale: useful for compounding with joining character or strings (for example, hyphen in English and German or hyphen and n-dash in Hungarian). Dashes are often bad break points for tokenization, because compounds with dashes may contain not valid parts, too.) With BREAK, Hunspell can check both side of these compounds, breaking the words at dashes and n-dashes.
 
-Each character or character sequence should be separated from the next by a space.
+Each character or character sequence goes in a child element called `<chars>...</chars>`.
 
-`<breakChars>- --</breakChars>`
+```
+<breakChars>
+	<chars>-</chars>
+	<chars>--</chars>
+</breakChars>
+```
 
 or
 
-`<breakChars>- ˆ- -$</breakChars>`
+```
+<breakChars>
+	<chars>-</chars>
+	<chars>ˆ-</chars>
+	<chars>-$</chars>
+</breakChars>
+```
 
 If you specify `<breakChars off="true"/>` instead of a list of characters, break detection will be turned off (like Hunspell's BREAK 0 command).
 
