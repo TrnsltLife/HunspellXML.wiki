@@ -16,11 +16,19 @@ word
 word
 word
 </words>
+<words>
+<w>word</w><w>word</w>
+<w>word</w><w>word</w>
+</words>
 <words flags="[list of flags]" morph="[list of morphs]">
 word
 word
 word
 word
+</words>
+<words flags="[list of flags]" morph="[list of morphs]">
+<w>word</w><w>word</w>
+<w>word</w><w>word</w>
 </words>
 <include file="[filename]" flags="[list of flags]" morph="[list of morphs]"/>
 <include file="[filename]" flags="[list of flags]" morph="[list of morphs]"/>
@@ -140,6 +148,25 @@ The use of the `flags` and `morph` attributes with different `<words>...</words>
 * Spanish: regular -ar verbs, regular -er verbs, regular -ir verbs
 * Lingala: nouns in class 1/2, nouns in class 3/4, nouns in class 5/6
 * etc.
+
+## `<w>word</w>`
+Instead of putting a list of words with affixes and morpheme codes in Hunspell format, or a plain list of words one per line, you can specify a list of words with each word surrounded by `<w>...</w>` tags.
+
+```
+<!-- nouns with regular plural in "-s" -->
+<words flags="s" morph="po:noun is:singular">
+<w>cat</w><w>dog</w>
+<w>rabbit</w><w>cow</w>
+<w>horse</w><w>chicken</w>
+</words>
+<words morph="po:verb is:past.part.">
+<w morph="st:sing">sung</w>
+<w morph="st:drink">drunk</w>
+<w morph="st:go">gone</w>
+<w morph="st:shoot">shot</w>
+<w morph="st:fly">flown</w>
+</words>
+```
 
 # `<include .../>`
 The `<include .../>` element instructs HunspellXML to open an external file and load all its words (with optional affixation rules and morphology) into the dictionary word list that will be used to create the Hunspell .dic file. Anything that can go in a `<words>...</words>` block can go in the external file.
