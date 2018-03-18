@@ -17,8 +17,8 @@ word
 word
 </words>
 <words>
-<w>word</w><w>word</w>
-<w>word</w><w>word</w>
+	<w>word</w><w>word</w>
+	<w>word</w><w>word</w>
 </words>
 <words flags="[list of flags]" morph="[list of morphs]">
 word
@@ -27,8 +27,8 @@ word
 word
 </words>
 <words flags="[list of flags]" morph="[list of morphs]">
-<w>word</w><w>word</w>
-<w>word</w><w>word</w>
+	<w>word</w><w>word</w>
+	<w>word</w><w>word</w>
 </words>
 <include file="[filename]" flags="[list of flags]" morph="[list of morphs]"/>
 <include file="[filename]" flags="[list of flags]" morph="[list of morphs]"/>
@@ -155,16 +155,16 @@ Instead of putting a list of words in plain-text Hunspell format, you can specif
 ```
 <!-- nouns with regular plural in "-s" -->
 <words flags="s" morph="po:noun is:singular">
-<w>cat</w><w>dog</w>
-<w>rabbit</w><w>cow</w>
-<w>horse</w><w>chicken</w>
+	<w>cat</w><w>dog</w>
+	<w>rabbit</w><w>cow</w>
+	<w>horse</w><w>chicken</w>
 </words>
 <words morph="po:verb is:past.part.">
-<w morph="st:sing">sung</w>
-<w morph="st:drink">drunk</w>
-<w morph="st:go">gone</w>
-<w morph="st:shoot">shot</w>
-<w morph="st:fly">flown</w>
+	<w morph="st:sing">sung</w>
+	<w morph="st:drink">drunk</w>
+	<w morph="st:go">gone</w>
+	<w morph="st:shoot">shot</w>
+	<w morph="st:fly">flown</w>
 </words>
 ```
 
