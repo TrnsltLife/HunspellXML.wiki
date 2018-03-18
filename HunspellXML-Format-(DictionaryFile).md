@@ -150,7 +150,7 @@ The use of the `flags` and `morph` attributes with different `<words>...</words>
 * etc.
 
 ## `<w>word</w>`
-Instead of putting a list of words with affixes and morpheme codes in Hunspell format, or a plain list of words one per line, you can specify a list of words with each word surrounded by `<w>...</w>` tags.
+Instead of putting a list of words in plain-text Hunspell format, you can specify a list of words with each word surrounded by `<w>...</w>` tags.
 
 ```
 <!-- nouns with regular plural in "-s" -->
