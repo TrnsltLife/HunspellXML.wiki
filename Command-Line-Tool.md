@@ -80,3 +80,16 @@ HunspellXML [Optional Flags] [Output Suppression] [Processing Options] hunspell_
                       .dat file to start with a different name than the .aff/.dic files.
 
 ```
+
+# Convert from Hunspell format to HunspellXML
+Let's say you have a Hunspell dictionary with files named `my_dic.aff` and `my_dic.dic`. To convert this into HunspellXML format, the simplest way would be to run this command:
+
+`HunspellXML my_dic.dic`
+
+This will load the files `my_dic.aff` and `my_dic.dic` and convert them to a file named `my_dic.xml` stored in the same directory as `my_dic.aff` and `my_dic.dic`. This .xml file will contain all the affix and dictionary data from the .aff and .dic files.
+
+If you had a MyThes thesaurus file named `thes_French.dat` in the same directory, the above command would have also added a thesaurus section to the .xml file with the thesaurus data included.
+
+To create a .xml file with only some of the data (only affix data, dictionary data, or thesaurus data), use the -aff, -dic, and -dat flags to specify what data you want to include.
+
+# Convert from HunspellXML format to Hunspell
