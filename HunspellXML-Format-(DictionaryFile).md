@@ -12,23 +12,28 @@ The `<dictionaryFile>...</dictionayFile>` element contains lists of words with t
 <dictionaryFile>
 <words>
 word
-word
-word
-word
+word/flags
+word/flags morphemecodes
+word morphemecodes
 </words>
 <words>
-	<w>word</w><w>word</w>
-	<w>word</w><w>word</w>
+	<w>word</w>
+	<w>word/flags</w>
+	<w>word/flags morphemecodes</w>
+	<w>word morphemecodes</w>
 </words>
 <words flags="[list of flags]" morph="[list of morphs]">
 word
-word
-word
-word
+word/flags
+word/flags morphemecodes
 </words>
 <words flags="[list of flags]" morph="[list of morphs]">
-	<w>word</w><w>word</w>
-	<w>word</w><w>word</w>
+	<w>word</w>
+	<w>word/flags</w>
+	<w>word/flags morphemecodes</w>
+	<w>word morphemecodes</w>
+	<w flags="...">word/flags</w>
+	<w flags="..." morph="...">word/flags morphemecodes</w>
 </words>
 <include file="[filename]" flags="[list of flags]" morph="[list of morphs]"/>
 <include file="[filename]" flags="[list of flags]" morph="[list of morphs]"/>
