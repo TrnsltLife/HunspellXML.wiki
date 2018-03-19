@@ -157,21 +157,32 @@ The use of the `flags` and `morph` attributes with different `<words>...</words>
 ## `<w>word</w>`
 Instead of putting a list of words in plain-text Hunspell format, you can specify a list of words with each word surrounded by `<w>...</w>` tags.
 
+Like the `<words>...</words>` tags, the `<w>...</w>` tags can also contain attributes to specify affixation flags and morpheme codes. The words themselves can also be tagged in Hunspell format with /affixation-rules and morpheme codes. All three levels (`<words>`, `<w>` and Hunspell format) will be combined in the output .dic file.
+
 ```
 <!-- nouns with regular plural in "-s" -->
-<words flags="s" morph="po:noun is:singular">
+<words flags="-s" morph="po:noun is:singular">
 	<w>cat</w><w>dog</w>
 	<w>rabbit</w><w>cow</w>
 	<w>horse</w><w>chicken</w>
 </words>
-<words morph="po:verb is:past.part.">
-	<w morph="st:sing">sung</w>
-	<w morph="st:drink">drunk</w>
-	<w morph="st:go">gone</w>
-	<w morph="st:shoot">shot</w>
-	<w morph="st:fly">flown</w>
+<!-- noun with plural in "-en" -->
+<words>
+	<w flags="EN">ox is:plural</w>
+</words>
+<!-- past participles of verbs, some can combine with un-, e.g. unsung -->
+<words morph="po:verb">
+	<w morph="st:sing">sung/un is:past.part</w>
+	<w morph="st:drink">drunk/un is:past.part</w>
+	<w morph="st:go">gone is:past.part</w>
+	<w morph="st:shoot">shot/un is:past.part</w>
+	<w morph="st:fly">flown/un is:past.part</w>
 </words>
 ```
+
+The entry for 'sung' in the example above would output in the Hunspell .dic file as:
+
+`sung/un	po:verb st:sing is:past.part`
 
 # `<include .../>`
 The `<include .../>` element instructs HunspellXML to open an external file and load all its words (with optional affixation rules and morphology) into the dictionary word list that will be used to create the Hunspell .dic file. Anything that can go in a `<words>...</words>` block can go in the external file.
