@@ -32,8 +32,8 @@ word/flags morphemecodes
 	<w>word/flags</w>
 	<w>word/flags morphemecodes</w>
 	<w>word morphemecodes</w>
-	<w flags="...">word/flags</w>
-	<w flags="..." morph="...">word/flags morphemecodes</w>
+	<w flags="[list of flags]">word/flags</w>
+	<w flags="[list of flags]" morph="[list of morphs]">word/flags morphemecodes</w>
 </words>
 <include file="[filename]" flags="[list of flags]" morph="[list of morphs]"/>
 <include file="[filename]" flags="[list of flags]" morph="[list of morphs]"/>
