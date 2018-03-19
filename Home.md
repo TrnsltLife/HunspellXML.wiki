@@ -28,7 +28,13 @@ Defining your dictionary first in HunspellXML provides the following advantages 
 * The hunspell.jar library and its jna.jar dependency from [HunspellJNA](https://github.com/dren-dk/HunspellJNA)
 
 # User Interface
+To Do
+<!--
 If you don't want to write your own program to interface with the HunspellXML library, you can use the [HunspellXML Converter](https://github.com/TrnsltLife/HunspellXMLConverter). Just drop your HunspellXML file onto the running HunspellXML Converter window and it will automatically create your Hunspell dictionary, all the Hunspell plugins, as well as giving you a text area to try out the spell-check functionality of your new Hunspell dictionary.
+-->
+
+# Command Line Utility
+If you download version 1.8 or above from the [releases](https://github.com/TrnsltLife/HunspellXML/releases), you will be able to use the command line utility to convert HunspellXML to Hunspell or vice versa. Read more about it on the [Command Line Tool](wiki/Command-Line-Tool) page.
 
 # Getting Started
 * Read through the [Getting Started Tutorial](wiki/Getting-Started) to build your first simple HunspellXML file.
