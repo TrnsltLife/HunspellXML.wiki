@@ -88,8 +88,32 @@ Let's say you have a Hunspell dictionary with files named `my_dic.aff` and `my_d
 
 This will load the files `my_dic.aff` and `my_dic.dic` and convert them to a file named `my_dic.xml` stored in the same directory as `my_dic.aff` and `my_dic.dic`. This .xml file will contain all the affix and dictionary data from the .aff and .dic files.
 
-If you had a MyThes thesaurus file named `thes_French.dat` in the same directory, the above command would have also added a thesaurus section to the .xml file with the thesaurus data included.
+If you had a MyThes thesaurus file named `thes_my_dic.dat` in the same directory, the above command would have also added a thesaurus section to the .xml file with the thesaurus data included.
 
-To create a .xml file with only some of the data (only affix data, dictionary data, or thesaurus data), use the -aff, -dic, and -dat flags to specify what data you want to include.
+If there are files named `my_dic.good` and `my_dic.wrong` which specify tests for matching correctly spelled words (.good) and incorrectly spelled words (.wrong), these files will also be converted and included in the `<tests>...</tests>` section of the HunspellXML file.
+
+## Specify what data to convert
+To create a .xml file with only some of the data (only affix data, dictionary data, or thesaurus data), use the -aff, -dic, -dat, and -tst flags to specify what data you want to include. -tst is for .good and .wrong files, and -dat is for thesaurus data.
+
+For example:
+`HunspellXML -aff my_dic.dic`
+would only export data from the .aff file into the .xml file.
+
+`HunspellXML -dic -dat my_dic.dic`
+would export dictionary and thesaurus data into the .xml file but not the affix rule data.
+
+## Specify a different thesaurus file
+Thesaurus files are usually named `thes_[name].dat`. HunspellXML knows how to look for this if your .aff and .dic files are named [name].aff and [name].dic. But if your thesaurus is named differently, you can pass this name like this:
+`HunspellXML -aff -dic -data=thes_data.dat my_dic.dic`
+This will load the `my_dic.aff` and `my_dic.dic` files and the `thes_data.dat` file to output affix, dictionary, and thesaurus data to the `my_dic.xml` file.
+
+## Specify a different output file
+You can change the name of the .xml file that will be created using the `-o=` flag.
+
+`HunspellXML -o=MyDic.xml my_dic.dic`
+
+Instead of creating the default .xml file based on the name of the input file (`my_dic.dic` -> `my_dic.xml`), with the above command the converted HunspellXML file would be named `MyDic.xml`
+
+ 
 
 # Convert from HunspellXML format to Hunspell
