@@ -28,8 +28,8 @@ The `<thesaurusFile>...</thesaurusFile>` section of the HunspellXML file can be 
 		...
 	</synonyms>
 	<synonyms info="...">
-		word
-		word
+		<s>word</s>
+		<s>word</s>
 		...
 	</synonyms>
 </entry>
