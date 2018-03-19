@@ -59,7 +59,9 @@ HunspellXML [Optional Flags] [Output Suppression] [Processing Options] hunspell_
 -o=filename.xml    Filename for exporting HunspellXML file, e.g. path/to/en_US.xml
 -oc=output-charset Convert output to this Hunspell character set
 -dc=charset        Default charset for reading and exporting if none is 
-                      specified in the .aff file.
+                      specified in the .aff file. Valid charsets are:
+                      [UTF-8, ISO8859-1 to ISO8859-10, ISO8859-13 to ISO8859-15, 
+                      KOI8-R, KOI8-U, microsoft-cp1251, ISCII-DEVANAGARI]
 -df=flag-type      Default flag type if none is specified in the .aff file.
                       [short, long, UTF-8, num]
 -dl=lang_code      Default language code if none is specified in the .aff file, e.g. en_US, fr_FR
@@ -78,7 +80,6 @@ HunspellXML [Optional Flags] [Output Suppression] [Processing Options] hunspell_
 -dat               Process the MyThes .dat file
 -dat=thes_file.dat Process the MyThes .dat file named thes_file.dat. This allows the
                       .dat file to start with a different name than the .aff/.dic files.
-
 ```
 
 # Convert from Hunspell format to HunspellXML
@@ -114,6 +115,29 @@ You can change the name of the .xml file that will be created using the `-o=` fl
 
 Instead of creating the default .xml file based on the name of the input file (`my_dic.dic` -> `my_dic.xml`), with the above command the converted HunspellXML file would be named `MyDic.xml`
 
- 
+## Convert character encoding
+If your Hunspell files are in one character encoding and you want your HunspellXML file to be in another character encoding (e.g. UTF-8), use the `-oc=` option to specify that character encoding.
+
+`HunspellXML -oc=UTF-8 my_dic.dic`
+
+This command would convert from whatever character encoding the dictionary is currently in to UTF-8, resulting in a `my_dic.xml` file that is encoded in UTF-8.
+
+## Default charset, flag type, and language code
+In some instances you may need to provide a hint to the converter of what character encoding the Hunspell file is in, what the flag type is for affixation flags (short, long, num, or UTF-8), or what the language code is. Hunspell has some logic to detect what character set is used, or this may be specified in the .aff file. The same goes for the flag type. But if you don't choose to export the affix data (by omitting the -aff option while including on of the other export options -dic, -dat, or -tst), or if there is some other problem in converting the dictionary correctly, then specifying these defaults may help.
+
+### Default charset
+`HunspellXML -dc=KOI8-U -oc=UTF-8 my_dic.dic`
+
+This would signal that the current dictionary should be read in as encoding KOI8-U (unless something different is specified in the .aff file) and that it should be output as UTF-8 in the .xml file.
+
+### Default language code
+`HunspellXML -dl=uk_UA my_dic.dic`
+
+This command would indicate a default language code of `uk_UA` for Ukrainian. This will only be overridden if the .aff file contains a LANG command that is different.
+
+### Default flag type
+`HunspellXML -dic -dat -tst -df=short my_dic.dic`
+
+This sets the default flag type to `short`. This could be overridden by a FLAG command in the .aff file. This should really only be needed if you don't export the .aff file data as in the above command (note that -aff is not specified) or if an .aff file doesn't specify the flag type like it should.
 
 # Convert from HunspellXML format to Hunspell
