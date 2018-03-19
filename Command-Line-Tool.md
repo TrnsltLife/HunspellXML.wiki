@@ -140,4 +140,18 @@ This command would indicate a default language code of `uk_UA` for Ukrainian. Th
 
 This sets the default flag type to `short`. This could be overridden by a FLAG command in the .aff file. This should really only be needed if you don't export the .aff file data as in the above command (note that -aff is not specified) or if an .aff file doesn't specify the flag type like it should.
 
+## Log level
+You can specify how much information you want to see output from the conversion process by specifying the log level. There are five log levels: none, error, warning, info, and debug. By default the log output is set to `warning` which means you will see warnings and errors. To see all the information output by the conversion process:
+
+`HunspellXML -l=debug my_dic.dic`
+
+## Comment suppression
+You can suppress comments and blank lines from the input files by using output suppression options:
+```
+-s   (suppress all my comments and blank lines from the files)
+-sm  (same as -s)
+-smb (suppress my blank lines from the files)
+-smc (suppress my comments from the files)
+```
+
 # Convert from HunspellXML format to Hunspell
