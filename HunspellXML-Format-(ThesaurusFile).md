@@ -87,7 +87,27 @@ with other if present following on the same line.
 ```
 
 ## `<entries>...</entries>`
-TODO
+The `<entries>...</entries>` tags should contain multiple lines of text, formatted according to the MyThes format.
+
+```
+<entries>
+...
+simple|9
+(adj)|simple |elemental|ultimate|oversimplified|simplistic|simplex|simplified|unanalyzable|undecomposable|uncomplicated|unsophisticated|easy|plain|unsubdivided
+(adj)|elementary|uncomplicated|unproblematic|easy
+(adj)|bare|mere|plain
+(adj)|childlike|wide-eyed|dewy-eyed|naive |naif
+(adj)|dim-witted|half-witted|simple-minded|retarded
+(adj)|simple |unsubdivided|unlobed|smooth
+(adj)|plain
+(noun)|herb|herbaceous plant
+(noun)|simpleton|person|individual|someone|somebody|mortal|human|soul
+...
+</entries>
+
+There can be multiple `<entries>...</entries>` sections and they will all be stitched together to form the final thesaurus data.
+
+`<entry>...</entry>`
 
 ## `<include .../>`
 The `<include .../>` element instructs HunspellXML to open an external file and load all its MyThes rules (in the MyThes forma listed above) into the synonym list that will be used to create the MyThes .dat file. Anything that can go in a `<entries>...</entries>` block can go in the external file.
