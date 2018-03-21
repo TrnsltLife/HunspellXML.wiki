@@ -104,6 +104,7 @@ simple|9
 (noun)|simpleton|person|individual|someone|somebody|mortal|human|soul
 ...
 </entries>
+```
 
 There can be multiple `<entries>...</entries>` sections and they will all be stitched together to form the final thesaurus data.
 
