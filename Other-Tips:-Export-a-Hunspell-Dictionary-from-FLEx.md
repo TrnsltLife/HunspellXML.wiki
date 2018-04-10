@@ -39,17 +39,17 @@ Note that these instructions present one way to store Hunspell affixation codes 
     3.  At the top, click the Manage Views link.
         1.  Select the Stem-based dictionary from the list and click the Copy button.
         2.  Name the new dictionary view "Stem-based Hunspell Export" and click OK.
-   4.  Change the select box at the top to Stem-based Hunspell Export.
-   5.  Under the Main Entry, uncheck everything except for Headword and Hunspell Flag.
-   6.  Click Headword.
-       1.  Change the Character Style to <none>
-       2.  Click the Configure Homograph Number link and Hide the number.
-       3.  Delete all characters and spaces from the Before:, Between:, and After: fields.
-   7.  Click on Hunspell Flags.
-       1.  Change Character Style for Content to <none>
-       2.  Remove all characters and spaces from the Before:, Between:, and After: fields. Put a single slash "/" in the Before: field.
-       8.  Repeat steps e - g, but this time for Minor Entry instead of for Main Entry.
-       9.  Click the OK button at the bottom.
+    4.  Change the select box at the top to Stem-based Hunspell Export.
+    5.  Under the Main Entry, uncheck everything except for Headword and Hunspell Flag.
+    6.  Click Headword.
+        1.  Change the Character Style to <none>
+        2.  Click the Configure Homograph Number link and Hide the number.
+        3.  Delete all characters and spaces from the Before:, Between:, and After: fields.
+    7.  Click on Hunspell Flags.
+        1.  Change Character Style for Content to <none>
+        2.  Remove all characters and spaces from the Before:, Between:, and After: fields. Put a single slash "/" in the Before: field.
+    8.  Repeat steps 'v' - 'vii', but this time for Minor Entry instead of for Main Entry.
+    9.  Click the OK button at the bottom.
 9.  In Lexicon Edit, set the filter on headword to exclude spaces. 
 (Regular Expression: ^[^ ]*$). And set the Morph Type filter to exclude all prefixes, suffixes, 
 infixes, etc. 
